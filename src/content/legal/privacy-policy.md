@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **App:** Bible (Android, package `mg.toutestaccompli.bible`), published by Tout est accompli.
-**Last updated:** 2026-11-27
+**Last updated:** 2026-11-28
 
 This policy explains what the Bible app does with your data. In short: the app has no account, no ads, no analytics and no tracking. Your data stays on your phone, unless you turn on Google Drive sync, which stores a copy in your own Google Drive.
 
@@ -24,11 +24,11 @@ The app connects to the internet only for these:
 | What | Where | Data sent |
 |------|-------|-----------|
 | Bible catalog and Bible downloads | GitHub (`raw.githubusercontent.com`), and any other repository you add yourself | Standard HTTP request (your IP address, the file asked for) |
-| Checking for and downloading app updates | `bible-vercel.vercel.app` (a relay to GitHub releases) and GitHub | Standard HTTP request, including the app's name as user agent |
+| Checking for and downloading app updates | Cloudflare, to check GitHub releases for a new version, and GitHub to download it | Standard HTTP request, including the app's name as user agent |
 | Google Drive sync (optional, off by default) | Google (`www.googleapis.com`; `oauth2.googleapis.com` to give the access back) | See section 3 |
 | Links you tap (for example in About) | The site you open, in your browser | Whatever your browser sends |
 
-These services see your IP address like any website does, and handle it under their own privacy policies: [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Vercel](https://vercel.com/legal/privacy-policy), [Google](https://policies.google.com/privacy). The app sends no identifier, account or study data in these requests.
+These services see your IP address like any website does, and handle it under their own privacy policies: [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Cloudflare](https://www.cloudflare.com/privacypolicy/), [Google](https://policies.google.com/privacy). The app sends no identifier, account or study data in these requests.
 
 ## 3. Google Drive sync (optional)
 
