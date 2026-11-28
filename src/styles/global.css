@@ -1,4 +1,5 @@
 @import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/bricolage-grotesque';
 
 /* Colors mirror the app's Classic theme (light / dark). */
 :root {
@@ -10,6 +11,22 @@
   --primary-container: #ffeef2;
   --outline-variant: #d2cccd;
   --font: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'DM Sans Variable', system-ui, sans-serif;
+
+  /* Landing page: always night. From the app palette (app_colors.dart). */
+  --night-0: #131010;
+  --night-1: #230008;
+  --night-2: #410014;
+  --wine: #7f0032;
+  --wine-soft: #9f3650;
+  --terracotta: #cc5b36;
+  --peach: #ffc4ad;
+  --peach-pale: #ffe5d8;
+  --teal-light: #62bcd6;
+  --ink: #fff9fa;
+  --ink-muted: #ffd1d9;
+  --ink-faint: #c86d7f;
+  --hairline: #410014;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -1,0 +1,100 @@
+// Every claim here is a shipped feature (the app's CHANGELOG) or stated in the legal pages.
+export default {
+  lang: 'en',
+  meta: {
+    title: 'Bible · Tabs, quick go-to and ink highlights, free for Android',
+    description:
+      'A free Android Bible reader by Tout est accompli: passages in tabs, type a verse to jump there, brush highlights, offline Bibles. No account, no ads, no tracking.',
+  },
+  nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/' },
+  hero: {
+    by: 'by Tout est accompli',
+    lead: 'Keep every passage open in tabs, type any verse to jump straight to it, and paint highlights that look like ink.',
+    cta: 'Download for Android',
+    facts: ['Free', 'No account', 'No ads', 'Reads offline', 'Android 7.0+'],
+  },
+  steps: {
+    tabs: {
+      title: 'Keep every passage open.',
+      body: 'Tabs work like a browser’s: Genesis in one, a Psalm in another, your French Bible in a third. Each tab keeps its version and its place.',
+    },
+    goto: {
+      title: 'Type a verse. You’re there.',
+      body: 'Write jn 3 16, ps 23 or gn 1. Quick go-to understands short book names, suggests as you type, and takes you straight to the verse.',
+    },
+    highlights: {
+      title: 'Highlights that look like ink.',
+      body: 'The brush paints over the words with a soft, uneven stroke, in the colour you pick from a sliding drawer. Bookmarks and notes sit right in the margin.',
+    },
+    parallel: {
+      title: 'Read two versions side by side.',
+      body: 'Long-press a verse to compare it across your Bibles, then open one in a split panel and read both together.',
+    },
+    search: {
+      title: 'Search every word.',
+      body: 'Full-text search runs on your phone, across every Bible you have installed.',
+    },
+    library: {
+      title: 'Find it all again.',
+      body: 'The Library gathers your bookmarks, notes and highlights in one place, filtered by book.',
+    },
+    offline: {
+      title: 'Download once. Read anywhere.',
+      body: 'Pick Bibles from open repositories, the way a Linux system installs packages, or add your own. Once a Bible is on your phone, it needs no connection.',
+    },
+    styles: {
+      title: 'Make it yours.',
+      body: 'Classic or Crayon, a hand-drawn style with brush titles. Light or dark. Font size, line height, and how copied verses are formatted.',
+    },
+    daily: {
+      title: 'A verse for every morning.',
+      body: 'The daily verse waits in the app, arrives as a notification at the time you choose, and stays on a home-screen widget.',
+    },
+  },
+  goto: {
+    label: 'Try quick go-to',
+    placeholder: 'jn 3 16',
+    hint: 'A book, a chapter, a verse.',
+    noMatch: 'No book matches that yet.',
+    tooFar: "{book} has {n} chapters.",
+    opens: 'In the app, this opens the passage.',
+  },
+  private: {
+    title: 'Free. Private. Yours.',
+    body: 'No account, no ads, no analytics, no tracking. Your notes, highlights and bookmarks stay on your phone.',
+    sync: 'Want them on another phone too? Google Drive sync is there if you turn it on, and you can export a backup file anytime.',
+    policy: 'Read the privacy policy',
+  },
+  download: {
+    title: 'Get Bible.',
+    body: 'One APK, straight from the app’s public releases. Updates then arrive inside the app.',
+    cta: 'Download the APK',
+    checksum: 'SHA-256 checksum',
+    notes: 'Release notes',
+    howTitle: 'Installing it',
+    how: [
+      'Open this page on your Android phone and download the APK.',
+      'When Android asks, allow your browser to install apps.',
+      'Open the file and tap Install.',
+    ],
+    requires: 'Requires Android 7.0 or later.',
+  },
+  footer: {
+    privacy: 'Privacy policy',
+    terms: 'Terms of service',
+    releases: 'All releases',
+  },
+  alt: {
+    tabs: 'The reader with three tabs open',
+    goto: 'Quick go-to open, with suggestions for a typed reference',
+    reader: 'A chapter with brush highlights, a bookmark and a note marker',
+    parallel: 'Two Bible versions in a split panel',
+    search: 'Search results for a word',
+    library: 'The Library with bookmarks, notes and highlights',
+    downloads: 'The list of Bibles to download',
+    'reader-dark': 'The reader in dark mode',
+    'reader-crayon': 'The reader in the hand-drawn Crayon style',
+    'daily-verse': 'The daily verse page',
+    widget: 'The daily verse widget on an Android home screen',
+  } as Record<string, string>,
+};

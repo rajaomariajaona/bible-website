@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T15:03:51+00:00",
+  "title": "Design System: Bible, by Tout est accompli",
+  "extensions": {
+    "colorMeta": {
+      "night-0": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#131010",
+        "tonalRamp": [
+          "oklch(15% 0.001 18)",
+          "oklch(26% 0.002 18)",
+          "oklch(38% 0.003 18)",
+          "oklch(49% 0.004 18)",
+          "oklch(61% 0.004 18)",
+          "oklch(72% 0.003 18)",
+          "oklch(84% 0.002 18)",
+          "oklch(95% 0.001 18)"
+        ]
+      },
+      "night-1": {
+        "role": "neutral",
+        "displayName": "Wine Night",
+        "canonical": "#230008",
+        "tonalRamp": [
+          "oklch(15% 0.018 9)",
+          "oklch(26% 0.032 9)",
+          "oklch(38% 0.045 9)",
+          "oklch(49% 0.059 9)",
+          "oklch(61% 0.059 9)",
+          "oklch(72% 0.045 9)",
+          "oklch(84% 0.032 9)",
+          "oklch(95% 0.018 9)"
+        ]
+      },
+      "night-2": {
+        "role": "neutral",
+        "displayName": "Deep Wine Night",
+        "canonical": "#410014",
+        "tonalRamp": [
+          "oklch(15% 0.026 11)",
+          "oklch(26% 0.046 11)",
+          "oklch(38% 0.066 11)",
+          "oklch(49% 0.086 11)",
+          "oklch(61% 0.086 11)",
+          "oklch(72% 0.066 11)",
+          "oklch(84% 0.046 11)",
+          "oklch(95% 0.026 11)"
+        ]
+      },
+      "wine": {
+        "role": "secondary",
+        "displayName": "Cover Wine",
+        "canonical": "#7f0032",
+        "tonalRamp": [
+          "oklch(15% 0.042 9)",
+          "oklch(26% 0.073 9)",
+          "oklch(38% 0.105 9)",
+          "oklch(49% 0.137 9)",
+          "oklch(61% 0.137 9)",
+          "oklch(72% 0.105 9)",
+          "oklch(84% 0.073 9)",
+          "oklch(95% 0.042 9)"
+        ]
+      },
+      "wine-soft": {
+        "role": "secondary",
+        "displayName": "Brush Wine",
+        "canonical": "#9f3650",
+        "tonalRamp": [
+          "oklch(15% 0.038 9)",
+          "oklch(26% 0.067 9)",
+          "oklch(38% 0.096 9)",
+          "oklch(49% 0.125 9)",
+          "oklch(61% 0.125 9)",
+          "oklch(72% 0.096 9)",
+          "oklch(84% 0.067 9)",
+          "oklch(95% 0.038 9)"
+        ]
+      },
+      "terracotta": {
+        "role": "secondary",
+        "displayName": "Ember Terracotta",
+        "canonical": "#cc5b36",
+        "tonalRamp": [
+          "oklch(15% 0.042 38)",
+          "oklch(26% 0.073 38)",
+          "oklch(38% 0.105 38)",
+          "oklch(49% 0.137 38)",
+          "oklch(61% 0.137 38)",
+          "oklch(72% 0.105 38)",
+          "oklch(84% 0.073 38)",
+          "oklch(95% 0.042 38)"
+        ]
+      },
+      "peach": {
+        "role": "primary",
+        "displayName": "Flame Peach",
+        "canonical": "#ffc4ad",
+        "tonalRamp": [
+          "oklch(15% 0.020 42)",
+          "oklch(26% 0.036 42)",
+          "oklch(38% 0.052 42)",
+          "oklch(49% 0.067 42)",
+          "oklch(61% 0.067 42)",
+          "oklch(72% 0.052 42)",
+          "oklch(84% 0.036 42)",
+          "oklch(95% 0.020 42)"
+        ]
+      },
+      "peach-pale": {
+        "role": "primary",
+        "displayName": "Pale Peach",
+        "canonical": "#ffe5d8",
+        "tonalRamp": [
+          "oklch(15% 0.009 48)",
+          "oklch(26% 0.016 48)",
+          "oklch(38% 0.023 48)",
+          "oklch(49% 0.030 48)",
+          "oklch(61% 0.030 48)",
+          "oklch(72% 0.023 48)",
+          "oklch(84% 0.016 48)",
+          "oklch(95% 0.009 48)"
+        ]
+      },
+      "teal-light": {
+        "role": "tertiary",
+        "displayName": "Link Teal",
+        "canonical": "#62bcd6",
+        "tonalRamp": [
+          "oklch(15% 0.026 219)",
+          "oklch(26% 0.045 219)",
+          "oklch(38% 0.064 219)",
+          "oklch(49% 0.084 219)",
+          "oklch(61% 0.084 219)",
+          "oklch(72% 0.064 219)",
+          "oklch(84% 0.045 219)",
+          "oklch(95% 0.026 219)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#fff9fa",
+        "tonalRamp": [
+          "oklch(15% 0.002 6)",
+          "oklch(26% 0.003 6)",
+          "oklch(38% 0.004 6)",
+          "oklch(49% 0.006 6)",
+          "oklch(61% 0.006 6)",
+          "oklch(72% 0.004 6)",
+          "oklch(84% 0.003 6)",
+          "oklch(95% 0.002 6)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#ffd1d9",
+        "tonalRamp": [
+          "oklch(15% 0.014 6)",
+          "oklch(26% 0.025 6)",
+          "oklch(38% 0.036 6)",
+          "oklch(49% 0.047 6)",
+          "oklch(61% 0.047 6)",
+          "oklch(72% 0.036 6)",
+          "oklch(84% 0.025 6)",
+          "oklch(95% 0.014 6)"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#c86d7f",
+        "tonalRamp": [
+          "oklch(15% 0.032 8)",
+          "oklch(26% 0.056 8)",
+          "oklch(38% 0.080 8)",
+          "oklch(49% 0.104 8)",
+          "oklch(61% 0.104 8)",
+          "oklch(72% 0.080 8)",
+          "oklch(84% 0.056 8)",
+          "oklch(95% 0.032 8)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#410014",
+        "tonalRamp": [
+          "oklch(15% 0.026 11)",
+          "oklch(26% 0.046 11)",
+          "oklch(38% 0.066 11)",
+          "oklch(49% 0.086 11)",
+          "oklch(61% 0.086 11)",
+          "oklch(72% 0.066 11)",
+          "oklch(84% 0.046 11)",
+          "oklch(95% 0.026 11)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Legal Surface",
+        "canonical": "#fff9fa",
+        "tonalRamp": [
+          "oklch(15% 0.002 6)",
+          "oklch(26% 0.003 6)",
+          "oklch(38% 0.004 6)",
+          "oklch(49% 0.006 6)",
+          "oklch(61% 0.006 6)",
+          "oklch(72% 0.004 6)",
+          "oklch(84% 0.003 6)",
+          "oklch(95% 0.002 6)"
+        ]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Legal Text",
+        "canonical": "#181515",
+        "tonalRamp": [
+          "oklch(15% 0.001 18)",
+          "oklch(26% 0.002 18)",
+          "oklch(38% 0.003 18)",
+          "oklch(49% 0.004 18)",
+          "oklch(61% 0.004 18)",
+          "oklch(72% 0.003 18)",
+          "oklch(84% 0.002 18)",
+          "oklch(95% 0.001 18)"
+        ]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Legal Muted Text",
+        "canonical": "#524d4e",
+        "tonalRamp": [
+          "oklch(15% 0.002 4)",
+          "oklch(26% 0.003 4)",
+          "oklch(38% 0.005 4)",
+          "oklch(49% 0.006 4)",
+          "oklch(61% 0.006 4)",
+          "oklch(72% 0.005 4)",
+          "oklch(84% 0.003 4)",
+          "oklch(95% 0.002 4)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Legal Wine",
+        "canonical": "#7f0032",
+        "tonalRamp": [
+          "oklch(15% 0.042 9)",
+          "oklch(26% 0.073 9)",
+          "oklch(38% 0.105 9)",
+          "oklch(49% 0.137 9)",
+          "oklch(61% 0.137 9)",
+          "oklch(72% 0.105 9)",
+          "oklch(84% 0.073 9)",
+          "oklch(95% 0.042 9)"
+        ]
+      },
+      "primary-container": {
+        "role": "neutral",
+        "displayName": "Legal Blush",
+        "canonical": "#ffeef2",
+        "tonalRamp": [
+          "oklch(15% 0.005 1)",
+          "oklch(26% 0.009 1)",
+          "oklch(38% 0.013 1)",
+          "oklch(49% 0.017 1)",
+          "oklch(61% 0.017 1)",
+          "oklch(72% 0.013 1)",
+          "oklch(84% 0.009 1)",
+          "oklch(95% 0.005 1)"
+        ]
+      },
+      "outline-variant": {
+        "role": "neutral",
+        "displayName": "Legal Outline",
+        "canonical": "#d2cccd",
+        "tonalRamp": [
+          "oklch(15% 0.002 6)",
+          "oklch(26% 0.003 6)",
+          "oklch(38% 0.005 6)",
+          "oklch(49% 0.006 6)",
+          "oklch(61% 0.006 6)",
+          "oklch(72% 0.005 6)",
+          "oklch(84% 0.003 6)",
+          "oklch(95% 0.002 6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single word \"Bible\" in the hero; 6rem on screens at least 960px wide and 760px tall."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Big feature-step headings, carrying the highlight brush."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Small feature-step headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero pitch, max 34ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Step and download copy, max 60ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Facts, nav, footer, hints."
+      }
+    },
+    "shadows": [
+      {
+        "name": "peach-glow",
+        "value": "0 10px 30px -8px color-mix(in srgb, #ffc4ad 45%, transparent)",
+        "purpose": "Download button at rest."
+      },
+      {
+        "name": "peach-glow-hover",
+        "value": "0 16px 40px -10px color-mix(in srgb, #ffc4ad 60%, transparent)",
+        "purpose": "Download button on hover."
+      },
+      {
+        "name": "frame-drop-ember",
+        "value": "0 30px 60px -20px color-mix(in srgb, #131010 85%, transparent), 0 0 80px -30px color-mix(in srgb, #cc5b36 45%, transparent)",
+        "purpose": "Inline screenshot frames."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button lift (0.25s) and brush paint-in (1.1s)."
+      },
+      {
+        "name": "screen-ink-wipe",
+        "value": "0.9s expo.out (GSAP)",
+        "purpose": "Phone screen swap with a brush-edged wipe flowing down."
+      },
+      {
+        "name": "phone-entrance",
+        "value": "1.8s expo.out (GSAP), 0.15s delay",
+        "purpose": "Phone rises into place once on load."
+      },
+      {
+        "name": "phone-turn",
+        "value": "scrub 0.6 over the data-turn section",
+        "purpose": "Phone turns to its back at the privacy section and back again."
+      },
+      {
+        "name": "frame-tilt-in",
+        "value": "scroll-driven view() timeline, entry 0% to cover 45%",
+        "purpose": "Inline frames tilt up into place where supported and motion is allowed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "stage",
+        "value": "960px (plus prefers-reduced-motion: no-preference and WebGL2 for the 3D stage)"
+      },
+      {
+        "name": "tall",
+        "value": "960px wide and 760px tall (fixed 6rem display)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Download Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action: download the APK.",
+      "html": "<a class=\"ds-cta\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14\"/></svg>Download for Android</a>",
+      "css": ".ds-cta{display:inline-flex;align-items:center;gap:.75rem;background:#ffc4ad;color:#230008;font-family:\"DM Sans Variable\",system-ui,sans-serif;font-weight:700;font-size:1.1rem;text-decoration:none;padding:.95rem 1.5rem .95rem 1.25rem;border-radius:14px;box-shadow:0 10px 30px -8px color-mix(in srgb,#ffc4ad 45%,transparent);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}.ds-cta svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ds-cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px color-mix(in srgb,#ffc4ad 60%,transparent)}.ds-cta:focus-visible{outline:2px solid #ffc4ad;outline-offset:3px}"
+    },
+    {
+      "name": "Header Pill",
+      "kind": "button",
+      "refersTo": "button-pill",
+      "description": "Secondary download link in the sticky header.",
+      "html": "<a class=\"ds-pill\" href=\"#\">Download</a>",
+      "css": ".ds-pill{color:#fff9fa;font-family:\"DM Sans Variable\",system-ui,sans-serif;text-decoration:none;font-weight:600;font-size:.95rem;padding:.45rem 1rem;border-radius:999px;border:1px solid #9f3650;transition:background-color .2s}.ds-pill:hover{background:#7f0032}.ds-pill:focus-visible{outline:2px solid #ffc4ad;outline-offset:3px}"
+    },
+    {
+      "name": "Go-to Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Quick go-to demo input, drawn like the app search pill.",
+      "html": "<label class=\"ds-field\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4 4\"/></svg><input type=\"text\" placeholder=\"jn 3 16\"></label>",
+      "css": ".ds-field{display:flex;align-items:center;gap:.75rem;padding:0 1rem;height:3.25rem;max-width:24rem;border-radius:999px;background:#230008;border:1px solid #9f3650;color:#ffd1d9}.ds-field svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.ds-field:focus-within{border-color:#ffc4ad}.ds-field input{flex:1;min-width:0;background:transparent;border:0;color:#fff9fa;font:inherit;font-family:\"DM Sans Variable\",system-ui,sans-serif;font-size:1.15rem;caret-color:#ffc4ad;outline:none}.ds-field input::placeholder{color:#c86d7f}"
+    },
+    {
+      "name": "More Link",
+      "kind": "custom",
+      "refersTo": "link-more",
+      "description": "Secondary text link (checksum, release notes, privacy policy).",
+      "html": "<a class=\"ds-more\" href=\"#\">SHA-256 checksum</a>",
+      "css": ".ds-more{color:#62bcd6;font-family:\"DM Sans Variable\",system-ui,sans-serif;text-underline-offset:.25em;text-decoration-color:color-mix(in srgb,#62bcd6 45%,transparent)}.ds-more:hover{text-decoration-color:#62bcd6}.ds-more:focus-visible{outline:2px solid #ffc4ad;outline-offset:3px}"
+    },
+    {
+      "name": "Brush Heading",
+      "kind": "custom",
+      "description": "Feature heading with the app highlight brush painted behind it.",
+      "html": "<h2 class=\"ds-h2\"><span class=\"ds-ink\">Highlights that look like ink.</span></h2>",
+      "css": ".ds-h2{margin:0;font-family:\"Bricolage Grotesque Variable\",\"DM Sans Variable\",system-ui,sans-serif;font-weight:750;letter-spacing:-.03em;line-height:1.08;font-size:2.5rem;color:#fff9fa;background:#131010;padding:1rem}.ds-ink{padding:0 .12em;margin:0 -.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%239f3650' d='M6 14 C40 8 90 11 140 9 C200 7 260 12 320 9 C350 8 380 10 394 13 C398 20 396 28 392 33 C330 36 270 31 210 34 C150 36 90 32 40 35 C22 36 10 34 5 30 C2 24 3 18 6 14Z'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:0 72%;background-size:100% 46%}"
+    },
+    {
+      "name": "Screenshot Frame",
+      "kind": "card",
+      "refersTo": "screenshot-frame",
+      "description": "Phone-like frame for a real screenshot when the 3D stage is off.",
+      "html": "<figure class=\"ds-frame\"><div class=\"ds-screen\"></div></figure>",
+      "css": ".ds-frame{margin:0;width:200px;border-radius:28px;padding:7px;background:#230008;border:1px solid #410014;box-shadow:0 30px 60px -20px color-mix(in srgb,#131010 85%,transparent),0 0 80px -30px color-mix(in srgb,#cc5b36 45%,transparent)}.ds-screen{aspect-ratio:9/19.5;border-radius:22px;background:#fff9fa}"
+    },
+    {
+      "name": "Fact List",
+      "kind": "chip",
+      "description": "Hero facts with terracotta dots.",
+      "html": "<ul class=\"ds-facts\"><li>Free</li><li>No account</li><li>No ads</li></ul>",
+      "css": ".ds-facts{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:0;padding:0;list-style:none;color:#ffd1d9;font-family:\"DM Sans Variable\",system-ui,sans-serif;font-size:.95rem}.ds-facts li{display:inline-flex;align-items:center;gap:.5rem}.ds-facts li::before{content:\"\";width:.4rem;height:.4rem;border-radius:50%;background:#cc5b36}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Phone by Candlelight",
+    "overview": "The landing page is a dark wine room lit by one warm flame, and the real app is the only object in it. On wide screens a single 3D phone (rose-gold rim, wine-black body) floats over the right seven columns, sways with the scroll, wipes its screen to each feature's real screenshot, and turns to show its back at the privacy section. Copy stays in the left five columns, large and quiet. Where the stage cannot run, the same screenshots sit inline in phone-like frames.\n\nEverything comes from the app's own palette and face. Wine and peach from the logo, DM Sans from the app, the brush from the app's highlight tool. Decoration is limited to what the product itself does: highlights painted as ink, a flame glow, a fine grayscale grain that hides gradient banding. The legal pages are a separate, plain reading register that follows the system light/dark theme with the app's Classic palette.",
+    "keyCharacteristics": [
+      "Always-night landing: wine-black gradient ground, never a light mode.",
+      "One accent action color (peach with dark text), everything else is ink on night.",
+      "Big tight grotesque claims over calm DM Sans reading text.",
+      "Headings carry the app's highlight brush, painted in on scroll.",
+      "Real screenshots only, shown in the 3D phone or in inline frames."
+    ],
+    "rules": [
+      {
+        "name": "The One Flame Rule",
+        "body": "Peach is the only filled, bright surface on the page: the Download button. Nothing else competes with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Palette-Only Rule",
+        "body": "Every color comes from the app palette through a custom property. The only raw values are the brush SVG fill (a data URI cannot read variables; it mirrors wine-soft) and the phone model's physical finishes in the stage script.",
+        "section": "colors"
+      },
+      {
+        "name": "The Display-for-Claims Rule",
+        "body": "Bricolage only sets headings, the wordmark, the \"by\" line and list numerals. Reading text is always DM Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Warm-Light-Only Rule",
+        "body": "Every glow or shadow is tinted from the palette (peach, terracotta, night). No neutral gray shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the landing on the night palette in both system themes; only the legal pages follow light/dark.",
+      "**Do** use peach with night-1 text for the primary action, and peach for focus.",
+      "**Do** reserve terracotta for small warm accents (bullets, numerals, glow, rim light).",
+      "**Do** show only real app screenshots, in the phone or in the inline frame.",
+      "**Do** gate any WebGL or scroll-driven motion on width, `prefers-reduced-motion` and capability, with a static fallback that shows the same content.",
+      "**Do** put colors, type and borders in CSS with tokens; UnoCSS utilities are for layout only."
+    ],
+    "donts": [
+      "**Don't** use wine as text or as a button fill on the night ground; it lacks contrast.",
+      "**Don't** use neutral gray shadows or untinted glows.",
+      "**Don't** set reading text in Bricolage Grotesque.",
+      "**Don't** load fonts, scripts or images from a third party; everything is self-hosted or bundled.",
+      "**Don't** add mock screens, ratings, testimonials or download counts as visual proof."
+    ]
+  }
+}

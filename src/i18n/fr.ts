@@ -1,0 +1,104 @@
+import type en from './en';
+
+// Same keys as en.ts. Every claim is a shipped feature or stated in the legal pages.
+const fr: typeof en = {
+  lang: 'fr',
+  meta: {
+    title: 'Bible · Onglets, accès rapide et surlignage à l’encre, gratuite sur Android',
+    description:
+      'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage.',
+  },
+  nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/' },
+  hero: {
+    by: 'par Tout est accompli',
+    lead: 'Gardez chaque passage ouvert dans un onglet, tapez un verset pour y aller tout de suite, et surlignez avec un trait qui ressemble à de l’encre.',
+    cta: 'Télécharger pour Android',
+    facts: ['Gratuite', 'Sans compte', 'Sans pub', 'Lecture hors ligne', 'Android 7.0+'],
+  },
+  steps: {
+    tabs: {
+      title: 'Chaque passage reste ouvert.',
+      body: 'Les onglets marchent comme ceux d’un navigateur : la Genèse dans l’un, un psaume dans l’autre, votre Bible anglaise dans un troisième. Chaque onglet garde sa version et sa place.',
+    },
+    goto: {
+      title: 'Tapez un verset. Vous y êtes.',
+      body: 'Écrivez jn 3 16, ps 23 ou gn 1. L’accès rapide comprend les noms de livres abrégés, propose des suggestions pendant la saisie et vous mène droit au verset.',
+    },
+    highlights: {
+      title: 'Un surlignage comme à l’encre.',
+      body: 'Le pinceau passe sur les mots d’un trait doux et irrégulier, dans la couleur choisie depuis un tiroir coulissant. Signets et notes se placent dans la marge.',
+    },
+    parallel: {
+      title: 'Deux versions côte à côte.',
+      body: 'Un appui long sur un verset le compare dans vos Bibles, puis ouvre l’une d’elles dans un panneau partagé pour lire les deux ensemble.',
+    },
+    search: {
+      title: 'Cherchez chaque mot.',
+      body: 'La recherche plein texte se fait sur votre téléphone, dans toutes les Bibles installées.',
+    },
+    library: {
+      title: 'Tout retrouver.',
+      body: 'La Bibliothèque réunit vos signets, notes et surlignages au même endroit, filtrés par livre.',
+    },
+    offline: {
+      title: 'Téléchargez une fois. Lisez partout.',
+      body: 'Choisissez des Bibles dans des dépôts ouverts, comme un système Linux installe ses paquets, ou ajoutez le vôtre. Une fois sur votre téléphone, une Bible n’a plus besoin de connexion.',
+    },
+    styles: {
+      title: 'À votre goût.',
+      body: 'Classique ou Crayon, un style dessiné à la main aux titres au pinceau. Clair ou sombre. Taille du texte, interligne, et mise en forme des versets copiés.',
+    },
+    daily: {
+      title: 'Un verset chaque matin.',
+      body: 'Le verset du jour vous attend dans l’app, arrive en notification à l’heure choisie et reste sur un widget d’écran d’accueil.',
+    },
+  },
+  goto: {
+    label: 'Essayez l’accès rapide',
+    placeholder: 'jn 3 16',
+    hint: 'Un livre, un chapitre, un verset.',
+    noMatch: 'Aucun livre ne correspond pour l’instant.',
+    tooFar: "{book} compte {n} chapitres.",
+    opens: 'Dans l’app, cela ouvre le passage.',
+  },
+  private: {
+    title: 'Gratuite. Privée. À vous.',
+    body: 'Sans compte, sans pub, sans statistiques, sans pistage. Vos notes, surlignages et signets restent sur votre téléphone.',
+    sync: 'Vous les voulez aussi sur un autre téléphone ? La synchronisation Google Drive est là si vous l’activez, et vous pouvez exporter une sauvegarde à tout moment.',
+    policy: 'Lire la politique de confidentialité (en anglais)',
+  },
+  download: {
+    title: 'Installez Bible.',
+    body: 'Un seul APK, tiré directement des versions publiques de l’app. Les mises à jour arrivent ensuite dans l’app.',
+    cta: 'Télécharger l’APK',
+    checksum: 'Somme de contrôle SHA-256',
+    notes: 'Notes de version',
+    howTitle: 'L’installer',
+    how: [
+      'Ouvrez cette page sur votre téléphone Android et téléchargez l’APK.',
+      'Quand Android le demande, autorisez votre navigateur à installer des apps.',
+      'Ouvrez le fichier et touchez Installer.',
+    ],
+    requires: 'Nécessite Android 7.0 ou plus récent.',
+  },
+  footer: {
+    privacy: 'Confidentialité',
+    terms: 'Conditions d’utilisation',
+    releases: 'Toutes les versions',
+  },
+  alt: {
+    tabs: 'Le lecteur avec trois onglets ouverts',
+    goto: 'L’accès rapide ouvert, avec des suggestions pour une référence tapée',
+    reader: 'Un chapitre avec des surlignages au pinceau, un signet et une note',
+    parallel: 'Deux versions de la Bible dans un panneau partagé',
+    search: 'Des résultats de recherche pour un mot',
+    library: 'La Bibliothèque avec signets, notes et surlignages',
+    downloads: 'La liste des Bibles à télécharger',
+    'reader-dark': 'Le lecteur en mode sombre',
+    'reader-crayon': 'Le lecteur dans le style Crayon dessiné à la main',
+    'daily-verse': 'La page du verset du jour',
+    widget: 'Le widget du verset du jour sur un écran d’accueil Android',
+  },
+};
+
+export default fr;
