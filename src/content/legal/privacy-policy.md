@@ -1,0 +1,69 @@
+# Privacy Policy
+
+**App:** Bible (Android, package `mg.toutestaccompli.bible`), published by Tout est accompli.
+**Last updated:** 2026-11-27
+
+This policy explains what the Bible app does with your data. In short: the app has no account, no ads, no analytics and no tracking. Your data stays on your phone, unless you turn on Google Drive sync, which stores a copy in your own Google Drive.
+
+## 1. Data stored on your device
+
+The app keeps these on your phone, in its private storage:
+
+- **Your study data:** bookmarks, highlights, notes, open tabs and app preferences.
+- **Display settings:** theme, font, text size and similar choices.
+- **Downloaded Bibles** and their search index.
+- **Your Bible repositories:** the list of repositories you added, with their order and on/off state.
+- **Sync settings**, if you use Google Drive sync: which categories sync, the interval, the last sync time and error, and a random device identifier.
+
+The developer never receives this data. Uninstalling the app or clearing its data deletes it.
+
+## 2. Network requests
+
+The app connects to the internet only for these:
+
+| What | Where | Data sent |
+|------|-------|-----------|
+| Bible catalog and Bible downloads | GitHub (`raw.githubusercontent.com`), and any other repository you add yourself | Standard HTTP request (your IP address, the file asked for) |
+| Checking for and downloading app updates | `bible-vercel.vercel.app` (a relay to GitHub releases) and GitHub | Standard HTTP request, including the app's name as user agent |
+| Google Drive sync (optional, off by default) | Google (`www.googleapis.com`; `oauth2.googleapis.com` to give the access back) | See section 3 |
+| Links you tap (for example in About) | The site you open, in your browser | Whatever your browser sends |
+
+These services see your IP address like any website does, and handle it under their own privacy policies: [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Vercel](https://vercel.com/legal/privacy-policy), [Google](https://policies.google.com/privacy). The app sends no identifier, account or study data in these requests.
+
+## 3. Google Drive sync (optional)
+
+If you connect a Google account in **Settings › Data and backup › Google Drive sync**:
+
+- **Permission asked:** only `drive.appdata`. This gives the app access to a hidden folder in your Google Drive that only this app can see. The app cannot see, read or change any of your other Drive files.
+- **What is stored there:** a file `sync.json` with the categories you chose to sync (bookmarks, highlights, notes, tabs and app preferences, and the addresses of your Bible repositories), the deletions needed to sync them, and the random device identifiers of your devices. While a sync runs, a short-lived lock file `lock-<device>.json` is also stored there.
+- **Why:** only to keep your study data the same on your devices. It is not used for anything else, not shown to anyone, and not sent to the developer. It is not encrypted by the app beyond Google's own storage protection.
+- **Sign-in:** Google Play Services handles the sign-in. The app gets a short-lived access token for each sync and doesn't save it.
+- **Restoring on a new device:** on the first screen, **Restore from Google Drive** reads `sync.json` once to restore your data on this phone. The app gives the access back to Google right away. To keep syncing, turn the sync on in Settings.
+- **Background sync:** if you choose an interval, Android runs the sync in the background, also when the app is closed.
+- **Stopping:** turn off a category, or disconnect, in the same settings page. Disconnecting stops all syncing; the file already in Drive stays until you delete it.
+- **Deleting the Drive copy:** in Google Drive on the web, open **Settings › Manage apps**, find Bible, and choose **Delete hidden app data**. You can also remove the app's access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+
+The app's use of information received from Google APIs follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+
+## 4. Backup files
+
+**Export** writes a file with your study data to the place you choose. **Import** reads a file you pick. The app sends neither anywhere. Keep exported files safe: they contain your notes in plain text.
+
+## 5. Android permissions
+
+- **Internet:** for the requests in section 2.
+- **Install packages:** to install an app update you accepted.
+- **Notifications:** for the daily verse and sync messages (for example "notes to resolve").
+- **Run at startup:** to schedule the daily verse again after the phone restarts.
+
+## 6. Children
+
+The app collects no personal data, from children or anyone else.
+
+## 7. Changes to this policy
+
+When the app's handling of data changes, this policy is updated and its date changes. The current version is always at this address.
+
+## 8. Contact
+
+Questions about this policy: open an issue at [github.com/rajaomariajaona/bible-db/issues](https://github.com/rajaomariajaona/bible-db/issues), or use the links at [linktr.ee/_tout_est_accompli](https://linktr.ee/_tout_est_accompli).

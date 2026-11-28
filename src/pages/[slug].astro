@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('legal');
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+// The doc's own first heading is the page title, so a renamed doc needs no code change.
+const title = headings[0]?.text ?? doc.id;
+---
+
+<Base title={`${title} · Bible`}>
+  <main class="max-w-3xl mx-auto px-4 py-10 sm:py-16">
+    <a class="back inline-flex items-center gap-2 mb-8" href="/">
+      <img src="/logo.svg" alt="" width="28" height="28" />
+      Bible
+    </a>
+    <article>
+      <Content />
+    </article>
+  </main>
+</Base>
+
+<style>
+  .back {
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .back:hover {
+    color: var(--primary);
+  }
+</style>
