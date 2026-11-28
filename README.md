@@ -1,6 +1,6 @@
 # Bible website
 
-Homepage and legal pages for the Bible Android app, built with Astro.
+Landing page (EN/FR, direct APK download) and legal pages for the Bible Android app, built with Astro.
 
 ```bash
 pnpm install

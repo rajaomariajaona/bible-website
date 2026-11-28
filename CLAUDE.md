@@ -4,7 +4,7 @@
 
 ## Overview
 
-Static Astro site for the Bible Android app: a homepage (logo + links) and the two legal pages, `/privacy-policy` and `/terms-of-service`. The privacy policy URL is the one given to Google (OAuth consent screen), so keep these routes stable.
+Static Astro site for the Bible Android app: a landing page in English (`/`) and French (`/fr/`) with a direct APK download, and the two legal pages, `/privacy-policy` and `/terms-of-service` (English only). The privacy policy URL is the one given to Google (OAuth consent screen), so keep these routes stable.
 
 ## Commands
 
@@ -16,6 +16,14 @@ pnpm preview    # serve dist/
 pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 ```
 
+## Landing page
+
+- `src/components/Landing.astro` renders both languages. All copy lives in `src/i18n/en.ts` and `src/i18n/fr.ts`, which have the same keys. Every claim must be a shipped feature (the app's CHANGELOG) or stated in the legal docs: no testimonials, ratings or download counts. Product facts are in `PRODUCT.md`, the visual system in `DESIGN.md`.
+- Screenshots in `src/assets/screenshots/*.png` are real captures made by the app's screenshot test (`just screenshots <device> --out <this folder>` in the app repo). A `<name>-fr.png` replaces `<name>.png` on `/fr/`. A missing shot just leaves its section without an image.
+- The 3D phone (`src/scripts/stage.ts`, three.js + GSAP ScrollTrigger, bundled from npm) runs only when an inline script in `Base.astro` sets `stage-on` (≥960px, motion allowed, WebGL2). Otherwise the same screenshots show inline. Each section names its shots in `data-shots`.
+- The download links point at `releases/latest/download/bible-by-tout-est-accompli.apk` on the public `bible-db` repo, so they never go stale. No version number is shown.
+- `node src/scripts/books.test.ts` checks the quick go-to demo parser.
+
 ## Legal pages
 
 - `src/content/legal/*.md` are copied from the app's source repo on each app release (and on manual runs of its sync workflow). **Never edit them here**: the next sync overwrites them. Change them in the app repo.
@@ -26,7 +34,8 @@ pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 - UnoCSS with `@unocss/preset-wind4` is for **layout only**: display, flex, grid, gap, padding, margin, sizes, alignment, position, breakpoints. The `blocklist` in `uno.config.ts` makes color, typography, border, radius and shadow utilities generate nothing. Don't loosen it. After any change to it, run `pnpm check:uno` and add the new cases to `scripts/check-uno.ts`.
 - Everything else is CSS: the tokens and element styles in `src/styles/global.css`, or a component's scoped `<style>`. Use the tokens (`--surface`, `--on-surface`, `--on-surface-variant`, `--primary`, `--primary-container`, `--outline-variant`), never raw colors.
 - The tokens mirror the app's Classic theme, light and dark (`prefers-color-scheme`). If the app's palette changes, update them to match.
-- Font: DM Sans, self-hosted with `@fontsource-variable/dm-sans`.
+- Fonts: DM Sans (the app's face) for reading, and Bricolage Grotesque for display, both self-hosted with `@fontsource-variable/*`.
+- The landing page is always night (the `--night-*`, `--wine*`, `--peach*`, `--terracotta`, `--ink*` tokens, from the app's full palette). The legal pages follow light/dark.
 
 ## Deploy
 

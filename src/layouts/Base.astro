@@ -3,18 +3,39 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
+  lang?: string;
+  description?: string;
+  /** Same page in other languages: `{ fr: '/fr/' }`. */
+  alternates?: Record<string, string>;
+  /** Landing only: decides before first paint whether the 3D phone runs. */
+  stage?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, lang = 'en', description, alternates = {}, stage = false } = Astro.props;
 ---
 
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="google-site-verification" content="S4KY3OcZxm70ml_rIh-Y9_MfqJ7cz0sZV7QC60pdDkQ" />
+    {description && <meta name="description" content={description} />}
+    {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
     <title>{title}</title>
+    {
+      stage && (
+        <script is:inline>
+          // Set before paint so the inline screenshots never flash on wide screens.
+          (() => {
+            const ok =
+              matchMedia('(min-width: 960px) and (prefers-reduced-motion: no-preference)').matches &&
+              !!document.createElement('canvas').getContext('webgl2');
+            if (ok) document.documentElement.classList.add('stage-on');
+          })();
+        </script>
+      )
+    }
   </head>
   <body>
     <slot />
