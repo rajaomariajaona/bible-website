@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bible-website.pages.dev/sitemap.xml
+Sitemap: https://bible-by-tout-est-accompli.pages.dev/sitemap.xml
