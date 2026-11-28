@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:uno": "node scripts/check-uno.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

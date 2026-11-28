@@ -13,6 +13,7 @@ pnpm install
 pnpm dev        # dev server
 pnpm build      # static build to dist/
 pnpm preview    # serve dist/
+pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 ```
 
 ## Legal pages
@@ -22,7 +23,7 @@ pnpm preview    # serve dist/
 
 ## Styling
 
-- UnoCSS with `@unocss/preset-wind4` is for **layout only**: display, flex, grid, gap, padding, margin, sizes, alignment, position, breakpoints. The `blocklist` in `uno.config.ts` makes color, typography, border, radius and shadow utilities generate nothing. Don't loosen it.
+- UnoCSS with `@unocss/preset-wind4` is for **layout only**: display, flex, grid, gap, padding, margin, sizes, alignment, position, breakpoints. The `blocklist` in `uno.config.ts` makes color, typography, border, radius and shadow utilities generate nothing. Don't loosen it. After any change to it, run `pnpm check:uno` and add the new cases to `scripts/check-uno.ts`.
 - Everything else is CSS: the tokens and element styles in `src/styles/global.css`, or a component's scoped `<style>`. Use the tokens (`--surface`, `--on-surface`, `--on-surface-variant`, `--primary`, `--primary-container`, `--outline-variant`), never raw colors.
 - The tokens mirror the app's Classic theme, light and dark (`prefers-color-scheme`). If the app's palette changes, update them to match.
 - Font: DM Sans, self-hosted with `@fontsource-variable/dm-sans`.
