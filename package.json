@@ -12,6 +12,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@unocss/astro": "^66.13.0",
+    "@unocss/preset-wind4": "^66.13.0",
+    "unocss": "^66.13.0"
   }
 }
