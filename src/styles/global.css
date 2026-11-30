@@ -13,20 +13,18 @@
   --font: 'DM Sans Variable', system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', 'DM Sans Variable', system-ui, sans-serif;
 
-  /* Landing page: always night. From the app palette (app_colors.dart). */
-  --night-0: #131010;
-  --night-1: #230008;
-  --night-2: #410014;
+  /* Landing page: always light, whatever the system theme. From the app palette (app_colors.dart). */
+  --paper: #fff9fa;
+  --blush: #ffeef2;
+  --peach-pale: #ffe5d8;
+  --peach: #ffc4ad;
   --wine: #7f0032;
   --wine-soft: #9f3650;
   --terracotta: #cc5b36;
-  --peach: #ffc4ad;
-  --peach-pale: #ffe5d8;
-  --teal-light: #62bcd6;
-  --ink: #fff9fa;
-  --ink-muted: #ffd1d9;
-  --ink-faint: #c86d7f;
-  --hairline: #410014;
+  --ink: #230008;
+  --ink-muted: #524d4e;
+  --ink-faint: #757071;
+  --hairline: #d2cccd;
 }
 
 @media (prefers-color-scheme: dark) {

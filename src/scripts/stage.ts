@@ -4,20 +4,14 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  ACESFilmicToneMapping,
-  AdditiveBlending,
   Box3,
-  BufferAttribute,
   CanvasTexture,
-  Color,
   Group,
   Mesh,
   MeshBasicMaterial,
-  MeshPhysicalMaterial,
+  MeshStandardMaterial,
   PerspectiveCamera,
   PlaneGeometry,
-  PMREMGenerator,
-  PointLight,
   Scene,
   ShaderMaterial,
   SRGBColorSpace,
@@ -26,7 +20,6 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -39,7 +32,8 @@ const PHONE_H = 1.68;
 const screenShader = {
   vertexShader: /* glsl */ `
     varying vec2 vUv;
-    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    // glTF UVs start at the top; the screenshots are loaded flipped, so turn v around.
+    void main() { vUv = vec2(uv.x, 1.0 - uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: /* glsl */ `
     uniform sampler2D uA; uniform sampler2D uB;
     uniform float uMix; uniform float uPlaneAspect;
@@ -59,32 +53,22 @@ const screenShader = {
     }`,
 };
 
-// The model's materials (public/models/phone.glb, exported from the Handphone .blend), repainted in the app palette.
-// These are physical finishes (metal tints tuned under the lights), not theme colors, so they stay here.
-const finishes: Record<string, () => MeshPhysicalMaterial> = {
-  // Rim and side buttons: rose gold, from the logo's peach.
-  'Material.004': () => new MeshPhysicalMaterial({ color: '#e7b9a8', metalness: 1, roughness: 0.28 }),
-  'Material.005': () => new MeshPhysicalMaterial({ color: '#e7b9a8', metalness: 1, roughness: 0.3 }),
-  // Body: wine black.
-  'Material.007': () =>
-    new MeshPhysicalMaterial({ color: '#2a0d15', metalness: 0.55, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.18 }),
-  // Camera bump and lens.
-  'Material.009': () => new MeshPhysicalMaterial({ color: '#1a0a0e', metalness: 0.4, roughness: 0.3, clearcoat: 1 }),
-  'Material.008': () => new MeshPhysicalMaterial({ color: '#050304', metalness: 0, roughness: 0.05, clearcoat: 1 }),
-};
-const SCREEN_MATERIAL = 'Material.006';
+// public/models/phone.glb comes from Blender with its color and lighting baked into one texture
+// (wine body, rose-gold camera ring), on its second UV set. It is drawn unlit, so no scene lights.
+// The screen keeps the first UV set and shows the screenshots.
+const SCREEN_MATERIAL = 'Screen';
 
 /** A palette token from global.css, so the scene follows the site's colors. */
 const tok = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-function glowTexture(): CanvasTexture {
+/** A soft wine shadow behind the phone, so it lifts off the light page. */
+function shadowTexture(): CanvasTexture {
   const c = document.createElement('canvas');
   c.width = c.height = 256;
   const g = c.getContext('2d')!;
   const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-  grad.addColorStop(0, tok('--peach'));
-  const [r, g2, b] = (tok('--terracotta').slice(1).match(/../g) ?? []).map((h) => parseInt(h, 16));
-  grad.addColorStop(0.35, `rgba(${r},${g2},${b},0.35)`);
+  const [r, g2, b] = (tok('--wine').slice(1).match(/../g) ?? []).map((h) => parseInt(h, 16));
+  grad.addColorStop(0, `rgba(${r},${g2},${b},0.5)`);
   grad.addColorStop(1, `rgba(${r},${g2},${b},0)`);
   g.fillStyle = grad;
   g.fillRect(0, 0, 256, 256);
@@ -105,48 +89,21 @@ async function logoTexture(): Promise<Texture> {
   return t;
 }
 
-/** Planar UVs over the screen face, in the phone's own frame (screen facing +Z, up +Y). */
-function screenUvs(screen: Mesh, root: Group) {
-  root.updateMatrixWorld(true);
-  const pos = screen.geometry.getAttribute('position');
-  const v = new Vector3();
-  const pts: Vector3[] = [];
-  for (let i = 0; i < pos.count; i++) pts.push(v.fromBufferAttribute(pos, i).applyMatrix4(screen.matrixWorld).clone());
-  const box = new Box3().setFromPoints(pts);
-  const size = box.getSize(new Vector3());
-  const uv = new Float32Array(pos.count * 2);
-  pts.forEach((p, i) => {
-    uv[i * 2] = (p.x - box.min.x) / size.x;
-    uv[i * 2 + 1] = (p.y - box.min.y) / size.y;
-  });
-  screen.geometry.setAttribute('uv', new BufferAttribute(uv, 2));
-  return size;
-}
-
 export async function startStage(canvas: HTMLCanvasElement, shots: Record<string, string>) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.toneMapping = ACESFilmicToneMapping;
   renderer.outputColorSpace = SRGBColorSpace;
 
   const scene = new Scene();
-  const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   const camera = new PerspectiveCamera(30, 1, 0.1, 50);
   camera.position.set(0, 0, 6);
 
-  const warm = new PointLight(new Color(tok('--peach')), 18, 12);
-  warm.position.set(-2, 2, 3);
-  const rim = new PointLight(new Color(tok('--terracotta')), 14, 12);
-  rim.position.set(2.5, -1, -1.5);
-  scene.add(warm, rim);
-
-  const glow = new Mesh(
-    new PlaneGeometry(3.4, 3.4),
-    new MeshBasicMaterial({ map: glowTexture(), transparent: true, blending: AdditiveBlending, depthWrite: false, opacity: 0.55 }),
+  const shadow = new Mesh(
+    new PlaneGeometry(1.6, 3),
+    new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: 0.35 }),
   );
-  glow.position.z = -1.2;
+  shadow.position.z = -1.2;
 
   const loader = new TextureLoader();
   const textures = new Map<string, Promise<Texture>>();
@@ -183,14 +140,16 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     uAspectB: { value: aspect(first) },
   };
   let screen: Mesh | undefined;
+  let body: Mesh | undefined;
   model.traverse((o) => {
     if (!(o instanceof Mesh)) return;
-    const name = (o.material as { name?: string }).name ?? '';
+    const { name, map } = o.material as MeshStandardMaterial;
+    if (name === 'Case') body = o;
     if (name === SCREEN_MATERIAL) {
       screen = o;
       o.material = new ShaderMaterial({ ...screenShader, uniforms });
-    } else if (finishes[name]) {
-      o.material = finishes[name]();
+    } else {
+      o.material = new MeshBasicMaterial({ map });
     }
   });
   const fit = new Group();
@@ -198,9 +157,10 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
   const box = new Box3().setFromObject(model);
   const size = box.getSize(new Vector3());
   model.position.sub(box.getCenter(new Vector3()));
-  // Taller phones than the model's 0.54 ratio: stretch it to the screenshots' ratio so no screen content is cropped.
+  // Stretch the phone to the screenshots' ratio so no screen content is cropped. The screen keeps the model's own UVs.
   if (screen) {
-    const s = screenUvs(screen, fit);
+    fit.updateMatrixWorld(true);
+    const s = new Box3().setFromObject(screen).getSize(new Vector3());
     const stretch = s.x / s.y / aspect(first);
     fit.scale.set(PHONE_H / size.y / stretch, PHONE_H / size.y, PHONE_H / size.y / stretch);
     uniforms.uPlaneAspect.value = aspect(first);
@@ -208,14 +168,16 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     fit.scale.setScalar(PHONE_H / size.y);
   }
 
-  // The logo on the back, under the camera bump.
+  // The logo on the back, under the camera bump. The bump sticks out further, so sit on the body's back face.
   const back = new Mesh(new PlaneGeometry(0.34, 0.34), new MeshBasicMaterial({ map: logo, transparent: true }));
   back.rotation.y = Math.PI;
-  back.position.set(0, -0.12, -(size.z * fit.scale.z) / 2 - 0.004);
+  fit.updateMatrixWorld(true);
+  const backZ = body ? new Box3().setFromObject(body).min.z : -(size.z * fit.scale.z) / 2;
+  back.position.set(0, -0.12, backZ - 0.004);
 
   const phone = new Group();
   phone.add(fit, back);
-  scene.add(glow, phone);
+  scene.add(shadow, phone);
 
   // Screen swaps: one ink wipe at a time, the latest request wins.
   let current = firstKey;
@@ -249,8 +211,9 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const visibleH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
-    pose.x = visibleH * camera.aspect * 0.2;
-    pose.scale = (visibleH * 0.8) / PHONE_H;
+    // Centered over the tinted panel in columns 7 to 12.
+    pose.x = visibleH * camera.aspect * 0.25;
+    pose.scale = (visibleH * 0.74) / PHONE_H;
   }
   resize();
   window.addEventListener('resize', resize);
@@ -320,8 +283,8 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     phone.position.set(pose.x, pose.lift + Math.sin(t * 0.9) * 0.035, 0);
     phone.rotation.set(pose.rx + tilt.x, pose.ry + pose.flip + tilt.y, Math.sin(t * 0.6) * 0.015);
     phone.scale.setScalar(pose.scale);
-    glow.position.x = pose.x - 0.1;
-    glow.position.y = pose.lift * 0.6;
+    shadow.position.x = pose.x + 0.15;
+    shadow.position.y = pose.lift * 0.6 - 0.15;
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
