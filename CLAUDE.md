@@ -23,6 +23,7 @@ pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 - The 3D phone (`src/scripts/stage.ts`, three.js + GSAP ScrollTrigger, bundled from npm) runs only when an inline script in `Base.astro` sets `stage-on` (≥960px, motion allowed, WebGL2). Otherwise the same screenshots show inline. Each section names its shots in `data-shots`.
 - The download links point at `releases/latest/download/bible-by-tout-est-accompli.apk` on the public `bible-db` repo, so they never go stale. No version number is shown.
 - `node src/scripts/books.test.ts` checks the quick go-to demo parser.
+- `public/og.png` and `public/og-fr.png` are the 1200×630 link-preview cards (Open Graph tags in `Base.astro`). They are static renders of the site's type and palette with `reader.png` / `reader-fr.png`, so remake them if the hero copy or the reader shot changes.
 
 ## Legal pages
 

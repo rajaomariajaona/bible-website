@@ -50,6 +50,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
   lang={lang}
   description={t.meta.description}
   alternates={{ [lang]: lang === 'fr' ? '/fr/' : '/', [other]: t.nav.switchHref }}
+  image={lang === 'fr' ? '/og-fr.png' : '/og.png'}
   stage
 >
   <canvas class="stage" aria-hidden="true" data-textures={JSON.stringify(textures)}></canvas>
@@ -61,7 +62,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
     </a>
     <nav class="flex items-center gap-5">
       <a class="switch" href={t.nav.switchHref} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
-      <a class="pill" href="#download">{t.nav.download}</a>
+      <a class="pill inline-flex items-center" href="#download">{t.nav.download}</a>
     </nav>
   </header>
 
@@ -304,7 +305,9 @@ const other = lang === 'fr' ? 'en' : 'fr';
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
-    padding: 0.45rem 1rem;
+    /* 44px tall: a comfortable thumb target. */
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
     border-radius: 999px;
     border: 1px solid var(--wine);
     transition: background-color 0.2s;

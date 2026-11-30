@@ -76,7 +76,8 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.wine}"
     rounded: "{rounded.pill}"
-    padding: "0.45rem 1rem"
+    padding: "0 1.1rem"
+    height: "2.75rem"
   button-pill-hover:
     backgroundColor: "{colors.blush}"
   input-field:
@@ -185,7 +186,7 @@ Soft, phone-like geometry. Fully round pills for the nav download link and the g
 
 ### Buttons
 - **Primary (Download):** wine fill, paper text, 700 weight, 1.1rem, pill corners, a stroked down-arrow SVG icon (2.2 stroke, round caps) before the label. Hover lifts 2px with a stronger wine shadow over 0.25s `cubic-bezier(0.16, 1, 0.3, 1)`. Pressed, it settles and shrinks to 98% over 0.1s.
-- **Pill (header Download):** transparent, 1px wine border, wine text, 600 weight, 0.95rem; hover fills blush, pressed fills peach-pale.
+- **Pill (header Download):** 2.75rem (44px) tall, transparent, 1px wine border, wine text, 600 weight, 0.95rem; hover fills blush, pressed fills peach-pale.
 - **Focus:** 2px wine outline, 3px offset, on every link and input.
 
 ### Links
