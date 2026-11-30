@@ -1,8 +1,8 @@
-// The 3D phone that travels down the landing page. Started only when <html> has `stage-on`
-// (wide screen, motion allowed, WebGL available; see Base.astro); otherwise the page shows
-// the same screenshots inline.
+// The 3D phone that stays on screen while the landing's pages turn. Started only when <html>
+// has `stage-on` (the deck plus WebGL2; see Base.astro); otherwise the page shows the same
+// screenshots inline. Each `deck:page` event gives it the page's pose and screens.
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import type { DeckPage } from './deck';
 import {
   Box3,
   CanvasTexture,
@@ -22,10 +22,26 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-gsap.registerPlugin(ScrollTrigger);
-
 /** Height of the phone in scene units; the layout sizes it to the viewport from this. */
 const PHONE_H = 1.68;
+
+/** Seconds each screen stays up on a page that shows several; they cycle once, then hold (WCAG 2.2.2). */
+const CYCLE_S = 2.8;
+
+/**
+ * Where the phone stands on each page (`data-pose`), relative to its place over the right panel:
+ * x and s scale that place and size, ry/rx turn it, flip shows its back, lift moves it off screen.
+ */
+const POSES: Record<string, { x?: number; s?: number; ry: number; rx?: number; flip?: number; lift?: number }> = {
+  hero: { ry: -0.22 },
+  feature: { ry: -0.32 },
+  'feature-alt': { ry: 0.2 },
+  goto: { x: 0.96, s: 1.1, ry: -0.05, rx: 0.02 },
+  study: { ry: 0.12, rx: 0.1 },
+  away: { s: 0.9, ry: -0.6, lift: -3.4 },
+  back: { ry: 0.1, flip: Math.PI },
+  download: { s: 0.82, ry: -0.4, rx: 0.12 },
+};
 
 // Ink wipe between two screenshots: the new one flows down the screen with an uneven, brush-like edge.
 // The model's own screen face is the canvas, so its rounded corners come from the mesh.
@@ -189,6 +205,7 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     wanted = key;
     if (wiping || key === current || !shots[key]) return;
     wiping = true;
+    dispatchEvent(new CustomEvent('stage:shot', { detail: key }));
     const t = await load(key);
     uniforms.uB.value = t;
     uniforms.uAspectB.value = aspect(t);
@@ -204,8 +221,14 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
   // Warm the next textures without blocking the first frame.
   keys.forEach((k) => setTimeout(() => load(k), 400));
 
-  // Layout: the phone sits over the right part of the page, sized to the viewport height.
-  const pose = { x: 0, y: 0, ry: -0.35, rx: 0.06, flip: 0, scale: 1, lift: -2.6 };
+  // Layout: the phone sits over the right panel (columns 7 to 12), sized to the viewport height.
+  const base = { x: 0, scale: 1 };
+  const pose = { x: 0, ry: -0.35, rx: 0.06, flip: 0, scale: 1, lift: -2.6 };
+  let page: HTMLElement | null = document.querySelector<HTMLElement>('[data-page].is-active');
+  const target = (el: HTMLElement | null) => {
+    const p = POSES[el?.dataset.pose ?? ''] ?? POSES.hero;
+    return { x: base.x * (p.x ?? 1), scale: base.scale * (p.s ?? 1), ry: p.ry, rx: p.rx ?? 0.06, flip: p.flip ?? 0, lift: p.lift ?? 0 };
+  };
   function resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -213,55 +236,32 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const visibleH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
-    // Centered over the tinted panel in columns 7 to 12.
-    pose.x = visibleH * camera.aspect * 0.25;
-    pose.scale = (visibleH * 0.74) / PHONE_H;
+    base.x = visibleH * camera.aspect * 0.25;
+    base.scale = (visibleH * 0.74) / PHONE_H;
+    const { x, scale } = target(page);
+    Object.assign(pose, { x, scale });
   }
   resize();
   window.addEventListener('resize', resize);
 
-  // Entrance: rises into place once.
-  gsap.to(pose, { lift: 0, ry: -0.22, duration: 1.8, ease: 'expo.out', delay: 0.15 });
-
-  // Each section names the shots it shows; a section with two splits its scroll between them.
-  document.querySelectorAll<HTMLElement>('[data-shots]').forEach((el) => {
-    const list = el.dataset.shots!.split(',');
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 55%',
-      end: 'bottom 45%',
-      onToggle: (self) => self.isActive && show(list[0]),
-      onUpdate: (self) => show(list[Math.min(list.length - 1, Math.floor(self.progress * list.length))]),
-    });
-  });
-
-  // The whole scroll sways the phone; "Yours" turns it around to its back.
-  ScrollTrigger.create({
-    start: 0,
-    end: 'max',
-    onUpdate: (self) => {
-      gsap.to(pose, { ry: -0.22 + Math.sin(self.progress * Math.PI * 5) * 0.3, duration: 0.8, ease: 'power3.out', overwrite: 'auto' });
-    },
-  });
-  const turn = document.querySelector<HTMLElement>('[data-turn]');
-  if (turn) {
-    gsap.to(pose, {
-      flip: Math.PI,
-      ease: 'none',
-      scrollTrigger: { trigger: turn, start: 'top 75%', end: 'center 50%', scrub: 0.6 },
-    });
-    gsap.to(pose, {
-      flip: Math.PI * 2,
-      ease: 'none',
-      immediateRender: false,
-      scrollTrigger: { trigger: turn, start: 'bottom 70%', end: 'bottom 20%', scrub: 0.6 },
-    });
+  // Each page: a pose, and its screens (cycled when it names several).
+  let cycle = 0;
+  function enter(el: HTMLElement | null, first = false) {
+    page = el;
+    gsap.to(pose, { ...target(el), duration: first ? 1.8 : 1.1, ease: first ? 'expo.out' : 'expo.inOut', delay: first ? 0.15 : 0, overwrite: true });
+    clearInterval(cycle);
+    const list = (el?.dataset.shots ?? '').split(',').filter((k) => shots[k]);
+    if (!list.length) return;
+    show(list[0]);
+    let i = 0;
+    if (list.length > 1)
+      cycle = window.setInterval(() => {
+        show(list[++i]);
+        if (i === list.length - 1) clearInterval(cycle);
+      }, CYCLE_S * 1000);
   }
-  // Fades out over the footer so it never sits on the legal links.
-  const footer = document.querySelector('footer');
-  if (footer) {
-    gsap.to(canvas, { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: footer, start: 'top bottom', end: 'top 60%', scrub: true } });
-  }
+  enter(page, true);
+  addEventListener('deck:page', (e) => enter((e as CustomEvent<DeckPage>).detail.page));
 
   // A little parallax from the pointer, eased in the render loop.
   const pointer = { x: 0, y: 0 };

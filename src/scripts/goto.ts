@@ -1,5 +1,15 @@
-// The live quick go-to demo: the same short references the app understands.
+// The quick go-to demo: the same short references the app understands. It types sample
+// references on its own, once through, unless the visitor focuses the field and takes over.
+// shortcut: suggestions come from the site's books.ts suggest(); swap in the app's real go-to function when provided.
 import { suggest } from './books';
+
+/** What the demo types, in order: a verse, a chapter, a book, and one chapter past the end. */
+const SAMPLES = {
+  en: ['jn 3 16', 'ps 23', 'gen 1 1', 'rom 8 28', 'jn 30'],
+  fr: ['jn 3 16', 'ps 23', 'gn 1 1', 'rm 8 28', 'jn 30'],
+};
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export function startGoto(root: HTMLElement) {
   const input = root.querySelector('input')!;
@@ -35,4 +45,62 @@ export function startGoto(root: HTMLElement) {
   }
   input.addEventListener('input', render);
   render();
+
+  const samples = SAMPLES[lang];
+  // Screen readers hear the visitor's own typing, not every letter of the demo.
+  list.setAttribute('aria-live', 'off');
+  let stopped = false;
+  input.addEventListener(
+    'focus',
+    () => {
+      stopped = true;
+      list.setAttribute('aria-live', 'polite');
+      input.value = '';
+      render();
+    },
+    { once: true },
+  );
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    input.value = samples[0];
+    render();
+    return;
+  }
+
+  // Types only while it can be seen: the active deck page, or in view when the page scrolls.
+  const page = root.closest<HTMLElement>('[data-page]');
+  let inView = false;
+  new IntersectionObserver(([e]) => (inView = e.isIntersecting)).observe(root);
+  const live = () =>
+    document.documentElement.classList.contains('deck-on') ? !!page?.classList.contains('is-active') : inView;
+  async function ready() {
+    while (!stopped && !live()) await sleep(250);
+    return !stopped;
+  }
+  async function type(text: string) {
+    if (!(await ready())) return false;
+    input.value = text;
+    render();
+    return true;
+  }
+
+  // One run through the samples, then it rests on the first (WCAG 2.2.2: no endless motion).
+  (async () => {
+    for (const q of samples) {
+      for (let n = 1; n <= q.length; n++) {
+        if (!(await type(q.slice(0, n)))) return;
+        await sleep(80 + Math.random() * 70);
+      }
+      await sleep(1900);
+      for (let n = q.length - 1; n >= 0; n--) {
+        if (!(await type(q.slice(0, n)))) return;
+        await sleep(30);
+      }
+      await sleep(450);
+    }
+    for (let n = 1; n <= samples[0].length; n++) {
+      if (!(await type(samples[0].slice(0, n)))) return;
+      await sleep(80 + Math.random() * 70);
+    }
+  })();
 }

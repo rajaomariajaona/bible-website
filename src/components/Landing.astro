@@ -30,17 +30,35 @@ const mockByName = Object.fromEntries(
 );
 const mock = (key: string) => mockByName[shotName(key) ?? ''];
 
-const steps = [
-  { id: 'tabs', shots: ['tabs'], size: 'big' },
-  { id: 'goto', shots: ['goto'], size: 'big', demo: true },
-  { id: 'highlights', shots: ['reader'], size: 'big' },
-  { id: 'parallel', shots: ['parallel'], size: 'small' },
-  { id: 'search', shots: ['search'], size: 'small' },
-  { id: 'library', shots: ['library'], size: 'small' },
-  { id: 'offline', shots: ['downloads'], size: 'big' },
-  { id: 'styles', shots: ['reader-dark', 'reader-crayon'], size: 'big' },
-  { id: 'daily', shots: ['daily-verse', 'widget'], size: 'big' },
-] as const;
+type StepId = keyof typeof en.steps;
+interface Step {
+  id: StepId | 'study';
+  shots: string[];
+  /** Study gathers three small features on one page. */
+  parts?: StepId[];
+  demo?: boolean;
+  pose?: string;
+}
+const steps: Step[] = [
+  { id: 'tabs', shots: ['tabs'] },
+  { id: 'goto', shots: ['goto'], demo: true, pose: 'goto' },
+  { id: 'highlights', shots: ['reader'] },
+  { id: 'study', shots: ['parallel', 'search', 'library'], parts: ['parallel', 'search', 'library'], pose: 'study' },
+  { id: 'offline', shots: ['downloads'] },
+  { id: 'styles', shots: ['reader-dark', 'reader-crayon'] },
+  { id: 'daily', shots: ['daily-verse', 'widget'] },
+];
+
+// The deck's pages in order, for the chapter rail (the sections below follow the same order).
+const rail = [
+  { id: 'top', label: 'Bible' },
+  ...steps.flatMap((s) => [
+    { id: s.id, label: s.id === 'study' ? t.rail.study : t.steps[s.id].kicker },
+    ...(s.id === 'highlights' ? [{ id: 'lamp', label: t.verses.lamp.ref }] : []),
+  ]),
+  { id: 'private', label: t.private.title },
+  { id: 'download', label: t.nav.download },
+];
 
 // Texture URLs for the 3D phone, one optimized WebP per shot actually present.
 const keys = [...new Set(['reader', ...steps.flatMap((s) => s.shots)])].filter((k) => shot(k));
@@ -75,7 +93,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
   </header>
 
   <main>
-    <section class="hero grid px-4 sm:px-8" data-shots="reader">
+    <section class="page hero grid px-4 sm:px-8" id="top" data-page data-pose="hero" data-ground="light" data-shots="reader">
       <div class="hero-copy flex flex-col gap-6">
         <figure class="verse">
           <blockquote lang={lang}>
@@ -109,19 +127,39 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
     {
       steps.map((s, i) => {
-        const copy = t.steps[s.id];
         const present = s.shots.filter((k) => shot(k));
         const num = String(i + 1).padStart(2, '0');
+        const pose = s.pose ?? (i % 2 === 0 ? 'feature' : 'feature-alt');
         return (
           <Fragment>
-          <section class:list={['step px-4 sm:px-8', s.size, i % 2 === 0 && 'alt']} id={s.id} data-shots={present.join(',') || undefined}>
+          <section
+            class:list={['page step px-4 sm:px-8', s.parts && 'study', i % 2 === 0 && 'alt']}
+            id={s.id}
+            data-page
+            data-pose={pose}
+            data-ground="light"
+            data-shots={present.join(',') || undefined}
+          >
             <div class="step-copy flex flex-col gap-5">
               <span class="big-num" aria-hidden="true">{num}</span>
-              <p class="kicker flex items-center gap-3">{copy.kicker}</p>
-              <h2>
-                <span class="ink">{copy.title}</span>
-              </h2>
-              <p>{copy.body}</p>
+              {s.parts ? (
+                s.parts.map((k) => (
+                  <div class="part flex flex-col gap-2" data-part={s.shots[s.parts!.indexOf(k)]}>
+                    <h2>
+                      <span class="ink">{t.steps[k].title}</span>
+                    </h2>
+                    <p>{t.steps[k].body}</p>
+                  </div>
+                ))
+              ) : (
+                <Fragment>
+                  <p class="kicker flex items-center gap-3">{t.steps[s.id as StepId].kicker}</p>
+                  <h2>
+                    <span class="ink">{t.steps[s.id as StepId].title}</span>
+                  </h2>
+                  <p>{t.steps[s.id as StepId].body}</p>
+                </Fragment>
+              )}
               {s.demo && (
                 <div class="goto flex flex-col gap-3" data-lang={lang} data-msg={gotoMsg}>
                   <label for={`goto-${lang}`}>{t.goto.label}</label>
@@ -145,7 +183,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
             )}
           </section>
           {s.id === 'highlights' && (
-            <section class="interlude flex flex-col justify-center px-4 sm:px-8" aria-label={t.verses.lamp.ref}>
+            <section class="page interlude flex flex-col justify-center px-4 sm:px-8" id="lamp" data-page data-pose="away" data-ground="dark" aria-label={t.verses.lamp.ref}>
               <figure class="verse">
                 <blockquote lang={lang}>
                   {t.verses.lamp.before}<span class="ink">{t.verses.lamp.mark}</span>{t.verses.lamp.after}
@@ -159,7 +197,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
       })
     }
 
-    <section class="private step big px-4 sm:px-8" data-turn>
+    <section class="page private step px-4 sm:px-8" id="private" data-page data-pose="back" data-ground="dark">
       <div class="step-copy flex flex-col gap-5">
         <h2><span class="ink">{t.private.title}</span></h2>
         <p>{t.private.body}</p>
@@ -169,7 +207,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
       <div class="panel" aria-hidden="true" />
     </section>
 
-    <section class="download px-4 sm:px-8" id="download" data-shots={shot('reader') ? 'reader' : undefined}>
+    <section class="page download flex flex-col px-4 sm:px-8" id="download" data-page data-pose="download" data-ground="dark" data-shots={shot('reader') ? 'reader' : undefined}>
       <div class="download-card grid gap-10">
         <div class="flex flex-col gap-5">
           <h2>{t.download.title}</h2>
@@ -192,51 +230,81 @@ const other = lang === 'fr' ? 'en' : 'fr';
           <div class="qr" set:html={qr} />
         </div>
       </div>
+
+      {/* The last page holds the footer, so the deck reaches it too. */}
+      <footer class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6">
+        <div class="flex items-center gap-3">
+          <img src="/logo.svg" alt="" width="28" height="28" />
+          <span>Bible, {t.hero.by}</span>
+        </div>
+        <nav class="flex flex-wrap gap-x-6" aria-label={t.footer.label}>
+          <a href="/privacy-policy" hreflang="en">{t.footer.privacy}</a>
+          <a href="/terms-of-service" hreflang="en">{t.footer.terms}</a>
+          <a href={RELEASES.replace('/latest', '')}>{t.footer.releases}</a>
+          <a href={t.nav.switchHref} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
+        </nav>
+      </footer>
     </section>
   </main>
 
-  <footer class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-8 py-10">
-    <div class="flex items-center gap-3">
-      <img src="/logo.svg" alt="" width="28" height="28" />
-      <span>Bible, {t.hero.by}</span>
-    </div>
-    <nav class="flex flex-wrap gap-x-6">
-      <a href="/privacy-policy" hreflang="en">{t.footer.privacy}</a>
-      <a href="/terms-of-service" hreflang="en">{t.footer.terms}</a>
-      <a href={RELEASES.replace('/latest', '')}>{t.footer.releases}</a>
-      <a href={t.nav.switchHref} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
-    </nav>
-  </footer>
+  <nav class="rail" aria-label={t.rail.label}>
+    <ol class="flex flex-col">
+      {
+        rail.map((r) => (
+          <li>
+            <button class="flex items-center justify-end" type="button" data-to={r.id}>
+              <span class="rail-label">{r.label}</span>
+              <span class="mark" aria-hidden="true" />
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
 </Base>
 
 <script>
+  import { startDeck } from '../scripts/deck';
   import { startGoto } from '../scripts/goto';
 
   document.querySelectorAll<HTMLElement>('.goto').forEach(startGoto);
 
-  // The brush paints each heading once it scrolls into view.
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('inked');
-          io.unobserve(e.target);
-        }
-      }),
-    { rootMargin: '0px 0px -25% 0px' },
-  );
-  document.querySelectorAll('.ink').forEach((el) => io.observe(el));
+  const html = document.documentElement;
 
   const canvas = document.querySelector<HTMLCanvasElement>('canvas.stage');
-  if (canvas && document.documentElement.classList.contains('stage-on')) {
+  if (canvas && html.classList.contains('stage-on')) {
     const textures = JSON.parse(canvas.dataset.textures || '{}');
     if (Object.keys(textures).length) {
       import('../scripts/stage')
         .then(({ startStage }) => startStage(canvas, textures))
-        .catch(() => document.documentElement.classList.remove('stage-on'));
+        .catch(() => html.classList.remove('stage-on'));
     } else {
-      document.documentElement.classList.remove('stage-on');
+      html.classList.remove('stage-on');
     }
+  }
+
+  // The Study page inks the title of the feature the phone's screen shows.
+  addEventListener('stage:shot', (e) => {
+    document.querySelectorAll<HTMLElement>('[data-part]').forEach((p) =>
+      p.querySelector('.ink')?.classList.toggle('inked', p.dataset.part === (e as CustomEvent<string>).detail),
+    );
+  });
+
+  if (html.classList.contains('deck-on')) {
+    startDeck([...document.querySelectorAll<HTMLElement>('[data-page]')], document.querySelector('.rail'));
+  } else {
+    // Scrolling page: the brush paints each heading once it scrolls into view.
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('inked');
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: '0px 0px -25% 0px' },
+    );
+    document.querySelectorAll('.ink').forEach((el) => io.observe(el));
   }
 </script>
 
@@ -255,8 +323,18 @@ const other = lang === 'fr' ? 'en' : 'fr';
   :global(html) {
     scrollbar-color: var(--wine-soft) var(--paper);
     color-scheme: light;
-    /* #download lands below the sticky header. */
-    scroll-padding-top: 5rem;
+    /* Pages and #download land right under the sticky header (4.75rem tall). */
+    scroll-padding-top: 4.75rem;
+  }
+
+  /* Without the deck (phones, reduced motion), the pages still settle one at a time. */
+  :global(html:not(.deck-on)) {
+    scroll-snap-type: y mandatory;
+  }
+
+  .page {
+    scroll-snap-align: start;
+    min-height: calc(100svh - 4.75rem);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -270,8 +348,8 @@ const other = lang === 'fr' ? 'en' : 'fr';
     inset: 0;
     width: 100%;
     height: 100%;
-    /* Over the panels so the phone sits on them; the copy is in other columns. */
-    z-index: 1;
+    /* Over every page so the phone stays put while they turn; the copy is in other columns. */
+    z-index: 2;
     pointer-events: none;
     display: none;
   }
@@ -302,7 +380,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
   .top {
     position: sticky;
     top: 0;
-    z-index: 3;
+    z-index: 4;
     background: var(--paper);
   }
 
@@ -512,11 +590,6 @@ const other = lang === 'fr' ? 'en' : 'fr';
     padding-bottom: 12vh;
   }
 
-  .step.small {
-    padding-top: 6vh;
-    padding-bottom: 6vh;
-  }
-
   .step-copy {
     max-width: 30rem;
   }
@@ -535,8 +608,9 @@ const other = lang === 'fr' ? 'en' : 'fr';
     user-select: none;
   }
 
-  .small .big-num {
-    font-size: clamp(4rem, 7vw, 6rem);
+  /* No kicker under it on the Study page. */
+  .study .big-num {
+    margin-bottom: 0;
   }
 
   .private .big-num {
@@ -560,7 +634,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
   }
 
   /* A drop cap opens each feature's text. */
-  .step-copy h2 + p::first-letter {
+  .step-copy > h2 + p::first-letter {
     float: left;
     font-family: var(--font-display);
     font-weight: 800;
@@ -588,12 +662,18 @@ const other = lang === 'fr' ? 'en' : 'fr';
     color: var(--ink);
   }
 
-  .big h2 {
+  .step h2 {
     font-size: clamp(2.25rem, 5.2vw, 3.75rem);
   }
 
-  .small h2 {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  /* Study: three small features on one page, each a title and a line. */
+  .step .part h2 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  .step-copy .part p {
+    font-size: 1.05rem;
+    line-height: 1.55;
   }
 
   /* The app's highlight brush, painted behind each heading line by line.
@@ -785,7 +865,8 @@ const other = lang === 'fr' ? 'en' : 'fr';
   /* Download */
   .download {
     padding-top: 14vh;
-    padding-bottom: 10vh;
+    padding-bottom: 2rem;
+    gap: 12vh;
   }
 
   .download h2 {
@@ -865,19 +946,21 @@ const other = lang === 'fr' ? 'en' : 'fr';
     stroke: var(--ink);
   }
 
+  /* The footer closes the ink download page. */
   footer {
-    border-top: 1px solid var(--hairline);
-    color: var(--ink-muted);
+    margin-top: auto;
+    border-top: 1px solid color-mix(in srgb, var(--blush) 18%, transparent);
+    color: var(--blush);
     font-size: 0.95rem;
   }
 
   footer a {
-    color: var(--ink-muted);
+    color: var(--blush);
     text-decoration: none;
   }
 
   footer a:hover {
-    color: var(--ink);
+    color: var(--paper);
   }
 
   /* Dark bands. The brush behind paper text uses --wine-soft (#9f3650), the data URI can't read it. */
@@ -900,9 +983,6 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   /* A full-bleed verse the phone slides under (z-index above the stage). */
   .interlude {
-    position: relative;
-    z-index: 2;
-    min-height: 80vh;
     padding-top: 14vh;
     padding-bottom: 14vh;
     background: var(--wine);
@@ -935,7 +1015,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
     color: var(--blush);
   }
 
-  .private .step-copy h2 + p::first-letter {
+  .private .step-copy > h2 + p::first-letter {
     color: var(--peach);
   }
 
@@ -1027,14 +1107,6 @@ const other = lang === 'fr' ? 'en' : 'fr';
       align-self: stretch;
     }
 
-    .step {
-      min-height: 88vh;
-    }
-
-    .step.small {
-      min-height: 62vh;
-    }
-
     .download-card {
       max-width: 41.6%;
     }
@@ -1042,6 +1114,260 @@ const other = lang === 'fr' ? 'en' : 'fr';
     .qr {
       display: block;
     }
+  }
+
+  /* The rail exists only for the deck. */
+  .rail {
+    display: none;
+  }
+
+  /* ── The deck (wide screens, motion allowed): one fixed page at a time ── */
+  :global(html.deck-on),
+  :global(html.deck-on body) {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  /* Fixed over the pages, on the active page's ground (set by deck.ts) so scrolled copy passes under it. */
+  :global(.deck-on) .top {
+    position: fixed;
+    inset: 0 0 auto;
+    background: var(--ground, var(--paper));
+    transition: background-color 0.4s;
+  }
+
+  :global(.deck-on) .page {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    visibility: hidden;
+    background: var(--paper);
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+    padding-right: 5rem;
+  }
+
+  :global(.deck-on) .hero {
+    background: var(--blush);
+  }
+
+  :global(.deck-on) :is(.interlude, .private) {
+    background: var(--wine);
+  }
+
+  :global(.deck-on) .download {
+    background: var(--ink);
+    padding-bottom: 0;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  :global(.deck-on) .download-card {
+    margin-block: auto;
+  }
+
+  :global(.deck-on) .page:is(:global(.is-active), :global(.is-leaving)),
+  /* Before the deck script runs, show the first page rather than nothing. */
+  :global(.deck-on) main:not(:has(:global(.is-active))) .page:first-child {
+    visibility: visible;
+  }
+
+  :global(.deck-on) .page:global(.is-entering) {
+    z-index: 1;
+    -webkit-mask: var(--wipe-down) no-repeat 0 0 / 100% 200%;
+    mask: var(--wipe-down) no-repeat 0 0 / 100% 200%;
+    animation: wipe-down 1s cubic-bezier(0.65, 0, 0.25, 1) both;
+  }
+
+  :global(.deck-on) .page:global(.is-entering.up) {
+    -webkit-mask-image: var(--wipe-up);
+    mask-image: var(--wipe-up);
+    animation-name: wipe-up;
+  }
+
+  /* The ink edge: the new page flows down over the old one (up when going back), with the
+     uneven edge of the screen wipe. Each mask is twice the page tall, opaque on one half. */
+  main {
+    --wipe-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V104C88 110 76 101 63 106C50 111 38 102 25 107C15 111 7 104 0 108Z'/%3E%3C/svg%3E");
+    --wipe-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M0 200H100V96C88 90 76 99 63 94C50 89 38 98 25 93C15 89 7 96 0 92Z'/%3E%3C/svg%3E");
+  }
+
+  @keyframes wipe-down {
+    from {
+      -webkit-mask-position: 0 115%;
+      mask-position: 0 115%;
+    }
+    to {
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+    }
+  }
+
+  @keyframes wipe-up {
+    from {
+      -webkit-mask-position: 0 -15%;
+      mask-position: 0 -15%;
+    }
+    to {
+      -webkit-mask-position: 0 100%;
+      mask-position: 0 100%;
+    }
+  }
+
+  /* In the deck the copy and the panel share the viewport height. */
+  :global(.deck-on) .step {
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+    align-items: center;
+  }
+
+  :global(.deck-on) .step .panel {
+    align-self: stretch;
+  }
+
+  :global(.deck-on) .interlude {
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+  }
+
+  :global(.deck-on) .shot-inline {
+    animation: none;
+  }
+
+  /* Over a dark page the header turns to paper. */
+  :global(html[data-ground='dark']) .brand {
+    color: var(--paper);
+  }
+
+  :global(html[data-ground='dark']) .switch {
+    color: var(--blush);
+  }
+
+  :global(html[data-ground='dark']) .switch:hover {
+    color: var(--paper);
+  }
+
+  :global(html[data-ground='dark']) .pill {
+    color: var(--peach);
+    border-color: var(--peach);
+  }
+
+  :global(html[data-ground='dark']) .pill:hover {
+    background: var(--wine-soft);
+  }
+
+  :global(html[data-ground='dark']) :is(.top, .rail) :focus-visible {
+    outline-color: var(--paper);
+  }
+
+  .brand,
+  .switch,
+  .pill {
+    transition:
+      color 0.4s,
+      border-color 0.4s,
+      background-color 0.2s;
+  }
+
+  /* The chapter rail: a mark per page at the right edge; the current one is a brush stroke. */
+  :global(.deck-on) .rail {
+    display: block;
+    position: fixed;
+    right: 0.75rem;
+    top: 50%;
+    translate: 0 -50%;
+    z-index: 4;
+  }
+
+  .rail ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rail button {
+    position: relative;
+    width: 2.75rem;
+    height: 2.25rem;
+    padding: 0 0.5rem 0 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .mark {
+    width: 0.9rem;
+    height: 2px;
+    border-radius: 1px;
+    background: color-mix(in srgb, currentColor 60%, transparent);
+    transition:
+      width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.3s;
+  }
+
+  .rail button:hover .mark {
+    width: 1.3rem;
+    background: currentColor;
+  }
+
+  /* The current page: the app's brush, wine (#7f0032) on light pages so it reads at 3:1+. */
+  .rail button[aria-current] .mark {
+    width: 1.9rem;
+    height: 0.7rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%237f0032' d='M6 14 C40 8 90 11 140 9 C200 7 260 12 320 9 C350 8 380 10 394 13 C398 20 396 28 392 33 C330 36 270 31 210 34 C150 36 90 32 40 35 C22 36 10 34 5 30 C2 24 3 18 6 14Z'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+  }
+
+  /* On dark pages: paper marks, a peach (#ffc4ad) brush. */
+  :global(html[data-ground='dark']) .rail button {
+    color: var(--paper);
+  }
+
+  :global(html[data-ground='dark']) .rail button[aria-current] .mark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%23ffc4ad' d='M6 14 C40 8 90 11 140 9 C200 7 260 12 320 9 C350 8 380 10 394 13 C398 20 396 28 392 33 C330 36 270 31 210 34 C150 36 90 32 40 35 C22 36 10 34 5 30 C2 24 3 18 6 14Z'/%3E%3C/svg%3E");
+  }
+
+  /* The page's name slides out on hover or focus. */
+  .rail-label {
+    position: absolute;
+    right: 3rem;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--wine) 45%, transparent);
+    opacity: 0;
+    translate: 0.5rem 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .rail button:is(:hover, :focus-visible) .rail-label {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .rail button:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: -2px;
+    border-radius: 8px;
+  }
+
+  [tabindex='-1']:focus {
+    outline: none;
   }
 
 </style>

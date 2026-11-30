@@ -102,14 +102,14 @@ components:
 
 **Creative North Star: "The Phone on the Table"**
 
-The landing page is a bright, warm-white room, after the light product pages of modern fintech apps (seen.com/mobile-app was the reference). The real app is the only object in it. On wide screens a single 3D phone (wine body, rose-gold camera ring) floats over a tinted, round-cornered panel in the right columns of each feature, sways with the scroll, wipes its screen to each feature's real screenshot, and turns to show its back over a wine panel at the privacy section. Copy stays in the left five columns, large and quiet. Where the stage cannot run, the same screenshots sit inline in phone-like frames inside the same panels.
+The landing page is a bright, warm-white room, after the light product pages of modern fintech apps (seen.com/mobile-app was the reference). The real app is the only object in it. On wide screens the page is a deck of full-screen pages: one wheel notch, key or swipe turns one page, and the next paints in over the last with an ink wipe. A single 3D phone (wine body, rose-gold camera ring) stays on screen over a tinted, round-cornered panel in the right columns, takes a pose authored for each page, wipes its screen to that page's real screenshots, and turns to show its back on the wine privacy page. Copy stays in the left five columns, large and quiet. Where the stage cannot run, the same screenshots sit inline in phone-like frames inside the same panels.
 
 Everything comes from the app's own palette and face. Wine and peach from the logo, DM Sans from the app, the brush from the app's highlight tool. Decoration is limited to what the product itself does: highlights painted as ink and soft tinted panels. The legal pages are a separate, plain reading register that follows the system light/dark theme with the app's Classic palette.
 
 **Key Characteristics:**
 - Light landing on paper with a blush hero, cut by three full-bleed dark bands: a wine verse interlude, the wine privacy section and the ink download section. No system dark mode.
 - Editorial "Ink & Scripture" voice: the hero opens on John 3:16 set as display type; Psalm 119:105 fills the interlude. Verses are KJV (EN) and Louis Segond 1910 (FR), both public domain and both in the app.
-- Each feature is a numbered chapter: an outlined giant numeral in peach, a wine kicker with a short rule, the heading, and a wine drop cap on the body.
+- Each feature is a numbered chapter: an outlined giant numeral in peach, a wine kicker with a short rule, the heading, and a wine drop cap on the body. The Study page stacks three smaller titles and lines under one numeral, with no kicker or drop cap.
 - One filled action color (wine with paper text, pill-shaped); everything else is ink on paper.
 - Big tight grotesque claims in deep wine-black over calm DM Sans reading text.
 - Headings carry the app's highlight brush in peach, painted in on scroll.
@@ -170,9 +170,11 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 
 ## Layout
 
-Single column below 960px with 16px gutters (32px from 640px). From 960px, hero and steps become a 12-column grid: copy in columns 1 to 5, the tinted panel in 7 to 12 (stretched to the step's height when the stage runs, holding the inline screenshots otherwise). Big steps stand at least 88vh tall with 12vh vertical padding so the phone can dwell; small steps 62vh with 6vh. The hero fills the viewport under the 4.5rem sticky header, on a full-bleed blush band. Copy columns cap at 30rem; the download block caps at 34rem, then 41.6% (the 5/12 column) on wide screens. Spacing inside copy stacks is gap 1.25 to 1.5rem.
+Eleven pages: hero, Tabs, Quick go-to, Highlights, the Psalm interlude, Study (Parallel reading, Search and Library on one page), Offline, Styles, Daily verse, Privacy, Download (which holds the footer). Single column below 960px with 16px gutters (32px from 640px). From 960px, hero and steps become a 12-column grid: copy in columns 1 to 5, the tinted panel in 7 to 12 (stretched to the page's height when the stage runs, holding the inline screenshots otherwise).
 
-The stage runs only when an inline head script sets `stage-on` before paint: viewport at least 960px, `prefers-reduced-motion: no-preference`, and WebGL2. Otherwise inline screenshot frames show inside the panels, in a horizontal snap row when a section has two.
+**The deck** (`deck-on`, from 960px with motion allowed): every page is fixed, full-viewport, 6rem top and 3rem bottom padding, 5rem on the right for the rail, and scrolls inside itself only if its content overflows (the deck turns once it reaches the edge). Without the deck (phones, reduced motion) the same pages scroll normally with `scroll-snap-type: y mandatory`, each at least the viewport under the 4.75rem sticky header. Copy columns cap at 30rem; the download block caps at 34rem, then 41.6% (the 5/12 column) on wide screens. Spacing inside copy stacks is gap 1.25 to 1.5rem.
+
+An inline head script sets the gates before paint: `deck-on` for a viewport at least 960px with `prefers-reduced-motion: no-preference`, plus `stage-on` when WebGL2 exists. Without the stage, inline screenshot frames show inside the panels, in a horizontal snap row when a section has several.
 
 ## Elevation & Depth
 
@@ -209,7 +211,16 @@ Soft, phone-like geometry. Fully round pills for the nav download link and the g
 An SVG ink stroke in peach (wine-soft on dark bands) sits behind each feature heading and the marked words of each verse at 46% of line height, 72% down. It paints in left to right (background-size 0% to 100%, 1.1s expo-out) when the heading crosses the lower quarter of the viewport, once. Under reduced motion it is already painted.
 
 ### 3D Phone Stage (signature)
-A fixed full-viewport canvas behind the content. The GLB phone ("Low poly phone for mockups", UV-mapped screen) carries its color and lighting baked in Blender into one JPEG on its second UV set (satin wine body #7f0032 with low specular so the bake stays on the token, black bezel and lenses, rose-gold camera ring, lit by a warm key, a fill, a back and a peach rim light) and is drawn unlit. The screen keeps the first UV set for the screenshots. The logo sits on the back. The canvas sits above the panels (z-index 1) and below the header, centered over columns 7 to 12. It rises into place on load (1.8s expo-out), sways with total scroll progress, eases toward the pointer, and bobs slightly. Each section names its shots in `data-shots`; the screen changes with an ink wipe that flows down with an uneven brush edge (0.9s expo-out), one wipe at a time. The section marked `data-turn` (privacy) turns the phone to its back, over the wine panel, and around again, scrubbed. The canvas fades out over the footer.
+A fixed full-viewport canvas over the pages (z-index 2) and under the header and rail. The GLB phone ("Low poly phone for mockups", UV-mapped screen) carries its color and lighting baked in Blender into one JPEG on its second UV set (satin wine body #7f0032 with low specular so the bake stays on the token, black bezel and lenses, rose-gold camera ring, lit by a warm key, a fill, a back and a peach rim light) and is drawn unlit. The screen keeps the first UV set for the screenshots. The logo sits on the back. It rises into place on load (1.8s expo-out), eases toward the pointer and bobs slightly. Each page names a pose (`data-pose`, table in `stage.ts`) and its shots (`data-shots`); on each turn the phone moves to the pose (1.1s expo-in-out): turned left or right on alternating features, larger and frontal on Quick go-to, dropped out of the viewport for the Psalm interlude, turned to its back on Privacy, smaller on Download. The screen changes with an ink wipe that flows down with an uneven brush edge (0.9s expo-out), one wipe at a time; a page with several shots cycles them every 2.8s, and on Study the brush paints the title of the feature on screen.
+
+### Page Turn (signature)
+The entering page paints over the leaving one through a CSS mask: twice the page tall, opaque on one half, with the same uneven brush edge as the screen wipe. It flows down when going forward and up when going back, 1s `cubic-bezier(0.65, 0, 0.25, 1)`. This is the page's one authored motion; copy does not stagger in. The brush on the page's headings paints once the turn ends. Input: wheel (50px of travel per turn, then 180ms of silence before the next, so trackpad momentum can't skip pages), ↓/↑, PgDn/PgUp, Space/Shift+Space, Home/End, touch swipes, the rail, and in-page links. Inactive pages are `inert`; keyboard turns focus the new page's heading. The hash follows the page (`#goto`, `#download`), so pages can be linked.
+
+### Chapter Rail
+A column of 44px-wide buttons at the right edge, vertically centered, one per page. Each is a short 2px mark in ink at 35% (paper on dark pages); hover lengthens it; the current page (`aria-current="page"`) is a peach brush stroke. The page's name slides out in a paper pill on hover or focus. Over dark pages (`html[data-ground=dark]`) the header turns paper too: brand paper, language switch blush, header pill peach.
+
+### Quick Go-to Demo
+The field types sample references on its own (a verse, a chapter, a book, a chapter past the end), holds each with its suggestions, erases it and moves on, only while its page is on screen. Its suggestions are not announced during the demo. Focusing the field stops the demo for good and clears it. Under reduced motion it shows one filled sample instead.
 
 ### Inline Phone Mockup
 Each real screenshot captured on the same 3D phone, straight on (`pnpm mockups`), shown inside its tinted panel with a wine drop shadow (`drop-shadow(0 24px 28px)`, wine 28%) on the phone's outline. A shot without a capture falls back to the phone-like frame (paper fill, hairline border, 7px padding). Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
@@ -225,7 +236,7 @@ Numbered list with wine Bricolage numerals in a 2rem column. A QR code to the AP
 - **Do** use wine with paper text for the primary action, and wine for focus.
 - **Do** pair each feature's copy with a tinted panel; keep panel tints to blush, peach-pale and wine.
 - **Do** show only real app screenshots, in the phone or in the inline frame.
-- **Do** gate any WebGL or scroll-driven motion on width, `prefers-reduced-motion` and capability, with a static fallback that shows the same content.
+- **Do** gate the deck and any WebGL on width, `prefers-reduced-motion` and capability, with a scrolling fallback that shows the same content.
 - **Do** put colors, type and borders in CSS with tokens; UnoCSS utilities are for layout only.
 
 ### Don't:

@@ -18,6 +18,8 @@ export default {
     cta: 'Download for Android',
     facts: ['Free', 'No account', 'No ads', 'Reads offline', 'Android 7.0+'],
   },
+  // The chapter rail beside the paged landing.
+  rail: { label: 'Pages', study: 'Study' },
   steps: {
     tabs: {
       kicker: 'Tabs',
@@ -97,6 +99,7 @@ export default {
     privacy: 'Privacy policy',
     terms: 'Terms of service',
     releases: 'All releases',
+    label: 'Site links',
   },
   alt: {
     tabs: 'The reader with three tabs open',

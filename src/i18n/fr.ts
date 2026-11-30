@@ -19,6 +19,8 @@ const fr: typeof en = {
     cta: 'Télécharger pour Android',
     facts: ['Gratuite', 'Sans compte', 'Sans pub', 'Lecture hors ligne', 'Android 7.0+'],
   },
+  // The chapter rail beside the paged landing.
+  rail: { label: 'Pages', study: 'Étude' },
   steps: {
     tabs: {
       kicker: 'Onglets',
@@ -98,6 +100,7 @@ const fr: typeof en = {
     privacy: 'Confidentialité',
     terms: 'Conditions d’utilisation',
     releases: 'Toutes les versions',
+    label: 'Liens du site',
   },
   alt: {
     tabs: 'Le lecteur avec trois onglets ouverts',
