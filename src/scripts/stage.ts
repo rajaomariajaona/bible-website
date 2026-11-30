@@ -44,8 +44,10 @@ const screenShader = {
       return (uv - 0.5) * s + 0.5;
     }
     void main() {
-      vec4 a = texture2D(uA, cover(vUv, uAspectA));
-      vec4 b = texture2D(uB, cover(vUv, uAspectB));
+      // The 1080px shot shows at a quarter to half size; trilinear mipmaps then blur its small text.
+      // A -0.75 LOD bias samples a sharper mip level without visible shimmer.
+      vec4 a = texture2D(uA, cover(vUv, uAspectA), -0.75);
+      vec4 b = texture2D(uB, cover(vUv, uAspectB), -0.75);
       float edge = 1.0 - vUv.y + 0.035 * sin(vUv.x * 9.0 + 1.3) + 0.02 * sin(vUv.x * 23.0);
       float t = smoothstep(edge - 0.06, edge, uMix * 1.12);
       gl_FragColor = mix(a, b, t);
