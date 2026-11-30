@@ -98,7 +98,8 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
   /** Can the active page still scroll in this direction? Then it scrolls before the deck turns. */
   const canScroll = (dir: number) => {
     const p = pages[index];
-    return dir > 0 ? p.scrollTop + p.clientHeight < p.scrollHeight - 1 : p.scrollTop > 0;
+    // A few pixels of rounding overflow don't count as scrollable.
+    return dir > 0 ? p.scrollTop + p.clientHeight < p.scrollHeight - 4 : p.scrollTop > 4;
   };
 
   addEventListener(

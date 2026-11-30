@@ -6,7 +6,7 @@ export default {
     description:
       'A free Android Bible reader by Tout est accompli: passages in tabs, type a verse to jump there, brush highlights, offline Bibles. No account, no ads, no tracking.',
   },
-  nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/' },
+  nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/', phone3d: '3D phone' },
   // Scripture set as display type. KJV and Louis Segond 1910, both public domain and both in the app.
   verses: {
     hero: { before: 'For God ', mark: 'so loved the world', after: ', that he gave his only begotten Son…', ref: 'John 3:16' },

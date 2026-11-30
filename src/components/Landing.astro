@@ -86,8 +86,11 @@ const other = lang === 'fr' ? 'en' : 'fr';
       <img src="/logo.svg" alt="" width="32" height="32" />
       <span>Bible</span>
     </a>
-    <nav class="flex items-center gap-5">
+    <nav class="flex items-center gap-3 sm:gap-5">
       <a class="switch" href={t.nav.switchHref} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
+      <button class="dim inline-flex items-center gap-2" type="button" aria-pressed="false" aria-label={t.nav.phone3d}>
+        <span class="dot" aria-hidden="true" />3D
+      </button>
       <a class="pill inline-flex items-center" href="#download">{t.nav.download}</a>
     </nav>
   </header>
@@ -271,17 +274,36 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   const html = document.documentElement;
 
+  // The 3D phone loads only once it is switched on, so static visitors never download it.
   const canvas = document.querySelector<HTMLCanvasElement>('canvas.stage');
-  if (canvas && html.classList.contains('stage-on')) {
-    const textures = JSON.parse(canvas.dataset.textures || '{}');
-    if (Object.keys(textures).length) {
-      import('../scripts/stage')
-        .then(({ startStage }) => startStage(canvas, textures))
-        .catch(() => html.classList.remove('stage-on'));
-    } else {
-      html.classList.remove('stage-on');
-    }
+  const textures = JSON.parse(canvas?.dataset.textures || '{}');
+  let started = false;
+  function phone() {
+    if (started || !html.classList.contains('stage-on')) return;
+    started = true;
+    if (!canvas || !Object.keys(textures).length) return off();
+    import('../scripts/stage').then(({ startStage }) => startStage(canvas, textures)).catch(off);
   }
+  function off() {
+    html.classList.remove('stage-on', 'gl-ok');
+  }
+  phone();
+
+  // The header switch: static or 3D, remembered on this device only.
+  const dim = document.querySelector<HTMLButtonElement>('.dim')!;
+  dim.setAttribute('aria-pressed', String(html.classList.contains('stage-on')));
+  dim.addEventListener('click', () => {
+    const on = !html.classList.contains('stage-on');
+    html.classList.toggle('stage-on', on);
+    dim.setAttribute('aria-pressed', String(on));
+    try {
+      localStorage.setItem('phone-3d', on ? 'on' : 'off');
+    } catch {}
+    // Without the phone nothing inks the Study titles one by one.
+    if (!on) document.querySelectorAll('[data-part] .ink').forEach((el) => el.classList.add('inked'));
+    phone();
+    dispatchEvent(new Event('resize'));
+  });
 
   // The Study page inks the title of the feature the phone's screen shows.
   addEventListener('stage:shot', (e) => {
@@ -358,8 +380,21 @@ const other = lang === 'fr' ? 'en' : 'fr';
     display: block;
   }
 
+  /* The 3D phone replaces the inline ones. On narrow screens they keep their place (hidden),
+     so the 3D phone can land exactly where each one sits. */
   :global(.stage-on) .shot-inline {
+    visibility: hidden;
+  }
+
+  /* One 3D phone cycles a page's shots, so it needs one centered slot. */
+  :global(.stage-on) .shot-inline-row .shot-inline:not(:first-child) {
     display: none;
+  }
+
+  @media (min-width: 960px) {
+    :global(.stage-on) .shot-inline {
+      display: none;
+    }
   }
 
   main,
@@ -382,6 +417,21 @@ const other = lang === 'fr' ? 'en' : 'fr';
     top: 0;
     z-index: 4;
     background: var(--paper);
+  }
+
+  .top :is(a, button) {
+    white-space: nowrap;
+  }
+
+  /* Narrow phones: the logo alone names the site, so the header keeps one line. */
+  @media (max-width: 479px) {
+    .brand span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 
   .brand {
@@ -428,6 +478,75 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   .pill:active {
     background: var(--peach-pale);
+  }
+
+  /* The 3D switch: offered only where WebGL2 runs and motion is allowed. */
+  .dim {
+    display: none;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.gl-ok) .dim {
+    display: inline-flex;
+  }
+
+  .dim:hover {
+    color: var(--ink);
+  }
+
+  /* A small track and knob, wine when on. */
+  .dot {
+    position: relative;
+    width: 1.75rem;
+    height: 1rem;
+    border-radius: 999px;
+    border: 1.5px solid currentColor;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+
+  .dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.15rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: currentColor;
+    translate: 0 -50%;
+    transition:
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.25s;
+  }
+
+  .dim[aria-pressed='true'] {
+    color: var(--wine);
+  }
+
+  .dim[aria-pressed='true'] .dot {
+    background: var(--wine);
+    border-color: var(--wine);
+  }
+
+  .dim[aria-pressed='true'] .dot::after {
+    background: var(--paper);
+    translate: 0.7rem -50%;
+  }
+
+  .dim:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 2px;
+    border-radius: 8px;
   }
 
   /* Hero: copy on the left 5 of 12 columns; on wide screens the 3D phone owns the rest. */
@@ -805,7 +924,8 @@ const other = lang === 'fr' ? 'en' : 'fr';
   .shot-inline-row {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    justify-content: center;
+    /* safe: when the shots overflow, the first one stays reachable instead of cut on the left. */
+    justify-content: safe center;
   }
 
   .shot-inline {
@@ -1126,6 +1246,8 @@ const other = lang === 'fr' ? 'en' : 'fr';
   :global(html.deck-on body) {
     overflow: hidden;
     height: 100%;
+    /* No pull-to-refresh or bounce: a swipe turns the page. */
+    overscroll-behavior: none;
   }
 
   /* Fixed over the pages, on the active page's ground (set by deck.ts) so scrolled copy passes under it. */
@@ -1261,6 +1383,23 @@ const other = lang === 'fr' ? 'en' : 'fr';
     background: var(--wine-soft);
   }
 
+  :global(html[data-ground='dark']) .dim {
+    color: var(--blush);
+  }
+
+  :global(html[data-ground='dark']) .dim[aria-pressed='true'] {
+    color: var(--peach);
+  }
+
+  :global(html[data-ground='dark']) .dim[aria-pressed='true'] .dot {
+    background: var(--peach);
+    border-color: var(--peach);
+  }
+
+  :global(html[data-ground='dark']) .dim[aria-pressed='true'] .dot::after {
+    background: var(--wine);
+  }
+
   :global(html[data-ground='dark']) :is(.top, .rail) :focus-visible {
     outline-color: var(--paper);
   }
@@ -1368,6 +1507,85 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   [tabindex='-1']:focus {
     outline: none;
+  }
+
+  /* ── The deck on phones: copy on top, the whole phone below in the height left ── */
+  @media (max-width: 959px) {
+    :global(.deck-on) .page {
+      padding-top: 5.25rem;
+      padding-right: 2rem;
+    }
+
+    :global(.deck-on) :is(.hero, .step) {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-top: 5.25rem;
+      padding-bottom: 1rem;
+    }
+
+    :global(.deck-on) .hero-copy {
+      gap: 1.1rem;
+    }
+
+    /* The numerals are decoration; a phone screen needs the room for the phone. */
+    :global(.deck-on) .big-num {
+      display: none;
+    }
+
+    :global(.deck-on) .step-copy {
+      gap: 1rem;
+    }
+
+    /* Whatever height is left goes to the phone, shown whole: it scales to fit the panel. */
+    :global(.deck-on) .page {
+      padding-bottom: 1rem;
+    }
+
+    :global(.deck-on) .step .panel {
+      flex: 1 1 0;
+      min-height: 12rem;
+      padding: 1rem;
+    }
+
+    :global(.deck-on) .hero .shot-inline {
+      flex: 1 1 0;
+      min-height: 10rem;
+      align-self: center;
+    }
+
+    :global(.deck-on) .shot-inline {
+      width: auto;
+      height: 100%;
+    }
+
+    :global(.deck-on) .shot-inline img {
+      width: auto;
+      height: 100%;
+    }
+
+    :global(.deck-on) .interlude {
+      padding-bottom: 3rem;
+    }
+
+    :global(.deck-on) .rail {
+      right: 0.15rem;
+    }
+
+    :global(.deck-on) .rail button {
+      width: 1.75rem;
+      height: 1.5rem;
+      padding-right: 0.3rem;
+    }
+
+    :global(.deck-on) .mark {
+      width: 0.6rem;
+    }
+
+    :global(.deck-on) .rail button[aria-current] .mark {
+      width: 1.1rem;
+      height: 0.5rem;
+    }
   }
 
 </style>

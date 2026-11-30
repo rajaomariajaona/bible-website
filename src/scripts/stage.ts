@@ -1,6 +1,6 @@
 // The 3D phone that stays on screen while the landing's pages turn. Started only when <html>
-// has `stage-on` (the deck plus WebGL2; see Base.astro); otherwise the page shows the same
-// screenshots inline. Each `deck:page` event gives it the page's pose and screens.
+// has `stage-on` (WebGL2 and the header switch on; see Base.astro); otherwise the page shows
+// the same screenshots inline. Each `deck:page` event gives it the page's pose and screens.
 import { gsap } from 'gsap';
 import type { DeckPage } from './deck';
 import {
@@ -221,13 +221,30 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
   // Warm the next textures without blocking the first frame.
   keys.forEach((k) => setTimeout(() => load(k), 400));
 
-  // Layout: the phone sits over the right panel (columns 7 to 12), sized to the viewport height.
+  // Layout. Wide: the phone sits over the right panel (columns 7 to 12), sized to the viewport
+  // height. Narrow: it takes the exact box of the page's hidden inline phone.
   const base = { x: 0, scale: 1 };
-  const pose = { x: 0, ry: -0.35, rx: 0.06, flip: 0, scale: 1, lift: -2.6 };
+  const view = { w: 1, h: 1, visH: 1 };
+  const pose = { x: 0, y: 0, ry: -0.35, rx: 0.06, flip: 0, scale: 1, lift: -2.6 };
   let page: HTMLElement | null = document.querySelector<HTMLElement>('[data-page].is-active');
   const target = (el: HTMLElement | null) => {
     const p = POSES[el?.dataset.pose ?? ''] ?? POSES.hero;
-    return { x: base.x * (p.x ?? 1), scale: base.scale * (p.s ?? 1), ry: p.ry, rx: p.rx ?? 0.06, flip: p.flip ?? 0, lift: p.lift ?? 0 };
+    if (view.w < 960) {
+      // The inline mockup is this phone captured straight on, edge to edge: match its box.
+      const r = el?.querySelector('.shot-inline img')?.getBoundingClientRect();
+      const k = view.visH / view.h; // scene units per CSS pixel on the phone's plane
+      if (!r?.height) return { x: 0, y: 0, scale: base.scale, ry: p.ry * 0.4, rx: 0.04, flip: 0, lift: POSES.away.lift! };
+      return {
+        x: (r.left + r.width / 2 - view.w / 2) * k,
+        y: (view.h / 2 - (r.top + r.height / 2)) * k,
+        scale: (r.height * k) / PHONE_H,
+        ry: p.ry * 0.4,
+        rx: 0.04,
+        flip: 0,
+        lift: 0,
+      };
+    }
+    return { x: base.x * (p.x ?? 1), y: 0, scale: base.scale * (p.s ?? 1), ry: p.ry, rx: p.rx ?? 0.06, flip: p.flip ?? 0, lift: p.lift ?? 0 };
   };
   function resize() {
     const w = window.innerWidth;
@@ -236,10 +253,11 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const visibleH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
+    Object.assign(view, { w, h, visH: visibleH });
     base.x = visibleH * camera.aspect * 0.25;
     base.scale = (visibleH * 0.74) / PHONE_H;
-    const { x, scale } = target(page);
-    Object.assign(pose, { x, scale });
+    const { x, y, scale } = target(page);
+    Object.assign(pose, { x, y, scale });
   }
   resize();
   window.addEventListener('resize', resize);
@@ -263,6 +281,14 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
   enter(page, true);
   addEventListener('deck:page', (e) => enter((e as CustomEvent<DeckPage>).detail.page));
 
+  // Narrow: copy that changes height (the go-to demo typing) moves the phone's spot; follow it.
+  const ro = new ResizeObserver(() => {
+    if (view.w >= 960) return;
+    const { x, y, scale } = target(page);
+    gsap.to(pose, { x, y, scale, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+  });
+  document.querySelectorAll('[data-page] > :first-child').forEach((el) => ro.observe(el));
+
   // A little parallax from the pointer, eased in the render loop.
   const pointer = { x: 0, y: 0 };
   window.addEventListener('pointermove', (e) => {
@@ -282,12 +308,13 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     const t = (now - start) / 1000;
     tilt.x += (pointer.y * 0.18 - tilt.x) * 0.05;
     tilt.y += (pointer.x * 0.3 - tilt.y) * 0.05;
-    phone.position.set(pose.x, pose.lift + Math.sin(t * 0.9) * 0.035, 0);
+    phone.position.set(pose.x, pose.y + pose.lift + Math.sin(t * 0.9) * 0.035, 0);
     phone.rotation.set(pose.rx + tilt.x, pose.ry + pose.flip + tilt.y, Math.sin(t * 0.6) * 0.015);
     phone.scale.setScalar(pose.scale);
     shadow.position.x = pose.x + 0.15;
-    shadow.position.y = pose.lift * 0.6 - 0.15;
-    renderer.render(scene, camera);
+    shadow.position.y = pose.y + pose.lift * 0.6 - 0.15;
+    // Switched off from the header: keep the loop, skip the GPU work.
+    if (document.documentElement.classList.contains('stage-on')) renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

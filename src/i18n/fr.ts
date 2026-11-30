@@ -8,7 +8,7 @@ const fr: typeof en = {
     description:
       'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage.',
   },
-  nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/' },
+  nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
   verses: {
     hero: { before: 'Car Dieu a ', mark: 'tant aimé le monde', after: ' qu’il a donné son Fils unique…', ref: 'Jean 3:16' },
     lamp: { before: 'Ta parole est une ', mark: 'lampe à mes pieds', after: ', et une lumière sur mon sentier.', ref: 'Psaume 119:105' },
