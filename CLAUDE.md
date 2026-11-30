@@ -36,7 +36,7 @@ pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 - Everything else is CSS: the tokens and element styles in `src/styles/global.css`, or a component's scoped `<style>`. Use the tokens (`--surface`, `--on-surface`, `--on-surface-variant`, `--primary`, `--primary-container`, `--outline-variant`), never raw colors.
 - The tokens mirror the app's Classic theme, light and dark (`prefers-color-scheme`). If the app's palette changes, update them to match.
 - Fonts: DM Sans (the app's face) for reading, and Bricolage Grotesque for display, both self-hosted with `@fontsource-variable/*`.
-- The landing page is always light (the `--paper`, `--blush`, `--wine*`, `--peach*`, `--terracotta`, `--ink*`, `--hairline` tokens, from the app's full palette). The legal pages follow light/dark.
+- The landing page ignores the system theme: light paper with three fixed dark wine and ink bands (the `--paper`, `--blush`, `--wine*`, `--peach*`, `--terracotta`, `--ink*`, `--hairline` tokens, from the app's full palette). The legal pages follow light/dark.
 
 ## Deploy
 

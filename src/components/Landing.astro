@@ -69,8 +69,16 @@ const other = lang === 'fr' ? 'en' : 'fr';
   <main>
     <section class="hero grid px-4 sm:px-8" data-shots="reader">
       <div class="hero-copy flex flex-col gap-6">
-        <h1>Bible</h1>
-        <p class="by">{t.hero.by}</p>
+        <figure class="verse">
+          <blockquote lang={lang}>
+            {t.verses.hero.before}<span class="ink">{t.verses.hero.mark}</span>{t.verses.hero.after}
+          </blockquote>
+          <figcaption>{t.verses.hero.ref}</figcaption>
+        </figure>
+        <div class="title-row flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h1>Bible</h1>
+          <p class="by">{t.hero.by}</p>
+        </div>
         <p class="lead">{t.hero.lead}</p>
         <div class="flex flex-wrap items-center gap-4">
           <a class="cta inline-flex items-center gap-3" href={APK}>
@@ -92,12 +100,16 @@ const other = lang === 'fr' ? 'en' : 'fr';
     </section>
 
     {
-      steps.map((s) => {
+      steps.map((s, i) => {
         const copy = t.steps[s.id];
         const present = s.shots.filter((k) => shot(k));
+        const num = String(i + 1).padStart(2, '0');
         return (
-          <section class:list={['step px-4 sm:px-8', s.size]} id={s.id} data-shots={present.join(',') || undefined}>
+          <Fragment>
+          <section class:list={['step px-4 sm:px-8', s.size, i % 2 === 0 && 'alt']} id={s.id} data-shots={present.join(',') || undefined}>
             <div class="step-copy flex flex-col gap-5">
+              <span class="big-num" aria-hidden="true">{num}</span>
+              <p class="kicker flex items-center gap-3">{copy.kicker}</p>
               <h2>
                 <span class="ink">{copy.title}</span>
               </h2>
@@ -124,6 +136,17 @@ const other = lang === 'fr' ? 'en' : 'fr';
               </div>
             )}
           </section>
+          {s.id === 'highlights' && (
+            <section class="interlude flex flex-col justify-center px-4 sm:px-8" aria-label={t.verses.lamp.ref}>
+              <figure class="verse">
+                <blockquote lang={lang}>
+                  {t.verses.lamp.before}<span class="ink">{t.verses.lamp.mark}</span>{t.verses.lamp.after}
+                </blockquote>
+                <figcaption>{t.verses.lamp.ref}</figcaption>
+              </figure>
+            </section>
+          )}
+          </Fragment>
         );
       })
     }
@@ -210,7 +233,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
 </script>
 
 <style>
-  /* The landing page is always light; the legal pages keep following the system. */
+  /* The landing page is fixed (light, with dark bands); the legal pages keep following the system. */
   :global(body) {
     background: var(--paper);
     color: var(--ink);
@@ -332,19 +355,74 @@ const other = lang === 'fr' ? 'en' : 'fr';
     padding-bottom: 8vh;
   }
 
+  /* Scripture as display type: the page opens on a verse, painted by the app's brush. */
+  .verse {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .verse blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4.6vw, 3.7rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    text-wrap: balance;
+    font-variation-settings: 'opsz' 96;
+  }
+
+  /* A hanging opening quote, set in the margin like a printed epigraph. */
+  .verse blockquote::before {
+    content: '\201C';
+    position: absolute;
+    left: -0.06em;
+    top: -0.42em;
+    font-size: 2.6em;
+    line-height: 1;
+    color: var(--peach);
+    z-index: -1;
+  }
+
+  .verse figcaption {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .verse figcaption::before {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .title-row {
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--wine) 25%, transparent);
+  }
+
   h1 {
     font-family: var(--font-display);
-    font-size: clamp(4.5rem, 13vw, 6rem);
+    font-size: clamp(2.75rem, 6vw, 3.5rem);
     font-weight: 800;
     letter-spacing: -0.04em;
-    line-height: 0.9;
+    line-height: 1;
     margin: 0;
     color: var(--wine);
     font-variation-settings: 'opsz' 96;
   }
 
   .by {
-    margin: -0.75rem 0 0;
+    margin: 0;
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 500;
@@ -353,8 +431,8 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   .lead {
     margin: 0;
-    max-width: 34ch;
-    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+    max-width: 38ch;
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
     line-height: 1.5;
     color: var(--ink-muted);
     text-wrap: pretty;
@@ -433,6 +511,55 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   .step-copy {
     max-width: 30rem;
+  }
+
+  /* Chapter numbers, like a printed Bible's: an outlined giant over the kicker. */
+  .big-num {
+    margin-bottom: -1.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(5.5rem, 10vw, 9rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--peach);
+    font-variation-settings: 'opsz' 96;
+    user-select: none;
+  }
+
+  .small .big-num {
+    font-size: clamp(4rem, 7vw, 6rem);
+  }
+
+  .private .big-num {
+    -webkit-text-stroke-color: var(--wine-soft);
+  }
+
+  .kicker {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+  }
+
+  .kicker::before {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  /* A drop cap opens each feature's text. */
+  .step-copy h2 + p::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 3.5em;
+    line-height: 0.82;
+    margin: 0.06em 0.1em 0 0;
+    color: var(--wine);
   }
 
   .step-copy p {
@@ -574,7 +701,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
     padding: 2rem 1.5rem;
   }
 
-  .step:nth-of-type(odd) .panel {
+  .step.alt .panel {
     background: var(--peach-pale);
   }
 
@@ -731,6 +858,116 @@ const other = lang === 'fr' ? 'en' : 'fr';
     color: var(--ink);
   }
 
+  /* Dark bands. The brush behind paper text uses --wine-soft (#9f3650), the data URI can't read it. */
+  .interlude,
+  .private,
+  .download {
+    color: var(--paper);
+  }
+
+  .interlude .ink,
+  .private .ink {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%239f3650' d='M6 14 C40 8 90 11 140 9 C200 7 260 12 320 9 C350 8 380 10 394 13 C398 20 396 28 392 33 C330 36 270 31 210 34 C150 36 90 32 40 35 C22 36 10 34 5 30 C2 24 3 18 6 14Z'/%3E%3C/svg%3E");
+  }
+
+  .interlude :is(a, input):focus-visible,
+  .private a:focus-visible,
+  .download a:focus-visible {
+    outline-color: var(--paper);
+  }
+
+  /* A full-bleed verse the phone slides under (z-index above the stage). */
+  .interlude {
+    position: relative;
+    z-index: 2;
+    min-height: 80vh;
+    padding-top: 14vh;
+    padding-bottom: 14vh;
+    background: var(--wine);
+  }
+
+  .interlude .verse blockquote {
+    max-width: 17ch;
+    color: var(--paper);
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    font-weight: 800;
+  }
+
+  .interlude .verse blockquote::before {
+    color: var(--wine-soft);
+  }
+
+  .interlude .verse figcaption {
+    color: var(--peach);
+  }
+
+  .private {
+    background: var(--wine);
+  }
+
+  .private h2 {
+    color: var(--paper);
+  }
+
+  .private .step-copy p {
+    color: var(--blush);
+  }
+
+  .private .step-copy h2 + p::first-letter {
+    color: var(--peach);
+  }
+
+  .step.private .panel {
+    background: var(--wine-soft);
+  }
+
+  .private .more,
+  .download .more {
+    color: var(--peach);
+    text-decoration-color: color-mix(in srgb, var(--peach) 50%, transparent);
+  }
+
+  .private .more:hover,
+  .download .more:hover {
+    text-decoration-color: var(--peach);
+  }
+
+  .download {
+    background: var(--ink);
+  }
+
+  .download h2 {
+    color: var(--paper);
+  }
+
+  .download p,
+  .how li {
+    color: var(--blush);
+  }
+
+  .download .requires {
+    color: var(--hairline);
+  }
+
+  .how h3 {
+    color: var(--paper);
+  }
+
+  .how li::before {
+    color: var(--peach);
+  }
+
+  /* On ink the action inverts: paper fill, wine text. */
+  .download .cta {
+    background: var(--paper);
+    color: var(--wine);
+    box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--peach) 35%, transparent);
+  }
+
+  .qr {
+    border-color: transparent;
+  }
+
   @media (min-width: 640px) {
     .shot-inline {
       width: 300px;
@@ -743,7 +980,10 @@ const other = lang === 'fr' ? 'en' : 'fr';
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 
-    .hero-copy,
+    .hero-copy {
+      grid-column: 1 / span 6;
+    }
+
     .step-copy {
       grid-column: 1 / span 5;
     }
@@ -782,9 +1022,4 @@ const other = lang === 'fr' ? 'en' : 'fr';
     }
   }
 
-  @media (min-width: 960px) and (min-height: 760px) {
-    h1 {
-      font-size: 6rem;
-    }
-  }
 </style>
