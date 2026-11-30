@@ -6,7 +6,7 @@ export default {
     description:
       'A free Android Bible reader by Tout est accompli: passages in tabs, type a verse to jump there, brush highlights, offline Bibles. No account, no ads, no tracking.',
   },
-  nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/' },
+  nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/', phone3d: '3D phone' },
   // Scripture set as display type. KJV and Louis Segond 1910, both public domain and both in the app.
   verses: {
     hero: { before: 'For God ', mark: 'so loved the world', after: ', that he gave his only begotten Son…', ref: 'John 3:16' },
@@ -18,6 +18,8 @@ export default {
     cta: 'Download for Android',
     facts: ['Free', 'No account', 'No ads', 'Reads offline', 'Android 7.0+'],
   },
+  // The chapter rail beside the paged landing.
+  rail: { label: 'Pages', study: 'Study', prev: 'Previous', next: 'Next' },
   steps: {
     tabs: {
       kicker: 'Tabs',
@@ -57,12 +59,22 @@ export default {
     styles: {
       kicker: 'Styles',
       title: 'Make it yours.',
-      body: 'Classic or Crayon, a hand-drawn style with brush titles. Light or dark. Font size, line height, and how copied verses are formatted.',
+      body: 'Classic, or Crayon: a hand-drawn style with brush titles.',
+    },
+    dark: {
+      kicker: 'Styles',
+      title: 'Light or dark.',
+      body: 'Read in light or dark, and set the font size, the line height, and how copied verses are formatted.',
     },
     daily: {
       kicker: 'Daily verse',
       title: 'A verse for every morning.',
-      body: 'The daily verse waits in the app, arrives as a notification at the time you choose, and stays on a home-screen widget.',
+      body: 'The daily verse waits in the app and arrives as a notification at the time you choose.',
+    },
+    widget: {
+      kicker: 'Daily verse',
+      title: 'On your home screen.',
+      body: 'A home-screen widget keeps the day’s verse in sight.',
     },
   },
   goto: {
@@ -97,6 +109,7 @@ export default {
     privacy: 'Privacy policy',
     terms: 'Terms of service',
     releases: 'All releases',
+    label: 'Site links',
   },
   alt: {
     tabs: 'The reader with three tabs open',
