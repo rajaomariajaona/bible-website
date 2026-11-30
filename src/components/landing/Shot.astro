@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '../../i18n';
+import { mock, shot } from './shots';
+
+interface Props {
+  lang: Lang;
+  name: string;
+  alt: string;
+  sizes: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { lang, name, alt, sizes, loading } = Astro.props;
+const flat = shot(lang, name);
+const phone = mock(lang, name);
+---
+
+{
+  flat && (
+    <figure class:list={['shot-inline', phone && 'mockup']}>
+      <Image src={phone ?? flat} alt={alt} widths={[360, 720]} sizes={sizes} loading={loading} />
+    </figure>
+  )
+}
+
+<style>
+  /* The 3D phone replaces the inline ones. On narrow screens they keep their place (hidden),
+     so the 3D phone can land exactly where each one sits. */
+  :global(.stage-on) .shot-inline {
+    visibility: hidden;
+  }
+
+  @media (min-width: 960px) {
+    :global(.stage-on) .shot-inline {
+      display: none;
+    }
+  }
+
+  .shot-inline {
+    margin: 0;
+    flex: 0 0 auto;
+    width: min(70vw, 300px);
+    scroll-snap-align: center;
+    border-radius: 28px;
+    padding: 7px;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--wine) 35%, transparent);
+  }
+
+  .shot-inline img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+  }
+
+  /* A capture of the 3D phone carries its own body: no frame, a wine drop shadow on its outline. */
+  .shot-inline.mockup {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 24px 28px color-mix(in srgb, var(--wine) 28%, transparent));
+  }
+
+  .shot-inline.mockup img {
+    border-radius: 0;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .shot-inline {
+        animation: tilt-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+    }
+  }
+
+  @media (min-width: 640px) {
+    .shot-inline {
+      width: 300px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    :global(.hero) .shot-inline {
+      grid-column: 7 / span 6;
+      justify-self: center;
+    }
+  }
+
+  :global(.deck-on) .shot-inline {
+    animation: none;
+  }
+
+  @media (max-width: 959px) {
+    :global(.deck-on) :global(.hero) .shot-inline {
+      flex: 1 1 0;
+      min-height: 10rem;
+      align-self: center;
+    }
+
+    :global(.deck-on) .shot-inline,
+    :global(.deck-on) .shot-inline img {
+      width: auto;
+      height: 100%;
+    }
+  }
+</style>

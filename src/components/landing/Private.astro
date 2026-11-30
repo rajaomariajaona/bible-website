@@ -1,0 +1,53 @@
+---
+import { copy, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = copy(Astro.props.lang);
+---
+
+<section class="page private step px-4 sm:px-8" id="private" data-page data-chapter="private" data-pose="back" data-ground="dark">
+  <div class="step-copy flex flex-col gap-5">
+    <h2><span class="ink">{t.private.title}</span></h2>
+    <p>{t.private.body}</p>
+    <p>{t.private.sync}</p>
+    <a class="more" href="/privacy-policy" hreflang="en">{t.private.policy}</a>
+  </div>
+  <div class="panel" aria-hidden="true" />
+</section>
+
+<style>
+  .private .big-num {
+    -webkit-text-stroke-color: var(--wine-soft);
+  }
+
+  .step.private .panel {
+    background: var(--wine);
+  }
+
+  .private {
+    color: var(--paper);
+  }
+
+  .private {
+    background: var(--wine);
+  }
+
+  .private h2 {
+    color: var(--paper);
+  }
+
+  .private .step-copy p {
+    color: var(--blush);
+  }
+
+  .private .step-copy > h2 + p::first-letter {
+    color: var(--peach);
+  }
+
+  .step.private .panel {
+    background: var(--wine-soft);
+  }
+</style>

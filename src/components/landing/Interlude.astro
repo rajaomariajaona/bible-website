@@ -1,0 +1,42 @@
+---
+import { copy, type Lang } from '../../i18n';
+import Verse from './Verse.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy(lang);
+---
+
+<section class="page interlude flex flex-col justify-center px-4 sm:px-8" id="lamp" data-page data-chapter="lamp" data-pose="away" data-ground="dark" aria-label={t.verses.lamp.ref}>
+  <Verse verse={t.verses.lamp} lang={lang} size="interlude" />
+</section>
+
+<style>
+  /* Dark bands. The brush behind paper text uses --wine-soft (#9f3650), the data URI can't read it. */
+  .interlude {
+    color: var(--paper);
+  }
+
+  /* A full-bleed verse the phone slides under (z-index above the stage). */
+  .interlude {
+    padding-top: 14vh;
+    padding-bottom: 14vh;
+    background: var(--wine);
+  }
+
+  @media (min-width: 960px) {
+    :global(.deck-on) .interlude {
+      padding-top: 6rem;
+      padding-bottom: 3rem;
+    }
+  }
+
+  @media (max-width: 959px) {
+    :global(.deck-on) .interlude {
+      padding-bottom: 3rem;
+    }
+  }
+</style>

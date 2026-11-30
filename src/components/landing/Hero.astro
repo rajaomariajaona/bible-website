@@ -1,0 +1,121 @@
+---
+import { copy, type Lang } from '../../i18n';
+import { APK } from './data';
+import DownloadButton from './DownloadButton.astro';
+import Shot from './Shot.astro';
+import Verse from './Verse.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy(lang);
+---
+
+<section class="page hero grid px-4 sm:px-8" id="top" data-page data-chapter="top" data-pose="hero" data-ground="light" data-shots="reader">
+  <div class="hero-copy flex flex-col gap-6">
+    <Verse verse={t.verses.hero} lang={lang} />
+    <div class="title-row flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <h1>Bible</h1>
+      <p class="by">{t.hero.by}</p>
+    </div>
+    <p class="lead">{t.hero.lead}</p>
+    <div class="flex flex-wrap items-center gap-4">
+      <DownloadButton href={APK} label={t.hero.cta} />
+    </div>
+    <ul class="facts flex flex-wrap gap-x-5 gap-y-2" role="list">
+      {t.hero.facts.map((f) => <li>{f}</li>)}
+    </ul>
+  </div>
+  <Shot lang={lang} name="reader" alt={t.alt.reader} sizes="(min-width: 640px) 320px, 70vw" loading="eager" />
+</section>
+
+<style>
+  /* Hero: copy on the left 5 of 12 columns; on wide screens the 3D phone owns the rest. */
+  .hero {
+    background: var(--blush);
+    min-height: calc(100svh - 4.5rem);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+    padding-top: 4vh;
+    padding-bottom: 8vh;
+  }
+
+  .title-row {
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--wine) 25%, transparent);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 6vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 0;
+    color: var(--wine);
+    font-variation-settings: 'opsz' 96;
+  }
+
+  .by {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 38ch;
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--ink-muted);
+    text-wrap: pretty;
+  }
+
+  .facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .facts li {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .facts li::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--terracotta);
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .hero-copy {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  :global(.deck-on) .hero {
+    background: var(--blush);
+  }
+
+  @media (max-width: 959px) {
+    :global(.deck-on) .hero-copy {
+      gap: 1.1rem;
+    }
+  }
+</style>

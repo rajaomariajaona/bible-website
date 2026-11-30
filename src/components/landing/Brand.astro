@@ -1,0 +1,49 @@
+---
+interface Props {
+  href?: string;
+  size: number;
+  label: string;
+  class?: string;
+}
+
+const { href, size, label, class: cls } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class={cls} href={href}>
+  <img src="/logo.svg" alt="" width={size} height={size} />
+  <span>{label}</span>
+</Tag>
+
+<style>
+  @media (max-width: 479px) {
+    /* Narrow phones: the logo alone names the site, so the header keeps one line. */
+    .brand span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  /* Over a dark page the header turns to paper. */
+  :global(html[data-ground='dark']) .brand {
+    color: var(--paper);
+  }
+
+  .brand {
+    transition:
+      color 0.4s,
+      border-color 0.4s,
+      background-color 0.2s;
+  }
+</style>

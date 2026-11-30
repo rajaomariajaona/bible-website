@@ -1,0 +1,52 @@
+---
+import { copy, type Lang } from '../../i18n';
+import { RELEASES } from './data';
+import Brand from './Brand.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy(lang);
+const other = lang === 'fr' ? 'en' : 'fr';
+---
+
+{/* The last page holds the footer, so the deck reaches it too. */}
+<footer class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6">
+  <Brand size={28} label={`Bible, ${t.hero.by}`} class="flex items-center gap-3" />
+  <nav class="flex flex-wrap gap-x-6" aria-label={t.footer.label}>
+    <a href="/privacy-policy" hreflang="en">{t.footer.privacy}</a>
+    <a href="/terms-of-service" hreflang="en">{t.footer.terms}</a>
+    <a href={RELEASES.replace('/latest', '')}>{t.footer.releases}</a>
+    <a href={t.nav.switchHref} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
+  </nav>
+</footer>
+
+<style>
+  footer {
+    position: relative;
+  }
+
+  footer a {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+
+  /* The footer closes the ink download page. */
+  footer {
+    margin-top: auto;
+    border-top: 1px solid color-mix(in srgb, var(--blush) 18%, transparent);
+    color: var(--blush);
+    font-size: 0.95rem;
+  }
+
+  footer a {
+    color: var(--blush);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    color: var(--paper);
+  }
+</style>

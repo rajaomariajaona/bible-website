@@ -8,7 +8,7 @@ const fr: typeof en = {
     description:
       'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage.',
   },
-  nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/' },
+  nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
   verses: {
     hero: { before: 'Car Dieu a ', mark: 'tant aimé le monde', after: ' qu’il a donné son Fils unique…', ref: 'Jean 3:16' },
     lamp: { before: 'Ta parole est une ', mark: 'lampe à mes pieds', after: ', et une lumière sur mon sentier.', ref: 'Psaume 119:105' },
@@ -19,6 +19,8 @@ const fr: typeof en = {
     cta: 'Télécharger pour Android',
     facts: ['Gratuite', 'Sans compte', 'Sans pub', 'Lecture hors ligne', 'Android 7.0+'],
   },
+  // The chapter rail beside the paged landing.
+  rail: { label: 'Pages', study: 'Étude', prev: 'Précédent', next: 'Suivant' },
   steps: {
     tabs: {
       kicker: 'Onglets',
@@ -58,12 +60,22 @@ const fr: typeof en = {
     styles: {
       kicker: 'Styles',
       title: 'À votre goût.',
-      body: 'Classique ou Crayon, un style dessiné à la main aux titres au pinceau. Clair ou sombre. Taille du texte, interligne, et mise en forme des versets copiés.',
+      body: 'Classique, ou Crayon : un style dessiné à la main aux titres au pinceau.',
+    },
+    dark: {
+      kicker: 'Styles',
+      title: 'Clair ou sombre.',
+      body: 'Lisez en clair ou en sombre, et réglez la taille du texte, l’interligne et la mise en forme des versets copiés.',
     },
     daily: {
       kicker: 'Verset du jour',
       title: 'Un verset chaque matin.',
-      body: 'Le verset du jour vous attend dans l’app, arrive en notification à l’heure choisie et reste sur un widget d’écran d’accueil.',
+      body: 'Le verset du jour vous attend dans l’app et arrive en notification à l’heure choisie.',
+    },
+    widget: {
+      kicker: 'Verset du jour',
+      title: 'Sur votre écran d’accueil.',
+      body: 'Un widget d’écran d’accueil garde le verset du jour sous vos yeux.',
     },
   },
   goto: {
@@ -98,6 +110,7 @@ const fr: typeof en = {
     privacy: 'Confidentialité',
     terms: 'Conditions d’utilisation',
     releases: 'Toutes les versions',
+    label: 'Liens du site',
   },
   alt: {
     tabs: 'Le lecteur avec trois onglets ouverts',

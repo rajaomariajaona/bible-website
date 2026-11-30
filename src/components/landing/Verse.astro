@@ -1,0 +1,90 @@
+---
+import type { Lang } from '../../i18n';
+
+interface Props {
+  verse: { before: string; mark: string; after: string; ref: string };
+  lang: Lang;
+  /** `interlude`: the full-bleed verse, set larger. */
+  size?: 'hero' | 'interlude';
+}
+
+const { verse, lang, size = 'hero' } = Astro.props;
+---
+
+<figure class:list={['verse', size === 'interlude' && 'large']}>
+  <blockquote lang={lang}>
+    {verse.before}<span class="ink">{verse.mark}</span>{verse.after}
+  </blockquote>
+  <figcaption>{verse.ref}</figcaption>
+</figure>
+
+<style>
+  /* Scripture as display type: the page opens on a verse, painted by the app's brush. */
+  .verse {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .verse blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4.6vw, 3.7rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    text-wrap: balance;
+    font-variation-settings: 'opsz' 96;
+  }
+
+  /* A hanging opening quote, set in the margin like a printed epigraph. */
+  .verse blockquote::before {
+    content: '\201C';
+    position: absolute;
+    left: -0.06em;
+    top: -0.42em;
+    font-size: 2.6em;
+    line-height: 1;
+    color: var(--peach);
+    z-index: -1;
+  }
+
+  .verse figcaption {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .verse figcaption::before {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .large blockquote {
+    max-width: 17ch;
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    font-weight: 800;
+  }
+
+  /* On a dark page the verse is set in paper, with a wine-soft quote mark and a peach reference. */
+  :global([data-page][data-ground='dark']) .verse blockquote {
+    color: var(--paper);
+  }
+
+  :global([data-page][data-ground='dark']) .verse blockquote::before {
+    color: var(--wine-soft);
+  }
+
+  :global([data-page][data-ground='dark']) .verse figcaption {
+    color: var(--peach);
+  }
+</style>
