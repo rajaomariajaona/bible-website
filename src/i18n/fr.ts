@@ -20,7 +20,7 @@ const fr: typeof en = {
     facts: ['Gratuite', 'Sans compte', 'Sans pub', 'Lecture hors ligne', 'Android 7.0+'],
   },
   // The chapter rail beside the paged landing.
-  rail: { label: 'Pages', study: 'Étude' },
+  rail: { label: 'Pages', study: 'Étude', prev: 'Précédent', next: 'Suivant' },
   steps: {
     tabs: {
       kicker: 'Onglets',
@@ -60,12 +60,22 @@ const fr: typeof en = {
     styles: {
       kicker: 'Styles',
       title: 'À votre goût.',
-      body: 'Classique ou Crayon, un style dessiné à la main aux titres au pinceau. Clair ou sombre. Taille du texte, interligne, et mise en forme des versets copiés.',
+      body: 'Classique, ou Crayon : un style dessiné à la main aux titres au pinceau.',
+    },
+    dark: {
+      kicker: 'Styles',
+      title: 'Clair ou sombre.',
+      body: 'Lisez en clair ou en sombre, et réglez la taille du texte, l’interligne et la mise en forme des versets copiés.',
     },
     daily: {
       kicker: 'Verset du jour',
       title: 'Un verset chaque matin.',
-      body: 'Le verset du jour vous attend dans l’app, arrive en notification à l’heure choisie et reste sur un widget d’écran d’accueil.',
+      body: 'Le verset du jour vous attend dans l’app et arrive en notification à l’heure choisie.',
+    },
+    widget: {
+      kicker: 'Verset du jour',
+      title: 'Sur votre écran d’accueil.',
+      body: 'Un widget d’écran d’accueil garde le verset du jour sous vos yeux.',
     },
   },
   goto: {

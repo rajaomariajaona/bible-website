@@ -32,36 +32,47 @@ const mock = (key: string) => mockByName[shotName(key) ?? ''];
 
 type StepId = keyof typeof en.steps;
 interface Step {
-  id: StepId | 'study';
-  shots: string[];
-  /** Study gathers three small features on one page. */
-  parts?: StepId[];
+  id: StepId;
+  shot: string;
   demo?: boolean;
   pose?: string;
 }
-const steps: Step[] = [
-  { id: 'tabs', shots: ['tabs'] },
-  { id: 'goto', shots: ['goto'], demo: true, pose: 'goto' },
-  { id: 'highlights', shots: ['reader'] },
-  { id: 'study', shots: ['parallel', 'search', 'library'], parts: ['parallel', 'search', 'library'], pose: 'study' },
-  { id: 'offline', shots: ['downloads'] },
-  { id: 'styles', shots: ['reader-dark', 'reader-crayon'] },
-  { id: 'daily', shots: ['daily-verse', 'widget'] },
+// Each chapter is one page, or a row of side pages turned sideways (scrolling walks through them too).
+const chapters: Step[][] = [
+  [{ id: 'tabs', shot: 'tabs' }],
+  [{ id: 'goto', shot: 'goto', demo: true, pose: 'goto' }],
+  [{ id: 'highlights', shot: 'reader' }],
+  [
+    { id: 'parallel', shot: 'parallel' },
+    { id: 'search', shot: 'search' },
+    { id: 'library', shot: 'library' },
+  ],
+  [{ id: 'offline', shot: 'downloads' }],
+  [
+    { id: 'styles', shot: 'reader-crayon' },
+    { id: 'dark', shot: 'reader-dark' },
+  ],
+  [
+    { id: 'daily', shot: 'daily-verse' },
+    { id: 'widget', shot: 'widget' },
+  ],
 ];
 
-// The deck's pages in order, for the chapter rail (the sections below follow the same order).
+const chapterLabel = (c: Step[]) => (c[0].id === 'parallel' ? t.rail.study : t.steps[c[0].id].kicker);
+
+// One rail mark per chapter, in page order; side pages share their chapter's mark.
 const rail = [
   { id: 'top', label: 'Bible' },
-  ...steps.flatMap((s) => [
-    { id: s.id, label: s.id === 'study' ? t.rail.study : t.steps[s.id].kicker },
-    ...(s.id === 'highlights' ? [{ id: 'lamp', label: t.verses.lamp.ref }] : []),
+  ...chapters.flatMap((c) => [
+    { id: c[0].id, label: chapterLabel(c) },
+    ...(c[0].id === 'highlights' ? [{ id: 'lamp', label: t.verses.lamp.ref }] : []),
   ]),
   { id: 'private', label: t.private.title },
   { id: 'download', label: t.nav.download },
 ];
 
 // Texture URLs for the 3D phone, one optimized WebP per shot actually present.
-const keys = [...new Set(['reader', ...steps.flatMap((s) => s.shots)])].filter((k) => shot(k));
+const keys = [...new Set(['reader', ...chapters.flat().map((s) => s.shot)])].filter((k) => shot(k));
 const textures = Object.fromEntries(
   await Promise.all(keys.map(async (k) => [k, (await getImage({ src: shot(k)!, width: 1080, format: 'webp' })).src])),
 );
@@ -96,7 +107,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
   </header>
 
   <main>
-    <section class="page hero grid px-4 sm:px-8" id="top" data-page data-pose="hero" data-ground="light" data-shots="reader">
+    <section class="page hero grid px-4 sm:px-8" id="top" data-page data-chapter="top" data-pose="hero" data-ground="light" data-shots="reader">
       <div class="hero-copy flex flex-col gap-6">
         <figure class="verse">
           <blockquote lang={lang}>
@@ -129,64 +140,73 @@ const other = lang === 'fr' ? 'en' : 'fr';
     </section>
 
     {
-      steps.map((s, i) => {
-        const present = s.shots.filter((k) => shot(k));
+      chapters.map((c, i) => {
         const num = String(i + 1).padStart(2, '0');
-        const pose = s.pose ?? (i % 2 === 0 ? 'feature' : 'feature-alt');
         return (
           <Fragment>
-          <section
-            class:list={['page step px-4 sm:px-8', s.parts && 'study', i % 2 === 0 && 'alt']}
-            id={s.id}
-            data-page
-            data-pose={pose}
-            data-ground="light"
-            data-shots={present.join(',') || undefined}
-          >
-            <div class="step-copy flex flex-col gap-5">
-              <span class="big-num" aria-hidden="true">{num}</span>
-              {s.parts ? (
-                s.parts.map((k) => (
-                  <div class="part flex flex-col gap-2" data-part={s.shots[s.parts!.indexOf(k)]}>
-                    <h2>
-                      <span class="ink">{t.steps[k].title}</span>
-                    </h2>
-                    <p>{t.steps[k].body}</p>
-                  </div>
-                ))
-              ) : (
-                <Fragment>
-                  <p class="kicker flex items-center gap-3">{t.steps[s.id as StepId].kicker}</p>
+          {c.map((s, j) => {
+            const copy = t.steps[s.id];
+            const pose = c.length > 1 ? `side-${j}` : (s.pose ?? (i % 2 === 0 ? 'feature' : 'feature-alt'));
+            return (
+              <section
+                class:list={['page step px-4 sm:px-8', i % 2 === 0 && 'alt']}
+                id={s.id}
+                data-page
+                data-chapter={c[0].id}
+                data-pose={pose}
+                data-ground="light"
+                data-shots={shot(s.shot) ? s.shot : undefined}
+              >
+                <div class="step-copy flex flex-col gap-5">
+                  <span class="big-num" aria-hidden="true">{num}</span>
+                  <p class="kicker flex items-center gap-3">{copy.kicker}</p>
                   <h2>
-                    <span class="ink">{t.steps[s.id as StepId].title}</span>
+                    <span class="ink">{copy.title}</span>
                   </h2>
-                  <p>{t.steps[s.id as StepId].body}</p>
-                </Fragment>
-              )}
-              {s.demo && (
-                <div class="goto flex flex-col gap-3" data-lang={lang} data-msg={gotoMsg}>
-                  <label for={`goto-${lang}`}>{t.goto.label}</label>
-                  <div class="field flex items-center gap-3 px-4">
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
-                    <input id={`goto-${lang}`} type="text" autocomplete="off" spellcheck="false" placeholder={t.goto.placeholder} aria-describedby={`goto-status-${lang}`} />
-                  </div>
-                  <ul class="suggestions flex flex-col" role="list" aria-live="polite" />
-                  <p class="status" id={`goto-status-${lang}`} data-status>{t.goto.hint}</p>
+                  <p>{copy.body}</p>
+                  {s.demo && (
+                    <div class="goto flex flex-col gap-3" data-lang={lang} data-msg={gotoMsg}>
+                      <label for={`goto-${lang}`}>{t.goto.label}</label>
+                      <div class="field flex items-center gap-3 px-4">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+                        <input id={`goto-${lang}`} type="text" autocomplete="off" spellcheck="false" placeholder={t.goto.placeholder} aria-describedby={`goto-status-${lang}`} />
+                      </div>
+                      <ul class="suggestions flex flex-col" role="list" aria-live="polite" />
+                      <p class="status" id={`goto-status-${lang}`} data-status>{t.goto.hint}</p>
+                    </div>
+                  )}
+                  {c.length > 1 && (
+                    <nav class="sides flex items-center gap-2" aria-label={chapterLabel(c)}>
+                      <a class:list={['turn inline-flex items-center justify-center', j === 0 && 'off']} href={`#${c[Math.max(0, j - 1)].id}`} aria-label={t.rail.prev} aria-disabled={j === 0 ? 'true' : undefined} tabindex={j === 0 ? -1 : undefined}>
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14.5 6-6 6 6 6" /></svg>
+                      </a>
+                      <ol class="flex items-center" role="list">
+                        {c.map((x, k) => (
+                          <li>
+                            <a class="side inline-flex items-center justify-center" href={`#${x.id}`} aria-label={t.steps[x.id].title} aria-current={k === j ? 'step' : undefined}>
+                              <span class="mark" aria-hidden="true" />
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                      <a class:list={['turn inline-flex items-center justify-center', j === c.length - 1 && 'off']} href={`#${c[Math.min(c.length - 1, j + 1)].id}`} aria-label={t.rail.next} aria-disabled={j === c.length - 1 ? 'true' : undefined} tabindex={j === c.length - 1 ? -1 : undefined}>
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9.5 6 6 6-6 6" /></svg>
+                      </a>
+                    </nav>
+                  )}
                 </div>
-              )}
-            </div>
-            {present.length > 0 && (
-              <div class="panel shot-inline-row flex gap-4">
-                {present.map((k) => (
-                  <figure class:list={['shot-inline', mock(k) && 'mockup']}>
-                    <Image src={mock(k) ?? shot(k)!} alt={t.alt[k] ?? ''} widths={[360, 720]} sizes="(min-width: 640px) 300px, 70vw" />
-                  </figure>
-                ))}
-              </div>
-            )}
-          </section>
-          {s.id === 'highlights' && (
-            <section class="page interlude flex flex-col justify-center px-4 sm:px-8" id="lamp" data-page data-pose="away" data-ground="dark" aria-label={t.verses.lamp.ref}>
+                {shot(s.shot) && (
+                  <div class="panel shot-inline-row flex gap-4">
+                    <figure class:list={['shot-inline', mock(s.shot) && 'mockup']}>
+                      <Image src={mock(s.shot) ?? shot(s.shot)!} alt={t.alt[s.shot] ?? ''} widths={[360, 720]} sizes="(min-width: 640px) 300px, 70vw" />
+                    </figure>
+                  </div>
+                )}
+              </section>
+            );
+          })}
+          {c[0].id === 'highlights' && (
+            <section class="page interlude flex flex-col justify-center px-4 sm:px-8" id="lamp" data-page data-chapter="lamp" data-pose="away" data-ground="dark" aria-label={t.verses.lamp.ref}>
               <figure class="verse">
                 <blockquote lang={lang}>
                   {t.verses.lamp.before}<span class="ink">{t.verses.lamp.mark}</span>{t.verses.lamp.after}
@@ -200,7 +220,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
       })
     }
 
-    <section class="page private step px-4 sm:px-8" id="private" data-page data-pose="back" data-ground="dark">
+    <section class="page private step px-4 sm:px-8" id="private" data-page data-chapter="private" data-pose="back" data-ground="dark">
       <div class="step-copy flex flex-col gap-5">
         <h2><span class="ink">{t.private.title}</span></h2>
         <p>{t.private.body}</p>
@@ -210,7 +230,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
       <div class="panel" aria-hidden="true" />
     </section>
 
-    <section class="page download flex flex-col px-4 sm:px-8" id="download" data-page data-pose="download" data-ground="dark" data-shots={shot('reader') ? 'reader' : undefined}>
+    <section class="page download flex flex-col px-4 sm:px-8" id="download" data-page data-chapter="download" data-pose="download" data-ground="dark" data-shots={shot('reader') ? 'reader' : undefined}>
       <div class="download-card grid gap-10">
         <div class="flex flex-col gap-5">
           <h2>{t.download.title}</h2>
@@ -299,18 +319,27 @@ const other = lang === 'fr' ? 'en' : 'fr';
     try {
       localStorage.setItem('phone-3d', on ? 'on' : 'off');
     } catch {}
-    // Without the phone nothing inks the Study titles one by one.
-    if (!on) document.querySelectorAll('[data-part] .ink').forEach((el) => el.classList.add('inked'));
     phone();
     dispatchEvent(new Event('resize'));
   });
 
-  // The Study page inks the title of the feature the phone's screen shows.
-  addEventListener('stage:shot', (e) => {
-    document.querySelectorAll<HTMLElement>('[data-part]').forEach((p) =>
-      p.querySelector('.ink')?.classList.toggle('inked', p.dataset.part === (e as CustomEvent<string>).detail),
-    );
-  });
+  // Side pages of a chapter share their copy's height, so the numeral and the arrows stay put
+  // while only the content turns.
+  function evenSides() {
+    const chapters = new Map<string, HTMLElement[]>();
+    document.querySelectorAll<HTMLElement>('[data-chapter] > .step-copy').forEach((el) => {
+      const c = el.parentElement!.dataset.chapter!;
+      chapters.set(c, [...(chapters.get(c) ?? []), el]);
+    });
+    for (const els of chapters.values()) {
+      if (els.length < 2) continue;
+      els.forEach((el) => (el.style.minHeight = ''));
+      const h = Math.max(...els.map((el) => el.offsetHeight));
+      els.forEach((el) => (el.style.minHeight = `${h}px`));
+    }
+  }
+  document.fonts.ready.then(evenSides);
+  addEventListener('resize', evenSides);
 
   if (html.classList.contains('deck-on')) {
     startDeck([...document.querySelectorAll<HTMLElement>('[data-page]')], document.querySelector('.rail'));
@@ -384,11 +413,6 @@ const other = lang === 'fr' ? 'en' : 'fr';
      so the 3D phone can land exactly where each one sits. */
   :global(.stage-on) .shot-inline {
     visibility: hidden;
-  }
-
-  /* One 3D phone cycles a page's shots, so it needs one centered slot. */
-  :global(.stage-on) .shot-inline-row .shot-inline:not(:first-child) {
-    display: none;
   }
 
   @media (min-width: 960px) {
@@ -727,11 +751,6 @@ const other = lang === 'fr' ? 'en' : 'fr';
     user-select: none;
   }
 
-  /* No kicker under it on the Study page. */
-  .study .big-num {
-    margin-bottom: 0;
-  }
-
   .private .big-num {
     -webkit-text-stroke-color: var(--wine-soft);
   }
@@ -783,16 +802,6 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   .step h2 {
     font-size: clamp(2.25rem, 5.2vw, 3.75rem);
-  }
-
-  /* Study: three small features on one page, each a title and a line. */
-  .step .part h2 {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-  }
-
-  .step-copy .part p {
-    font-size: 1.05rem;
-    line-height: 1.55;
   }
 
   /* The app's highlight brush, painted behind each heading line by line.
@@ -1316,7 +1325,52 @@ const other = lang === 'fr' ? 'en' : 'fr';
      uneven edge of the screen wipe. Each mask is twice the page tall, opaque on one half. */
   main {
     --wipe-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V104C88 110 76 101 63 106C50 111 38 102 25 107C15 111 7 104 0 108Z'/%3E%3C/svg%3E");
+    --wipe-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M200 0V100H96C90 88 99 76 94 63C89 50 98 38 93 25C89 15 96 7 92 0Z'/%3E%3C/svg%3E");
+    --wipe-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H104C110 12 101 24 106 37C111 50 102 62 107 75C111 85 104 93 108 100H0Z'/%3E%3C/svg%3E");
     --wipe-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M0 200H100V96C88 90 76 99 63 94C50 89 38 98 25 93C15 89 7 96 0 92Z'/%3E%3C/svg%3E");
+  }
+
+  /* Side pages turn sideways: the ink flows in from the right going on, from the left going back. */
+  /* Shorter than a chapter turn: a side page is a glance within the same chapter. */
+  :global(.deck-on) .page:global(.is-entering.left),
+  :global(.deck-on) .page:global(.is-entering.right) {
+    -webkit-mask-size: 200% 100%;
+    mask-size: 200% 100%;
+    animation-duration: 0.55s;
+  }
+
+  :global(.deck-on) .page:global(.is-entering.left) {
+    -webkit-mask-image: var(--wipe-left);
+    mask-image: var(--wipe-left);
+    animation-name: wipe-left;
+  }
+
+  :global(.deck-on) .page:global(.is-entering.right) {
+    -webkit-mask-image: var(--wipe-right);
+    mask-image: var(--wipe-right);
+    animation-name: wipe-right;
+  }
+
+  @keyframes wipe-left {
+    from {
+      -webkit-mask-position: -15% 0;
+      mask-position: -15% 0;
+    }
+    to {
+      -webkit-mask-position: 100% 0;
+      mask-position: 100% 0;
+    }
+  }
+
+  @keyframes wipe-right {
+    from {
+      -webkit-mask-position: 115% 0;
+      mask-position: 115% 0;
+    }
+    to {
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+    }
   }
 
   @keyframes wipe-down {
@@ -1452,13 +1506,66 @@ const other = lang === 'fr' ? 'en' : 'fr';
       background-color 0.3s;
   }
 
+  /* Side pages: arrows and one mark per page, like the rail's. */
+  /* At the foot of the copy, so the arrows sit at the same spot on every side page. */
+  .sides {
+    margin-top: auto;
+    padding-top: 0.25rem;
+  }
+
+  .sides ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .turn {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--wine);
+    color: var(--wine);
+    transition:
+      background-color 0.2s,
+      opacity 0.2s;
+  }
+
+  .turn svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .turn:hover {
+    background: var(--blush);
+  }
+
+  .turn:active {
+    background: var(--peach-pale);
+  }
+
+  .turn.off {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .side {
+    width: 2.25rem;
+    height: 2.75rem;
+    color: var(--ink);
+  }
+
+  .side:hover .mark,
   .rail button:hover .mark {
     width: 1.3rem;
     background: currentColor;
   }
 
   /* The current page: the app's brush, wine (#7f0032) on light pages so it reads at 3:1+. */
-  .rail button[aria-current] .mark {
+  .rail button[aria-current] .mark,
+  .side[aria-current] .mark {
     width: 1.9rem;
     height: 0.7rem;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%237f0032' d='M6 14 C40 8 90 11 140 9 C200 7 260 12 320 9 C350 8 380 10 394 13 C398 20 396 28 392 33 C330 36 270 31 210 34 C150 36 90 32 40 35 C22 36 10 34 5 30 C2 24 3 18 6 14Z'/%3E%3C/svg%3E")

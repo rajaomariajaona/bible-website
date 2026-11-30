@@ -1,5 +1,7 @@
 // The landing as a deck of full-screen pages: one wheel notch, key or swipe moves one page,
 // and the next page paints in over the last with an ink wipe (CSS in Landing.astro).
+// Pages sharing a `data-chapter` are side pages: they turn sideways (←/→, horizontal swipe or
+// trackpad, their arrows), and scrolling walks through them too, so none is ever skipped.
 // Started only when <html> has `deck-on` (wide screen, motion allowed; see Base.astro).
 // Each move dispatches `deck:page` on window; the 3D phone and the go-to demo follow it.
 
@@ -27,13 +29,10 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
   let pending: { to: number; focus: boolean } | null = null;
 
   /** The brush paints the page's headings once it has arrived. */
-  function ink(page: HTMLElement) {
-    // With the phone running, the Study page inks the part its screen shows (see Landing.astro).
-    const byPhone = root.classList.contains('stage-on');
-    page.querySelectorAll('.ink').forEach((el) => {
-      if (!(byPhone && el.closest('[data-part]'))) el.classList.add('inked');
-    });
-  }
+  const ink = (page: HTMLElement) => page.querySelectorAll('.ink').forEach((el) => el.classList.add('inked'));
+
+  /** Is there a side page in this direction (1 next, -1 previous) within the current chapter? */
+  const side = (dir: number) => !!pages[index + dir] && pages[index + dir].dataset.chapter === pages[index].dataset.chapter;
 
   function go(to: number, focus = false) {
     to = Math.max(0, Math.min(pages.length - 1, to));
@@ -45,6 +44,7 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
     const prev = pages[index];
     const next = pages[to];
     const down = to > index;
+    const sideways = !!prev && prev.dataset.chapter === next.dataset.chapter;
     index = to;
 
     // Focus inside the page going inert would fall to <body>: move it along.
@@ -58,7 +58,9 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
       root.style.setProperty('--ground', getComputedStyle(next).backgroundColor);
     };
     if (down || !prev) ground();
-    buttons.forEach((b, i) => (i === to ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+    buttons.forEach((b) =>
+      b.dataset.to === next.dataset.chapter ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'),
+    );
     history.replaceState(null, '', to === 0 ? location.pathname : `#${next.id}`);
     dispatchEvent(new CustomEvent<DeckPage>('deck:page', { detail: { index: to, page: next } }));
 
@@ -74,13 +76,14 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
     }
     busy = true;
     prev.classList.replace('is-active', 'is-leaving');
-    next.classList.add('is-entering', down ? 'down' : 'up');
+    const wipe = sideways ? (down ? 'left' : 'right') : down ? 'down' : 'up';
+    next.classList.add('is-entering', wipe);
     let done = false;
     const finish = () => {
       if (done) return;
       done = true;
       prev.classList.remove('is-leaving');
-      next.classList.remove('is-entering', 'down', 'up');
+      next.classList.remove('is-entering', wipe);
       busy = false;
       quietUntil = performance.now() + QUIET_MS;
       ground();
@@ -105,12 +108,16 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
   addEventListener(
     'wheel',
     (e) => {
-      if (e.ctrlKey || !e.deltaY) return; // pinch-zoom, sideways scroll
-      const dir = Math.sign(e.deltaY);
+      // A sideways trackpad scroll turns side pages; elsewhere it is left alone.
+      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      const delta = sideways ? e.deltaX : e.deltaY;
+      if (e.ctrlKey || !delta) return; // pinch-zoom
+      const dir = Math.sign(delta);
+      if (sideways && !busy && !side(dir)) return;
       const now = performance.now();
       if (now - lastWheel > QUIET_MS) wheel = 0;
       lastWheel = now;
-      if (!busy && canScroll(dir)) {
+      if (!sideways && !busy && canScroll(dir)) {
         // The page scrolls natively; its leftover momentum must not turn the deck at the edge.
         quietUntil = now + QUIET_MS;
         wheel = 0;
@@ -122,7 +129,7 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
         wheel = 0;
         return;
       }
-      wheel += e.deltaY;
+      wheel += delta;
       if (Math.abs(wheel) >= WHEEL_STEP) {
         go(index + Math.sign(wheel));
         wheel = 0;
@@ -142,7 +149,11 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
         : e.key === 'ArrowUp' || e.key === 'PageUp' || (space && e.shiftKey)
           ? -1
           : 0;
-    if (dir) {
+    const across = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (across && side(across)) {
+      e.preventDefault();
+      go(index + across, true);
+    } else if (dir) {
       e.preventDefault();
       if (canScroll(dir)) {
         const p = pages[index];
@@ -154,17 +165,24 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
     }
   });
 
-  // Swipes on touch screens wide enough for the deck (tablets).
-  // A page that can still scroll scrolls; the swipe turns it only when it started at that edge.
+  // Swipes. Vertical: a page that can still scroll scrolls; the swipe turns it only when it
+  // started at that edge. Horizontal: turns side pages, unless it starts at the screen's edge,
+  // where iOS means "back".
+  let touchX = 0;
   let touchY = 0;
   let edge = { down: false, up: false };
   addEventListener('touchstart', (e) => {
+    touchX = e.touches[0].clientX;
     touchY = e.touches[0].clientY;
     edge = { down: !canScroll(1), up: !canScroll(-1) };
   });
   addEventListener('touchend', (e) => {
+    const dx = touchX - e.changedTouches[0].clientX;
     const dy = touchY - e.changedTouches[0].clientY;
-    if (dy > 50 && edge.down) go(index + 1);
+    if (Math.abs(dx) > Math.abs(dy)) {
+      const fromEdge = touchX < 24 || touchX > innerWidth - 24;
+      if (Math.abs(dx) > 50 && !fromEdge && side(Math.sign(dx))) go(index + Math.sign(dx));
+    } else if (dy > 50 && edge.down) go(index + 1);
     else if (dy < -50 && edge.up) go(index - 1);
   });
 
@@ -177,6 +195,15 @@ export function startDeck(pages: HTMLElement[], rail: HTMLElement | null) {
     if (i < 0) return;
     e.preventDefault();
     go(i, true);
+    // From a side page's arrows or marks, keyboard focus stays on the same control of the new page.
+    const nav = a?.closest('.sides');
+    if (nav && index === i) {
+      const links = [...nav.querySelectorAll('a')];
+      const twin = pages[i].querySelectorAll<HTMLElement>('.sides a')[links.indexOf(a!)];
+      (twin?.classList.contains('off') ? pages[i].querySelector<HTMLElement>('.sides [aria-current]') : twin)?.focus({
+        preventScroll: true,
+      });
+    }
   });
 
   const fromHash = () => Math.max(0, pages.findIndex((p) => `#${p.id}` === location.hash));

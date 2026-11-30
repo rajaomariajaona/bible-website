@@ -19,7 +19,7 @@ export default {
     facts: ['Free', 'No account', 'No ads', 'Reads offline', 'Android 7.0+'],
   },
   // The chapter rail beside the paged landing.
-  rail: { label: 'Pages', study: 'Study' },
+  rail: { label: 'Pages', study: 'Study', prev: 'Previous', next: 'Next' },
   steps: {
     tabs: {
       kicker: 'Tabs',
@@ -59,12 +59,22 @@ export default {
     styles: {
       kicker: 'Styles',
       title: 'Make it yours.',
-      body: 'Classic or Crayon, a hand-drawn style with brush titles. Light or dark. Font size, line height, and how copied verses are formatted.',
+      body: 'Classic, or Crayon: a hand-drawn style with brush titles.',
+    },
+    dark: {
+      kicker: 'Styles',
+      title: 'Light or dark.',
+      body: 'Read in light or dark, and set the font size, the line height, and how copied verses are formatted.',
     },
     daily: {
       kicker: 'Daily verse',
       title: 'A verse for every morning.',
-      body: 'The daily verse waits in the app, arrives as a notification at the time you choose, and stays on a home-screen widget.',
+      body: 'The daily verse waits in the app and arrives as a notification at the time you choose.',
+    },
+    widget: {
+      kicker: 'Daily verse',
+      title: 'On your home screen.',
+      body: 'A home-screen widget keeps the day’s verse in sight.',
     },
   },
   goto: {

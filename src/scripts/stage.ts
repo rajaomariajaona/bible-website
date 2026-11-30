@@ -25,9 +25,6 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 /** Height of the phone in scene units; the layout sizes it to the viewport from this. */
 const PHONE_H = 1.68;
 
-/** Seconds each screen stays up on a page that shows several; they cycle once, then hold (WCAG 2.2.2). */
-const CYCLE_S = 2.8;
-
 /**
  * Where the phone stands on each page (`data-pose`), relative to its place over the right panel:
  * x and s scale that place and size, ry/rx turn it, flip shows its back, lift moves it off screen.
@@ -37,7 +34,10 @@ const POSES: Record<string, { x?: number; s?: number; ry: number; rx?: number; f
   feature: { ry: -0.32 },
   'feature-alt': { ry: 0.2 },
   goto: { x: 0.96, s: 1.1, ry: -0.05, rx: 0.02 },
-  study: { ry: 0.12, rx: 0.1 },
+  // Side pages: the phone turns a little further with each one.
+  'side-0': { ry: -0.3 },
+  'side-1': { ry: 0.02, rx: 0.1 },
+  'side-2': { ry: 0.32 },
   away: { s: 0.9, ry: -0.6, lift: -3.4 },
   back: { ry: 0.1, flip: Math.PI },
   download: { s: 0.82, ry: -0.4, rx: 0.12 },
@@ -205,7 +205,6 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     wanted = key;
     if (wiping || key === current || !shots[key]) return;
     wiping = true;
-    dispatchEvent(new CustomEvent('stage:shot', { detail: key }));
     const t = await load(key);
     uniforms.uB.value = t;
     uniforms.uAspectB.value = aspect(t);
@@ -262,21 +261,12 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
   resize();
   window.addEventListener('resize', resize);
 
-  // Each page: a pose, and its screens (cycled when it names several).
-  let cycle = 0;
+  // Each page: a pose and its screen.
   function enter(el: HTMLElement | null, first = false) {
     page = el;
     gsap.to(pose, { ...target(el), duration: first ? 1.8 : 1.1, ease: first ? 'expo.out' : 'expo.inOut', delay: first ? 0.15 : 0, overwrite: true });
-    clearInterval(cycle);
-    const list = (el?.dataset.shots ?? '').split(',').filter((k) => shots[k]);
-    if (!list.length) return;
-    show(list[0]);
-    let i = 0;
-    if (list.length > 1)
-      cycle = window.setInterval(() => {
-        show(list[++i]);
-        if (i === list.length - 1) clearInterval(cycle);
-      }, CYCLE_S * 1000);
+    const key = el?.dataset.shots;
+    if (key && shots[key]) show(key);
   }
   enter(page, true);
   addEventListener('deck:page', (e) => enter((e as CustomEvent<DeckPage>).detail.page));
