@@ -1,0 +1,185 @@
+---
+import QRCode from 'qrcode';
+import { copy, type Lang } from '../../i18n';
+import { APK, RELEASES } from './data';
+import DownloadButton from './DownloadButton.astro';
+import Footer from './Footer.astro';
+import { shot } from './shots';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy(lang);
+const qr = await QRCode.toString(APK, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
+---
+
+<section class="page download flex flex-col px-4 sm:px-8" id="download" data-page data-chapter="download" data-pose="download" data-ground="dark" data-shots={shot(lang, 'reader') ? 'reader' : undefined}>
+  <div class="download-card grid gap-10">
+    <div class="flex flex-col gap-5">
+      <h2>{t.download.title}</h2>
+      <p>{t.download.body}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+        <DownloadButton href={APK} label={t.download.cta} />
+        <a class="more" href={`${APK}.sha256`}>{t.download.checksum}</a>
+        <a class="more" href={RELEASES}>{t.download.notes}</a>
+      </div>
+      <p class="requires">{t.download.requires}</p>
+    </div>
+    <div class="how flex flex-col gap-4">
+      <h3>{t.download.howTitle}</h3>
+      <ol class="flex flex-col gap-3">
+        {t.download.how.map((h) => <li>{h}</li>)}
+      </ol>
+      <div class="qr" set:html={qr} />
+    </div>
+  </div>
+
+  <Footer lang={lang} />
+</section>
+
+<style>
+  /* Download */
+  .download {
+    padding-top: 14vh;
+    padding-bottom: 2rem;
+    gap: 12vh;
+  }
+
+  .download h2 {
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .download p {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--ink-muted);
+    max-width: 44ch;
+  }
+
+  .download .requires {
+    font-size: 0.95rem;
+    color: var(--ink-faint);
+  }
+
+  .download-card {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 34rem;
+  }
+
+  .how h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .how ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: how;
+  }
+
+  .how li {
+    margin: 0;
+    counter-increment: how;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .how li::before {
+    content: counter(how);
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--wine);
+    font-size: 1.1rem;
+  }
+
+  /* Desktop visitors scan this to download on their phone. */
+  .qr {
+    display: none;
+    width: 132px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+  }
+
+  .qr :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .qr :global(path[fill='#ffffff']) {
+    fill: var(--paper);
+  }
+
+  .qr :global(path[stroke]) {
+    stroke: var(--ink);
+  }
+
+  .download {
+    color: var(--paper);
+  }
+
+  .download {
+    background: var(--ink);
+  }
+
+  .download h2 {
+    color: var(--paper);
+  }
+
+  .download p,
+  .how li {
+    color: var(--blush);
+  }
+
+  .download .requires {
+    color: var(--hairline);
+  }
+
+  .how h3 {
+    color: var(--paper);
+  }
+
+  .how li::before {
+    color: var(--peach);
+  }
+
+  .qr {
+    border-color: transparent;
+  }
+
+  @media (min-width: 960px) {
+    .download-card {
+      max-width: 41.6%;
+    }
+
+    .qr {
+      display: block;
+    }
+  }
+
+  :global(.deck-on) .download {
+    background: var(--ink);
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 960px) {
+    :global(.deck-on) .download {
+      padding-bottom: 0;
+    }
+  }
+
+  :global(.deck-on) .download-card {
+    margin-block: auto;
+  }
+</style>

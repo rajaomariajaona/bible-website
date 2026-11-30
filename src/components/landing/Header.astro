@@ -1,0 +1,229 @@
+---
+import { copy, type Lang } from '../../i18n';
+import Brand from './Brand.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy(lang);
+const other = lang === 'fr' ? 'en' : 'fr';
+---
+
+<header class="top flex items-center justify-between gap-4 px-4 sm:px-8 py-4">
+  <Brand href={lang === 'fr' ? '/fr/' : '/'} size={32} label="Bible" class="brand inline-flex items-center gap-3" />
+  <nav class="flex items-center gap-3 sm:gap-5">
+    <a class="switch" href={t.nav.switchHref} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
+    <button class="dim inline-flex items-center gap-2" type="button" aria-pressed="false" aria-label={t.nav.phone3d}>
+      <span class="dot" aria-hidden="true" />3D
+    </button>
+    <a class="pill inline-flex items-center" href="#download">{t.nav.download}</a>
+  </nav>
+</header>
+
+<script>
+  const html = document.documentElement;
+
+  // The 3D phone loads only once it is switched on, so static visitors never download it.
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.stage');
+  const textures = JSON.parse(canvas?.dataset.textures || '{}');
+  let started = false;
+  function phone() {
+    if (started || !html.classList.contains('stage-on')) return;
+    started = true;
+    if (!canvas || !Object.keys(textures).length) return off();
+    import('../../scripts/stage').then(({ startStage }) => startStage(canvas, textures)).catch(off);
+  }
+  function off() {
+    html.classList.remove('stage-on', 'gl-ok');
+  }
+  phone();
+
+  // The header switch: static or 3D, remembered on this device only.
+  const dim = document.querySelector<HTMLButtonElement>('.dim')!;
+  dim.setAttribute('aria-pressed', String(html.classList.contains('stage-on')));
+  dim.addEventListener('click', () => {
+    const on = !html.classList.contains('stage-on');
+    html.classList.toggle('stage-on', on);
+    dim.setAttribute('aria-pressed', String(on));
+    try {
+      localStorage.setItem('phone-3d', on ? 'on' : 'off');
+    } catch {}
+    phone();
+    dispatchEvent(new Event('resize'));
+  });
+</script>
+
+<style>
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--paper);
+  }
+
+  .top :global(:is(a, button)) {
+    white-space: nowrap;
+  }
+
+  /* Taller hit area for thumbs, same look. */
+  .switch {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+
+  .switch {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .switch:hover {
+    color: var(--ink);
+  }
+
+  .pill {
+    color: var(--wine);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    /* 44px tall: a comfortable thumb target. */
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--wine);
+    transition: background-color 0.2s;
+  }
+
+  .pill:hover {
+    background: var(--blush);
+  }
+
+  .pill:active {
+    background: var(--peach-pale);
+  }
+
+  /* The 3D switch: offered only where WebGL2 runs and motion is allowed. */
+  .dim {
+    display: none;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.gl-ok) .dim {
+    display: inline-flex;
+  }
+
+  .dim:hover {
+    color: var(--ink);
+  }
+
+  /* A small track and knob, wine when on. */
+  .dot {
+    position: relative;
+    width: 1.75rem;
+    height: 1rem;
+    border-radius: 999px;
+    border: 1.5px solid currentColor;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+
+  .dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.15rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: currentColor;
+    translate: 0 -50%;
+    transition:
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.25s;
+  }
+
+  .dim[aria-pressed='true'] {
+    color: var(--wine);
+  }
+
+  .dim[aria-pressed='true'] .dot {
+    background: var(--wine);
+    border-color: var(--wine);
+  }
+
+  .dim[aria-pressed='true'] .dot::after {
+    background: var(--paper);
+    translate: 0.7rem -50%;
+  }
+
+  .dim:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* Fixed over the pages, on the active page's ground (set by deck.ts) so scrolled copy passes under it. */
+  :global(.deck-on) .top {
+    position: fixed;
+    inset: 0 0 auto;
+    background: var(--ground, var(--paper));
+    transition: background-color 0.4s;
+  }
+
+  :global(html[data-ground='dark']) .switch {
+    color: var(--blush);
+  }
+
+  :global(html[data-ground='dark']) .switch:hover {
+    color: var(--paper);
+  }
+
+  :global(html[data-ground='dark']) .pill {
+    color: var(--peach);
+    border-color: var(--peach);
+  }
+
+  :global(html[data-ground='dark']) .pill:hover {
+    background: var(--wine-soft);
+  }
+
+  :global(html[data-ground='dark']) .dim {
+    color: var(--blush);
+  }
+
+  :global(html[data-ground='dark']) .dim[aria-pressed='true'] {
+    color: var(--peach);
+  }
+
+  :global(html[data-ground='dark']) .dim[aria-pressed='true'] .dot {
+    background: var(--peach);
+    border-color: var(--peach);
+  }
+
+  :global(html[data-ground='dark']) .dim[aria-pressed='true'] .dot::after {
+    background: var(--wine);
+  }
+
+  :global(html[data-ground='dark']) .top :global(:focus-visible) {
+    outline-color: var(--paper);
+  }
+
+  .switch,
+  .pill {
+    transition:
+      color 0.4s,
+      border-color 0.4s,
+      background-color 0.2s;
+  }
+</style>

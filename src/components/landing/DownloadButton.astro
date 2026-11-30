@@ -1,0 +1,55 @@
+---
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<a class="cta inline-flex items-center gap-3" href={href}>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" /></svg>
+  {label}
+</a>
+
+<style>
+  .cta {
+    background: var(--wine);
+    color: var(--paper);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    padding: 0.95rem 1.5rem 0.95rem 1.25rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--wine) 45%, transparent);
+    transition:
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s;
+  }
+
+  .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -10px color-mix(in srgb, var(--wine) 55%, transparent);
+  }
+
+  .cta:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--wine) 45%, transparent);
+    transition-duration: 0.1s;
+  }
+
+  .cta svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* On ink the action inverts: paper fill, wine text. */
+  :global([data-page][data-ground='dark']) .cta {
+    background: var(--paper);
+    color: var(--wine);
+    box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--peach) 35%, transparent);
+  }
+</style>

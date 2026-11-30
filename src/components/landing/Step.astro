@@ -1,0 +1,60 @@
+---
+import { copy, type Lang } from '../../i18n';
+import type { Step } from './data';
+import GotoDemo from './GotoDemo.astro';
+import SideNav from './SideNav.astro';
+import Shot from './Shot.astro';
+import { shot } from './shots';
+
+interface Props {
+  lang: Lang;
+  step: Step;
+  /** The chapter this page belongs to, and its position in the deck's chapter list. */
+  chapter: Step[];
+  chapterIndex: number;
+  /** Position among the chapter's side pages. */
+  index: number;
+}
+
+const { lang, step: s, chapter: c, chapterIndex: i, index: j } = Astro.props;
+const t = copy(lang);
+const text = t.steps[s.id];
+const num = String(i + 1).padStart(2, '0');
+const pose = c.length > 1 ? `side-${j}` : (s.pose ?? (i % 2 === 0 ? 'feature' : 'feature-alt'));
+---
+
+<section
+  class:list={['page step px-4 sm:px-8', i % 2 === 0 && 'alt']}
+  id={s.id}
+  data-page
+  data-chapter={c[0].id}
+  data-pose={pose}
+  data-ground="light"
+  data-shots={shot(lang, s.shot) ? s.shot : undefined}
+>
+  <div class="step-copy flex flex-col gap-5">
+    <span class="big-num" aria-hidden="true">{num}</span>
+    <p class="kicker flex items-center gap-3">{text.kicker}</p>
+    <h2>
+      <span class="ink">{text.title}</span>
+    </h2>
+    <p>{text.body}</p>
+    {s.demo && <GotoDemo lang={lang} />}
+    {c.length > 1 && <SideNav lang={lang} chapter={c} index={j} />}
+  </div>
+  {shot(lang, s.shot) && (
+    <div class="panel shot-inline-row flex gap-4">
+      <Shot lang={lang} name={s.shot} alt={t.alt[s.shot] ?? ''} sizes="(min-width: 640px) 300px, 70vw" />
+    </div>
+  )}
+</section>
+
+<style>
+  /* Inline screenshots (phones, narrow screens, reduced motion). */
+  .shot-inline-row {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    /* safe: when the shots overflow, the first one stays reachable instead of cut on the left. */
+    justify-content: safe center;
+  }
+</style>
