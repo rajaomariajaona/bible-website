@@ -1,0 +1,107 @@
+---
+import { copy, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy(lang);
+---
+
+<div class="goto flex flex-col gap-3" data-lang={lang} data-msg={JSON.stringify(t.goto)}>
+  <label for={`goto-${lang}`}>{t.goto.label}</label>
+  <div class="field flex items-center gap-3 px-4">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+    <input id={`goto-${lang}`} type="text" autocomplete="off" spellcheck="false" placeholder={t.goto.placeholder} aria-describedby={`goto-status-${lang}`} />
+  </div>
+  <ul class="suggestions flex flex-col" role="list" aria-live="polite" />
+  <p class="status" id={`goto-status-${lang}`} data-status>{t.goto.hint}</p>
+</div>
+
+<script>
+  import { startGoto } from '../../scripts/goto';
+
+  document.querySelectorAll<HTMLElement>('.goto').forEach(startGoto);
+</script>
+
+<style>
+  .field svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Quick go-to demo, drawn like the app's search pill. */
+  .goto {
+    margin-top: 0.5rem;
+    max-width: 24rem;
+  }
+
+  .goto label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .field {
+    height: 3.25rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    color: var(--ink-muted);
+  }
+
+  .field:focus-within {
+    border-color: var(--wine);
+  }
+
+  .field input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.15rem;
+    caret-color: var(--wine);
+  }
+
+  .field input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .field input:focus-visible {
+    outline: none;
+  }
+
+  .suggestions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .suggestions:empty {
+    display: none;
+  }
+
+  .suggestions :global(li) {
+    margin: 0;
+    padding: 0.55rem 1.1rem;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--hairline);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .suggestions :global(li.best) {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .goto .status {
+    font-size: 0.95rem;
+    color: var(--ink-faint);
+  }
+</style>
