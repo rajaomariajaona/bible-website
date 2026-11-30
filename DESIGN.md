@@ -1,6 +1,6 @@
 ---
 name: Bible, by Tout est accompli
-description: Landing and legal pages for a free, private Android Bible reader. The landing page is always light, tinted panels beside the copy and a silver phone floating over them.
+description: Landing and legal pages for a free, private Android Bible reader. The landing page is light and editorial, opening on a verse, with numbered feature chapters, three dark wine and ink bands, and a wine 3D phone floating over tinted panels.
 colors:
   paper: "#fff9fa"
   blush: "#ffeef2"
@@ -76,7 +76,8 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.wine}"
     rounded: "{rounded.pill}"
-    padding: "0.45rem 1rem"
+    padding: "0 1.1rem"
+    height: "2.75rem"
   button-pill-hover:
     backgroundColor: "{colors.blush}"
   input-field:
@@ -106,7 +107,9 @@ The landing page is a bright, warm-white room, after the light product pages of 
 Everything comes from the app's own palette and face. Wine and peach from the logo, DM Sans from the app, the brush from the app's highlight tool. Decoration is limited to what the product itself does: highlights painted as ink and soft tinted panels. The legal pages are a separate, plain reading register that follows the system light/dark theme with the app's Classic palette.
 
 **Key Characteristics:**
-- Always-light landing: paper ground, a blush hero band, never a dark mode.
+- Light landing on paper with a blush hero, cut by three full-bleed dark bands: a wine verse interlude, the wine privacy section and the ink download section. No system dark mode.
+- Editorial "Ink & Scripture" voice: the hero opens on John 3:16 set as display type; Psalm 119:105 fills the interlude. Verses are KJV (EN) and Louis Segond 1910 (FR), both public domain and both in the app.
+- Each feature is a numbered chapter: an outlined giant numeral in peach, a wine kicker with a short rule, the heading, and a wine drop cap on the body.
 - One filled action color (wine with paper text, pill-shaped); everything else is ink on paper.
 - Big tight grotesque claims in deep wine-black over calm DM Sans reading text.
 - Headings carry the app's highlight brush in peach, painted in on scroll.
@@ -136,9 +139,11 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 - **Legal set** (surface, on-surface, on-surface-variant, primary, primary-container, outline-variant): the app's Classic light theme for the legal pages; a `prefers-color-scheme: dark` block swaps them (surface #131010, on-surface #fff9fa, on-surface-variant #757071, primary #ffeef2, primary-container #230008, outline-variant #252122).
 
 ### Named Rules
-**The One Fill Rule.** Wine is the only filled, saturated control on the page: the Download button. The wine privacy panel is a surface, not a control.
+**The One Fill Rule.** The Download button is the only filled control: wine with paper text on light grounds, inverted to paper with wine text on the ink download band. The wine bands are surfaces, not controls.
 
-**The Palette-Only Rule.** Every color comes from the app palette through a custom property. The only raw values are the brush SVG fill (a data URI cannot read variables; it mirrors peach) and the phone's baked texture, made in Blender from wine (#7f0032).
+**Dark Bands.** On wine or ink: headings paper, body blush, links and verse references peach, focus outline paper, the brush in wine-soft (a second data URI, #9f3650). The interlude sits above the stage (z-index 2), so the phone slides under it.
+
+**The Palette-Only Rule.** Every color comes from the app palette through a custom property. The only raw values are the brush SVG fill (a data URI cannot read variables; it mirrors peach), the `theme-color` metas (paper, and the dark surface on legal pages) and the phone's baked texture, made in Blender from wine (#7f0032).
 
 ## Typography
 
@@ -148,7 +153,11 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 **Character:** Heavy, tightly tracked grotesque for claims; open, unhurried DM Sans for everything read. Both self-hosted with `@fontsource-variable`.
 
 ### Hierarchy
-- **Display** (800, clamp(4.5rem, 13vw, 6rem), 0.9): the single word "Bible" in the hero, in wine. Fixed at 6rem on screens at least 960px wide and 760px tall.
+- **Verse** (700, clamp(2.3rem, 4.6vw, 3.7rem), 1.04, -0.035em): the hero verse, ink, with a hanging peach quote mark and a wine uppercase reference under a short rule. The interlude verse is 800, clamp(2.6rem, 7vw, 6rem), paper on wine, max 17ch.
+- **Wordmark** (800, clamp(2.75rem, 6vw, 3.5rem), 1): "Bible" (the h1) in wine, under a wine hairline, with the "by" line beside it.
+- **Chapter numeral** (800, clamp(5.5rem, 10vw, 9rem), 0.8; small steps clamp(4rem, 7vw, 6rem)): transparent fill, 1.5px peach stroke (wine-soft on wine), decorative, aria-hidden.
+- **Kicker** (600, 0.8rem, 0.14em tracking, uppercase, wine): the feature name, after a 2.5rem rule.
+- **Drop cap**: first letter of each feature body, Bricolage 800, 3.5em, wine (peach on wine).
 - **Headline** (750, clamp(2.25rem, 5.2vw, 3.75rem), 1.08): headings of big feature steps, balanced wrap. The download heading goes larger and heavier (800, clamp(2.75rem, 7vw, 5rem), -0.04em).
 - **Title** (750, clamp(1.6rem, 3vw, 2.25rem), 1.08): headings of small feature steps.
 - **Lead** (400, clamp(1.2rem, 2.2vw, 1.45rem), 1.5): hero pitch, max 34ch, pretty wrap.
@@ -157,7 +166,7 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 - Small display accents: brand wordmark and "by" line (1.25rem, 700 / 500), install-steps heading (1.25rem).
 
 ### Named Rules
-**The Display-for-Claims Rule.** Bricolage only sets headings, the wordmark, the "by" line and list numerals. Reading text is always DM Sans.
+**The Display-for-Claims Rule.** Bricolage only sets headings, display verses, the wordmark, the "by" line, numerals and drop caps. Reading text is always DM Sans.
 
 ## Layout
 
@@ -184,8 +193,8 @@ Soft, phone-like geometry. Fully round pills for the nav download link and the g
 ## Components
 
 ### Buttons
-- **Primary (Download):** wine fill, paper text, 700 weight, 1.1rem, pill corners, a stroked down-arrow SVG icon (2.2 stroke, round caps) before the label. Hover lifts 2px with a stronger wine shadow over 0.25s `cubic-bezier(0.16, 1, 0.3, 1)`.
-- **Pill (header Download):** transparent, 1px wine border, wine text, 600 weight, 0.95rem; hover fills blush.
+- **Primary (Download):** wine fill, paper text, 700 weight, 1.1rem, pill corners, a stroked down-arrow SVG icon (2.2 stroke, round caps) before the label. Hover lifts 2px with a stronger wine shadow over 0.25s `cubic-bezier(0.16, 1, 0.3, 1)`. Pressed, it settles and shrinks to 98% over 0.1s.
+- **Pill (header Download):** 2.75rem (44px) tall, transparent, 1px wine border, wine text, 600 weight, 0.95rem; hover fills blush, pressed fills peach-pale.
 - **Focus:** 2px wine outline, 3px offset, on every link and input.
 
 ### Links
@@ -197,13 +206,13 @@ Soft, phone-like geometry. Fully round pills for the nav download link and the g
 - **Suggestions:** plain rows divided by hairlines, tabular numerals; the best match is ink at 650 weight.
 
 ### Highlight Brush (signature)
-An SVG ink stroke in peach sits behind each feature heading at 46% of line height, 72% down. It paints in left to right (background-size 0% to 100%, 1.1s expo-out) when the heading crosses the lower quarter of the viewport, once. Under reduced motion it is already painted.
+An SVG ink stroke in peach (wine-soft on dark bands) sits behind each feature heading and the marked words of each verse at 46% of line height, 72% down. It paints in left to right (background-size 0% to 100%, 1.1s expo-out) when the heading crosses the lower quarter of the viewport, once. Under reduced motion it is already painted.
 
 ### 3D Phone Stage (signature)
 A fixed full-viewport canvas behind the content. The GLB phone ("Low poly phone for mockups", UV-mapped screen) carries its color and lighting baked in Blender into one JPEG on its second UV set (satin wine body #7f0032 with low specular so the bake stays on the token, black bezel and lenses, rose-gold camera ring, lit by a warm key, a fill, a back and a peach rim light) and is drawn unlit. The screen keeps the first UV set for the screenshots. The logo sits on the back. The canvas sits above the panels (z-index 1) and below the header, centered over columns 7 to 12. It rises into place on load (1.8s expo-out), sways with total scroll progress, eases toward the pointer, and bobs slightly. Each section names its shots in `data-shots`; the screen changes with an ink wipe that flows down with an uneven brush edge (0.9s expo-out), one wipe at a time. The section marked `data-turn` (privacy) turns the phone to its back, over the wine panel, and around again, scrubbed. The canvas fades out over the footer.
 
-### Inline Screenshot Frame
-Phone-like frame (paper fill, hairline border, 7px padding), inside its tinted panel, around a real screenshot. Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
+### Inline Phone Mockup
+Each real screenshot captured on the same 3D phone, straight on (`pnpm mockups`), shown inside its tinted panel with a wine drop shadow (`drop-shadow(0 24px 28px)`, wine 28%) on the phone's outline. A shot without a capture falls back to the phone-like frame (paper fill, hairline border, 7px padding). Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
 
 ### Install Steps and QR
 Numbered list with wine Bricolage numerals in a 2rem column. A QR code to the APK on a paper plate with a hairline border shows only from 960px.
@@ -211,7 +220,8 @@ Numbered list with wine Bricolage numerals in a 2rem column. A QR code to the AP
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the landing on the light palette in both system themes; only the legal pages follow light/dark.
+- **Do** keep the landing the same in both system themes; only the legal pages follow light/dark. Dark bands are fixed design, not a dark mode.
+- **Do** quote scripture only from public-domain texts the app ships (KJV, Louis Segond 1910), with the reference.
 - **Do** use wine with paper text for the primary action, and wine for focus.
 - **Do** pair each feature's copy with a tinted panel; keep panel tints to blush, peach-pale and wine.
 - **Do** show only real app screenshots, in the phone or in the inline frame.

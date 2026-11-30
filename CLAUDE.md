@@ -20,9 +20,11 @@ pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 
 - `src/components/Landing.astro` renders both languages. All copy lives in `src/i18n/en.ts` and `src/i18n/fr.ts`, which have the same keys. Every claim must be a shipped feature (the app's CHANGELOG) or stated in the legal docs: no testimonials, ratings or download counts. Product facts are in `PRODUCT.md`, the visual system in `DESIGN.md`.
 - Screenshots in `src/assets/screenshots/*.png` are real captures made by the app's screenshot test (`just screenshots <device> --out <this folder>` in the app repo). A `<name>-fr.png` replaces `<name>.png` on `/fr/`. A missing shot just leaves its section without an image.
+- `src/assets/mockups/*.webp` are those screenshots captured on the 3D phone, straight on, for the inline figures (phones, reduced motion, no WebGL). **Run `pnpm mockups` after any new screenshot**, or the inline phones show old screens. It needs a Chromium: Playwright's, or `CHROME=/path/to/chrome`. A shot without a mockup falls back to the flat frame.
 - The 3D phone (`src/scripts/stage.ts`, three.js + GSAP ScrollTrigger, bundled from npm) runs only when an inline script in `Base.astro` sets `stage-on` (≥960px, motion allowed, WebGL2). Otherwise the same screenshots show inline. Each section names its shots in `data-shots`.
 - The download links point at `releases/latest/download/bible-by-tout-est-accompli.apk` on the public `bible-db` repo, so they never go stale. No version number is shown.
 - `node src/scripts/books.test.ts` checks the quick go-to demo parser.
+- `public/og.png` and `public/og-fr.png` are the 1200×630 link-preview cards (Open Graph tags in `Base.astro`). They are static renders of the site's type and palette with `reader.png` / `reader-fr.png`, so remake them if the hero copy or the reader shot changes.
 
 ## Legal pages
 
@@ -35,7 +37,7 @@ pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 - Everything else is CSS: the tokens and element styles in `src/styles/global.css`, or a component's scoped `<style>`. Use the tokens (`--surface`, `--on-surface`, `--on-surface-variant`, `--primary`, `--primary-container`, `--outline-variant`), never raw colors.
 - The tokens mirror the app's Classic theme, light and dark (`prefers-color-scheme`). If the app's palette changes, update them to match.
 - Fonts: DM Sans (the app's face) for reading, and Bricolage Grotesque for display, both self-hosted with `@fontsource-variable/*`.
-- The landing page is always light (the `--paper`, `--blush`, `--wine*`, `--peach*`, `--terracotta`, `--ink*`, `--hairline` tokens, from the app's full palette). The legal pages follow light/dark.
+- The landing page ignores the system theme: light paper with three fixed dark wine and ink bands (the `--paper`, `--blush`, `--wine*`, `--peach*`, `--terracotta`, `--ink*`, `--hairline` tokens, from the app's full palette). The legal pages follow light/dark.
 
 ## Deploy
 

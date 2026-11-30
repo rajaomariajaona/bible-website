@@ -91,7 +91,9 @@ async function logoTexture(): Promise<Texture> {
 
 export async function startStage(canvas: HTMLCanvasElement, shots: Record<string, string>) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // Always 2x: on 1x screens this supersamples the small screenshot text, sharp without the
+  // shimmer a negative mipmap LOD bias gave while the phone moves.
+  renderer.setPixelRatio(2);
   renderer.outputColorSpace = SRGBColorSpace;
 
   const scene = new Scene();

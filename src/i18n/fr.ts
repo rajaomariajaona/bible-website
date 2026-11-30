@@ -9,6 +9,10 @@ const fr: typeof en = {
       'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage.',
   },
   nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/' },
+  verses: {
+    hero: { before: 'Car Dieu a ', mark: 'tant aimé le monde', after: ' qu’il a donné son Fils unique…', ref: 'Jean 3:16' },
+    lamp: { before: 'Ta parole est une ', mark: 'lampe à mes pieds', after: ', et une lumière sur mon sentier.', ref: 'Psaume 119:105' },
+  },
   hero: {
     by: 'par Tout est accompli',
     lead: 'Gardez chaque passage ouvert dans un onglet, tapez un verset pour y aller tout de suite, et surlignez avec un trait qui ressemble à de l’encre.',
@@ -17,38 +21,47 @@ const fr: typeof en = {
   },
   steps: {
     tabs: {
+      kicker: 'Onglets',
       title: 'Chaque passage reste ouvert.',
       body: 'Les onglets marchent comme ceux d’un navigateur : la Genèse dans l’un, un psaume dans l’autre, votre Bible anglaise dans un troisième. Chaque onglet garde sa version et sa place.',
     },
     goto: {
+      kicker: 'Accès rapide',
       title: 'Tapez un verset. Vous y êtes.',
       body: 'Écrivez jn 3 16, ps 23 ou gn 1. L’accès rapide comprend les noms de livres abrégés, propose des suggestions pendant la saisie et vous mène droit au verset.',
     },
     highlights: {
+      kicker: 'Surlignage',
       title: 'Un surlignage comme à l’encre.',
       body: 'Le pinceau passe sur les mots d’un trait doux et irrégulier, dans la couleur choisie depuis un tiroir coulissant. Signets et notes se placent dans la marge.',
     },
     parallel: {
+      kicker: 'Lecture parallèle',
       title: 'Deux versions côte à côte.',
       body: 'Un appui long sur un verset le compare dans vos Bibles, puis ouvre l’une d’elles dans un panneau partagé pour lire les deux ensemble.',
     },
     search: {
+      kicker: 'Recherche',
       title: 'Cherchez chaque mot.',
       body: 'La recherche plein texte se fait sur votre téléphone, dans toutes les Bibles installées.',
     },
     library: {
+      kicker: 'Bibliothèque',
       title: 'Tout retrouver.',
       body: 'La Bibliothèque réunit vos signets, notes et surlignages au même endroit, filtrés par livre.',
     },
     offline: {
+      kicker: 'Bibles hors ligne',
       title: 'Téléchargez une fois. Lisez partout.',
       body: 'Choisissez des Bibles dans des dépôts ouverts, comme un système Linux installe ses paquets, ou ajoutez le vôtre. Une fois sur votre téléphone, une Bible n’a plus besoin de connexion.',
     },
     styles: {
+      kicker: 'Styles',
       title: 'À votre goût.',
       body: 'Classique ou Crayon, un style dessiné à la main aux titres au pinceau. Clair ou sombre. Taille du texte, interligne, et mise en forme des versets copiés.',
     },
     daily: {
+      kicker: 'Verset du jour',
       title: 'Un verset chaque matin.',
       body: 'Le verset du jour vous attend dans l’app, arrive en notification à l’heure choisie et reste sur un widget d’écran d’accueil.',
     },
