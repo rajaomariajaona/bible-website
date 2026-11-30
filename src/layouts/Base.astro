@@ -19,6 +19,11 @@ const { title, lang = 'en', description, alternates = {}, stage = false } = Astr
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* Browser chrome matches the page: the landing is always light, the legal pages follow the system. */}
+    {stage ? <meta name="theme-color" content="#fff9fa" /> : <>
+      <meta name="theme-color" content="#fff9fa" media="(prefers-color-scheme: light)" />
+      <meta name="theme-color" content="#131010" media="(prefers-color-scheme: dark)" />
+    </>}
     <meta name="google-site-verification" content="S4KY3OcZxm70ml_rIh-Y9_MfqJ7cz0sZV7QC60pdDkQ" />
     {description && <meta name="description" content={description} />}
     {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}

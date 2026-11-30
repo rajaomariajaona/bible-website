@@ -163,12 +163,12 @@ const other = lang === 'fr' ? 'en' : 'fr';
     </section>
   </main>
 
-  <footer class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 px-4 sm:px-8 py-10">
+  <footer class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-8 py-10">
     <div class="flex items-center gap-3">
       <img src="/logo.svg" alt="" width="28" height="28" />
       <span>Bible, {t.hero.by}</span>
     </div>
-    <nav class="flex flex-wrap gap-x-6 gap-y-2">
+    <nav class="flex flex-wrap gap-x-6">
       <a href="/privacy-policy" hreflang="en">{t.footer.privacy}</a>
       <a href="/terms-of-service" hreflang="en">{t.footer.terms}</a>
       <a href={RELEASES.replace('/latest', '')}>{t.footer.releases}</a>
@@ -223,6 +223,14 @@ const other = lang === 'fr' ? 'en' : 'fr';
   :global(html) {
     scrollbar-color: var(--wine-soft) var(--paper);
     color-scheme: light;
+    /* #download lands below the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html) {
+      scroll-behavior: smooth;
+    }
   }
 
   .stage {
@@ -274,6 +282,13 @@ const other = lang === 'fr' ? 'en' : 'fr';
     letter-spacing: -0.01em;
   }
 
+  /* Taller hit area for thumbs, same look. */
+  .switch,
+  footer a {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+
   .switch {
     color: var(--ink-muted);
     text-decoration: none;
@@ -297,6 +312,10 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   .pill:hover {
     background: var(--blush);
+  }
+
+  .pill:active {
+    background: var(--peach-pale);
   }
 
   /* Hero: copy on the left 5 of 12 columns; on wide screens the 3D phone owns the rest. */
@@ -355,6 +374,12 @@ const other = lang === 'fr' ? 'en' : 'fr';
   .cta:hover {
     transform: translateY(-2px);
     box-shadow: 0 16px 40px -10px color-mix(in srgb, var(--wine) 55%, transparent);
+  }
+
+  .cta:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--wine) 45%, transparent);
+    transition-duration: 0.1s;
   }
 
   .cta svg,

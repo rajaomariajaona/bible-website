@@ -138,7 +138,7 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 ### Named Rules
 **The One Fill Rule.** Wine is the only filled, saturated control on the page: the Download button. The wine privacy panel is a surface, not a control.
 
-**The Palette-Only Rule.** Every color comes from the app palette through a custom property. The only raw values are the brush SVG fill (a data URI cannot read variables; it mirrors peach) and the phone's baked texture, made in Blender from wine (#7f0032).
+**The Palette-Only Rule.** Every color comes from the app palette through a custom property. The only raw values are the brush SVG fill (a data URI cannot read variables; it mirrors peach), the `theme-color` metas (paper, and the dark surface on legal pages) and the phone's baked texture, made in Blender from wine (#7f0032).
 
 ## Typography
 
@@ -184,8 +184,8 @@ Soft, phone-like geometry. Fully round pills for the nav download link and the g
 ## Components
 
 ### Buttons
-- **Primary (Download):** wine fill, paper text, 700 weight, 1.1rem, pill corners, a stroked down-arrow SVG icon (2.2 stroke, round caps) before the label. Hover lifts 2px with a stronger wine shadow over 0.25s `cubic-bezier(0.16, 1, 0.3, 1)`.
-- **Pill (header Download):** transparent, 1px wine border, wine text, 600 weight, 0.95rem; hover fills blush.
+- **Primary (Download):** wine fill, paper text, 700 weight, 1.1rem, pill corners, a stroked down-arrow SVG icon (2.2 stroke, round caps) before the label. Hover lifts 2px with a stronger wine shadow over 0.25s `cubic-bezier(0.16, 1, 0.3, 1)`. Pressed, it settles and shrinks to 98% over 0.1s.
+- **Pill (header Download):** transparent, 1px wine border, wine text, 600 weight, 0.95rem; hover fills blush, pressed fills peach-pale.
 - **Focus:** 2px wine outline, 3px offset, on every link and input.
 
 ### Links
