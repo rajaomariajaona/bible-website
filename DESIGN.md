@@ -211,8 +211,8 @@ An SVG ink stroke in peach (wine-soft on dark bands) sits behind each feature he
 ### 3D Phone Stage (signature)
 A fixed full-viewport canvas behind the content. The GLB phone ("Low poly phone for mockups", UV-mapped screen) carries its color and lighting baked in Blender into one JPEG on its second UV set (satin wine body #7f0032 with low specular so the bake stays on the token, black bezel and lenses, rose-gold camera ring, lit by a warm key, a fill, a back and a peach rim light) and is drawn unlit. The screen keeps the first UV set for the screenshots. The logo sits on the back. The canvas sits above the panels (z-index 1) and below the header, centered over columns 7 to 12. It rises into place on load (1.8s expo-out), sways with total scroll progress, eases toward the pointer, and bobs slightly. Each section names its shots in `data-shots`; the screen changes with an ink wipe that flows down with an uneven brush edge (0.9s expo-out), one wipe at a time. The section marked `data-turn` (privacy) turns the phone to its back, over the wine panel, and around again, scrubbed. The canvas fades out over the footer.
 
-### Inline Screenshot Frame
-Phone-like frame (paper fill, hairline border, 7px padding), inside its tinted panel, around a real screenshot. Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
+### Inline Phone Mockup
+Each real screenshot captured on the same 3D phone, straight on (`pnpm mockups`), shown inside its tinted panel with a wine drop shadow (`drop-shadow(0 24px 28px)`, wine 28%) on the phone's outline. A shot without a capture falls back to the phone-like frame (paper fill, hairline border, 7px padding). Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
 
 ### Install Steps and QR
 Numbered list with wine Bricolage numerals in a 2rem column. A QR code to the APK on a paper plate with a hairline border shows only from 960px.

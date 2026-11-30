@@ -20,7 +20,15 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshot
 const byName = Object.fromEntries(
   Object.entries(files).map(([path, mod]) => [path.split('/').pop()!.replace('.png', ''), mod.default]),
 );
-const shot = (key: string) => (lang === 'fr' && byName[`${key}-fr`]) || byName[key];
+const shotName = (key: string) => (lang === 'fr' && byName[`${key}-fr`] ? `${key}-fr` : byName[key] ? key : undefined);
+const shot = (key: string) => byName[shotName(key) ?? ''];
+
+// The same shots captured on the 3D phone, straight on, for the inline figures. Used only when it matches the exact shot.
+const mockFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/mockups/*.webp', { eager: true });
+const mockByName = Object.fromEntries(
+  Object.entries(mockFiles).map(([path, mod]) => [path.split('/').pop()!.replace('.webp', ''), mod.default]),
+);
+const mock = (key: string) => mockByName[shotName(key) ?? ''];
 
 const steps = [
   { id: 'tabs', shots: ['tabs'], size: 'big' },
@@ -92,8 +100,8 @@ const other = lang === 'fr' ? 'en' : 'fr';
       </div>
       {
         shot('reader') && (
-          <figure class="shot-inline">
-            <Image src={shot('reader')!} alt={t.alt.reader} widths={[360, 720]} sizes="(min-width: 640px) 320px, 70vw" loading="eager" />
+          <figure class:list={['shot-inline', mock('reader') && 'mockup']}>
+            <Image src={mock('reader') ?? shot('reader')!} alt={t.alt.reader} widths={[360, 720]} sizes="(min-width: 640px) 320px, 70vw" loading="eager" />
           </figure>
         )
       }
@@ -129,8 +137,8 @@ const other = lang === 'fr' ? 'en' : 'fr';
             {present.length > 0 && (
               <div class="panel shot-inline-row flex gap-4">
                 {present.map((k) => (
-                  <figure class="shot-inline">
-                    <Image src={shot(k)!} alt={t.alt[k] ?? ''} widths={[360, 720]} sizes="(min-width: 640px) 300px, 70vw" />
+                  <figure class:list={['shot-inline', mock(k) && 'mockup']}>
+                    <Image src={mock(k) ?? shot(k)!} alt={t.alt[k] ?? ''} widths={[360, 720]} sizes="(min-width: 640px) 300px, 70vw" />
                   </figure>
                 ))}
               </div>
@@ -737,6 +745,20 @@ const other = lang === 'fr' ? 'en' : 'fr';
     width: 100%;
     height: auto;
     border-radius: 22px;
+  }
+
+  /* A capture of the 3D phone carries its own body: no frame, a wine drop shadow on its outline. */
+  .shot-inline.mockup {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 24px 28px color-mix(in srgb, var(--wine) 28%, transparent));
+  }
+
+  .shot-inline.mockup img {
+    border-radius: 0;
   }
 
   @supports (animation-timeline: view()) {
