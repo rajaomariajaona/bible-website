@@ -20,7 +20,15 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshot
 const byName = Object.fromEntries(
   Object.entries(files).map(([path, mod]) => [path.split('/').pop()!.replace('.png', ''), mod.default]),
 );
-const shot = (key: string) => (lang === 'fr' && byName[`${key}-fr`]) || byName[key];
+const shotName = (key: string) => (lang === 'fr' && byName[`${key}-fr`] ? `${key}-fr` : byName[key] ? key : undefined);
+const shot = (key: string) => byName[shotName(key) ?? ''];
+
+// The same shots captured on the 3D phone, straight on, for the inline figures. Used only when it matches the exact shot.
+const mockFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/mockups/*.webp', { eager: true });
+const mockByName = Object.fromEntries(
+  Object.entries(mockFiles).map(([path, mod]) => [path.split('/').pop()!.replace('.webp', ''), mod.default]),
+);
+const mock = (key: string) => mockByName[shotName(key) ?? ''];
 
 const steps = [
   { id: 'tabs', shots: ['tabs'], size: 'big' },
@@ -50,6 +58,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
   lang={lang}
   description={t.meta.description}
   alternates={{ [lang]: lang === 'fr' ? '/fr/' : '/', [other]: t.nav.switchHref }}
+  image={lang === 'fr' ? '/og-fr.png' : '/og.png'}
   stage
 >
   <canvas class="stage" aria-hidden="true" data-textures={JSON.stringify(textures)}></canvas>
@@ -61,15 +70,23 @@ const other = lang === 'fr' ? 'en' : 'fr';
     </a>
     <nav class="flex items-center gap-5">
       <a class="switch" href={t.nav.switchHref} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
-      <a class="pill" href="#download">{t.nav.download}</a>
+      <a class="pill inline-flex items-center" href="#download">{t.nav.download}</a>
     </nav>
   </header>
 
   <main>
     <section class="hero grid px-4 sm:px-8" data-shots="reader">
       <div class="hero-copy flex flex-col gap-6">
-        <h1>Bible</h1>
-        <p class="by">{t.hero.by}</p>
+        <figure class="verse">
+          <blockquote lang={lang}>
+            {t.verses.hero.before}<span class="ink">{t.verses.hero.mark}</span>{t.verses.hero.after}
+          </blockquote>
+          <figcaption>{t.verses.hero.ref}</figcaption>
+        </figure>
+        <div class="title-row flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h1>Bible</h1>
+          <p class="by">{t.hero.by}</p>
+        </div>
         <p class="lead">{t.hero.lead}</p>
         <div class="flex flex-wrap items-center gap-4">
           <a class="cta inline-flex items-center gap-3" href={APK}>
@@ -83,20 +100,24 @@ const other = lang === 'fr' ? 'en' : 'fr';
       </div>
       {
         shot('reader') && (
-          <figure class="shot-inline">
-            <Image src={shot('reader')!} alt={t.alt.reader} widths={[360, 720]} sizes="(min-width: 640px) 320px, 70vw" loading="eager" />
+          <figure class:list={['shot-inline', mock('reader') && 'mockup']}>
+            <Image src={mock('reader') ?? shot('reader')!} alt={t.alt.reader} widths={[360, 720]} sizes="(min-width: 640px) 320px, 70vw" loading="eager" />
           </figure>
         )
       }
     </section>
 
     {
-      steps.map((s) => {
+      steps.map((s, i) => {
         const copy = t.steps[s.id];
         const present = s.shots.filter((k) => shot(k));
+        const num = String(i + 1).padStart(2, '0');
         return (
-          <section class:list={['step px-4 sm:px-8', s.size]} id={s.id} data-shots={present.join(',') || undefined}>
+          <Fragment>
+          <section class:list={['step px-4 sm:px-8', s.size, i % 2 === 0 && 'alt']} id={s.id} data-shots={present.join(',') || undefined}>
             <div class="step-copy flex flex-col gap-5">
+              <span class="big-num" aria-hidden="true">{num}</span>
+              <p class="kicker flex items-center gap-3">{copy.kicker}</p>
               <h2>
                 <span class="ink">{copy.title}</span>
               </h2>
@@ -114,15 +135,26 @@ const other = lang === 'fr' ? 'en' : 'fr';
               )}
             </div>
             {present.length > 0 && (
-              <div class="shot-inline-row flex gap-4">
+              <div class="panel shot-inline-row flex gap-4">
                 {present.map((k) => (
-                  <figure class="shot-inline">
-                    <Image src={shot(k)!} alt={t.alt[k] ?? ''} widths={[360, 720]} sizes="(min-width: 640px) 300px, 70vw" />
+                  <figure class:list={['shot-inline', mock(k) && 'mockup']}>
+                    <Image src={mock(k) ?? shot(k)!} alt={t.alt[k] ?? ''} widths={[360, 720]} sizes="(min-width: 640px) 300px, 70vw" />
                   </figure>
                 ))}
               </div>
             )}
           </section>
+          {s.id === 'highlights' && (
+            <section class="interlude flex flex-col justify-center px-4 sm:px-8" aria-label={t.verses.lamp.ref}>
+              <figure class="verse">
+                <blockquote lang={lang}>
+                  {t.verses.lamp.before}<span class="ink">{t.verses.lamp.mark}</span>{t.verses.lamp.after}
+                </blockquote>
+                <figcaption>{t.verses.lamp.ref}</figcaption>
+              </figure>
+            </section>
+          )}
+          </Fragment>
         );
       })
     }
@@ -134,6 +166,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
         <p>{t.private.sync}</p>
         <a class="more" href="/privacy-policy" hreflang="en">{t.private.policy}</a>
       </div>
+      <div class="panel" aria-hidden="true" />
     </section>
 
     <section class="download px-4 sm:px-8" id="download" data-shots={shot('reader') ? 'reader' : undefined}>
@@ -162,12 +195,12 @@ const other = lang === 'fr' ? 'en' : 'fr';
     </section>
   </main>
 
-  <footer class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 px-4 sm:px-8 py-10">
+  <footer class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-8 py-10">
     <div class="flex items-center gap-3">
       <img src="/logo.svg" alt="" width="28" height="28" />
       <span>Bible, {t.hero.by}</span>
     </div>
-    <nav class="flex flex-wrap gap-x-6 gap-y-2">
+    <nav class="flex flex-wrap gap-x-6">
       <a href="/privacy-policy" hreflang="en">{t.footer.privacy}</a>
       <a href="/terms-of-service" hreflang="en">{t.footer.terms}</a>
       <a href={RELEASES.replace('/latest', '')}>{t.footer.releases}</a>
@@ -208,35 +241,28 @@ const other = lang === 'fr' ? 'en' : 'fr';
 </script>
 
 <style>
-  /* The landing page is always night; the legal pages keep following the system. */
+  /* The landing page is fixed (light, with dark bands); the legal pages keep following the system. */
   :global(body) {
-    background:
-      radial-gradient(120% 70% at 75% 0%, var(--night-2) 0%, transparent 60%),
-      linear-gradient(var(--night-0), var(--night-1) 55%, var(--night-0));
-    background-color: var(--night-0);
+    background: var(--paper);
     color: var(--ink);
   }
 
-  /* Grain over the night gradient: hides its 8-bit banding; grayscale, so it adds no color. */
-  :global(body)::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px;
-  }
-
   :global(::selection) {
-    background: var(--wine-soft);
+    background: var(--peach);
     color: var(--ink);
   }
 
   :global(html) {
-    scrollbar-color: var(--wine-soft) var(--night-0);
-    color-scheme: dark;
+    scrollbar-color: var(--wine-soft) var(--paper);
+    color-scheme: light;
+    /* #download lands below the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html) {
+      scroll-behavior: smooth;
+    }
   }
 
   .stage {
@@ -244,7 +270,8 @@ const other = lang === 'fr' ? 'en' : 'fr';
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
+    /* Over the panels so the phone sits on them; the copy is in other columns. */
+    z-index: 1;
     pointer-events: none;
     display: none;
   }
@@ -253,16 +280,13 @@ const other = lang === 'fr' ? 'en' : 'fr';
     display: block;
   }
 
-  :global(.stage-on) .shot-inline,
-  :global(.stage-on) .shot-inline-row {
+  :global(.stage-on) .shot-inline {
     display: none;
   }
 
-  header,
   main,
   footer {
     position: relative;
-    z-index: 1;
   }
 
   a {
@@ -271,24 +295,15 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   a:focus-visible,
   input:focus-visible {
-    outline: 2px solid var(--peach);
+    outline: 2px solid var(--wine);
     outline-offset: 3px;
   }
 
   .top {
     position: sticky;
     top: 0;
-    z-index: 2;
-    background: var(--night-0);
-  }
-
-  .top::after {
-    content: '';
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 1.5rem;
-    background: linear-gradient(var(--night-0), transparent);
-    pointer-events: none;
+    z-index: 3;
+    background: var(--paper);
   }
 
   .brand {
@@ -297,6 +312,13 @@ const other = lang === 'fr' ? 'en' : 'fr';
     font-size: 1.25rem;
     text-decoration: none;
     letter-spacing: -0.01em;
+  }
+
+  /* Taller hit area for thumbs, same look. */
+  .switch,
+  footer a {
+    display: inline-block;
+    padding-block: 0.6rem;
   }
 
   .switch {
@@ -310,21 +332,29 @@ const other = lang === 'fr' ? 'en' : 'fr';
   }
 
   .pill {
+    color: var(--wine);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
-    padding: 0.45rem 1rem;
+    /* 44px tall: a comfortable thumb target. */
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
     border-radius: 999px;
-    border: 1px solid var(--wine-soft);
+    border: 1px solid var(--wine);
     transition: background-color 0.2s;
   }
 
   .pill:hover {
-    background: var(--wine);
+    background: var(--blush);
+  }
+
+  .pill:active {
+    background: var(--peach-pale);
   }
 
   /* Hero: copy on the left 5 of 12 columns; on wide screens the 3D phone owns the rest. */
   .hero {
+    background: var(--blush);
     min-height: calc(100svh - 4.5rem);
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
@@ -333,19 +363,74 @@ const other = lang === 'fr' ? 'en' : 'fr';
     padding-bottom: 8vh;
   }
 
+  /* Scripture as display type: the page opens on a verse, painted by the app's brush. */
+  .verse {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .verse blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4.6vw, 3.7rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    text-wrap: balance;
+    font-variation-settings: 'opsz' 96;
+  }
+
+  /* A hanging opening quote, set in the margin like a printed epigraph. */
+  .verse blockquote::before {
+    content: '\201C';
+    position: absolute;
+    left: -0.06em;
+    top: -0.42em;
+    font-size: 2.6em;
+    line-height: 1;
+    color: var(--peach);
+    z-index: -1;
+  }
+
+  .verse figcaption {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .verse figcaption::before {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .title-row {
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--wine) 25%, transparent);
+  }
+
   h1 {
     font-family: var(--font-display);
-    font-size: clamp(4.5rem, 13vw, 6rem);
+    font-size: clamp(2.75rem, 6vw, 3.5rem);
     font-weight: 800;
     letter-spacing: -0.04em;
-    line-height: 0.9;
+    line-height: 1;
     margin: 0;
-    color: var(--ink);
+    color: var(--wine);
     font-variation-settings: 'opsz' 96;
   }
 
   .by {
-    margin: -0.75rem 0 0;
+    margin: 0;
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 500;
@@ -354,22 +439,22 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   .lead {
     margin: 0;
-    max-width: 34ch;
-    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+    max-width: 38ch;
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
     line-height: 1.5;
     color: var(--ink-muted);
     text-wrap: pretty;
   }
 
   .cta {
-    background: var(--peach);
-    color: var(--night-1);
+    background: var(--wine);
+    color: var(--paper);
     font-weight: 700;
     font-size: 1.1rem;
     text-decoration: none;
     padding: 0.95rem 1.5rem 0.95rem 1.25rem;
-    border-radius: 14px;
-    box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--peach) 45%, transparent);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--wine) 45%, transparent);
     transition:
       transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.25s;
@@ -377,7 +462,13 @@ const other = lang === 'fr' ? 'en' : 'fr';
 
   .cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 40px -10px color-mix(in srgb, var(--peach) 60%, transparent);
+    box-shadow: 0 16px 40px -10px color-mix(in srgb, var(--wine) 55%, transparent);
+  }
+
+  .cta:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--wine) 45%, transparent);
+    transition-duration: 0.1s;
   }
 
   .cta svg,
@@ -430,6 +521,55 @@ const other = lang === 'fr' ? 'en' : 'fr';
     max-width: 30rem;
   }
 
+  /* Chapter numbers, like a printed Bible's: an outlined giant over the kicker. */
+  .big-num {
+    margin-bottom: -1.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(5.5rem, 10vw, 9rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--peach);
+    font-variation-settings: 'opsz' 96;
+    user-select: none;
+  }
+
+  .small .big-num {
+    font-size: clamp(4rem, 7vw, 6rem);
+  }
+
+  .private .big-num {
+    -webkit-text-stroke-color: var(--wine-soft);
+  }
+
+  .kicker {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+  }
+
+  .kicker::before {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  /* A drop cap opens each feature's text. */
+  .step-copy h2 + p::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 3.5em;
+    line-height: 0.82;
+    margin: 0.06em 0.1em 0 0;
+    color: var(--wine);
+  }
+
   .step-copy p {
     margin: 0;
     font-size: 1.15rem;
@@ -457,13 +597,13 @@ const other = lang === 'fr' ? 'en' : 'fr';
   }
 
   /* The app's highlight brush, painted behind each heading line by line.
-     The data URI can't read custom properties: its fill is --wine-soft (#9f3650). */
+     The data URI can't read custom properties: its fill is --peach (#ffc4ad). */
   .ink {
     padding: 0 0.12em;
     margin: 0 -0.12em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%239f3650' d='M6 14 C40 8 90 11 140 9 C200 7 260 12 320 9 C350 8 380 10 394 13 C398 20 396 28 392 33 C330 36 270 31 210 34 C150 36 90 32 40 35 C22 36 10 34 5 30 C2 24 3 18 6 14Z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%23ffc4ad' d='M6 14 C40 8 90 11 140 9 C200 7 260 12 320 9 C350 8 380 10 394 13 C398 20 396 28 392 33 C330 36 270 31 210 34 C150 36 90 32 40 35 C22 36 10 34 5 30 C2 24 3 18 6 14Z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: 0 72%;
     background-size: 0% 46%;
@@ -496,13 +636,13 @@ const other = lang === 'fr' ? 'en' : 'fr';
   .field {
     height: 3.25rem;
     border-radius: 999px;
-    background: var(--night-1);
-    border: 1px solid var(--wine-soft);
+    background: var(--paper);
+    border: 1px solid var(--hairline);
     color: var(--ink-muted);
   }
 
   .field:focus-within {
-    border-color: var(--peach);
+    border-color: var(--wine);
   }
 
   .field input {
@@ -513,7 +653,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
     color: var(--ink);
     font: inherit;
     font-size: 1.15rem;
-    caret-color: var(--peach);
+    caret-color: var(--wine);
   }
 
   .field input::placeholder {
@@ -553,20 +693,39 @@ const other = lang === 'fr' ? 'en' : 'fr';
   }
 
   .more {
-    color: var(--teal-light);
+    color: var(--wine);
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in srgb, var(--teal-light) 45%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--wine) 45%, transparent);
   }
 
   .more:hover {
-    text-decoration-color: var(--teal-light);
+    text-decoration-color: var(--wine);
+  }
+
+  /* Tinted panel beside each step: holds the inline screenshots, or the 3D phone passes over it. */
+  .panel {
+    border-radius: 32px;
+    background: var(--blush);
+    padding: 2rem 1.5rem;
+  }
+
+  .step.alt .panel {
+    background: var(--peach-pale);
+  }
+
+  .step.private .panel {
+    background: var(--wine);
+  }
+
+  .panel:empty {
+    display: none;
   }
 
   /* Inline screenshots (phones, narrow screens, reduced motion). */
   .shot-inline-row {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-bottom: 0.5rem;
+    justify-content: center;
   }
 
   .shot-inline {
@@ -576,11 +735,9 @@ const other = lang === 'fr' ? 'en' : 'fr';
     scroll-snap-align: center;
     border-radius: 28px;
     padding: 7px;
-    background: var(--night-1);
-    border: 1px solid var(--night-2);
-    box-shadow:
-      0 30px 60px -20px color-mix(in srgb, var(--night-0) 85%, transparent),
-      0 0 80px -30px color-mix(in srgb, var(--terracotta) 45%, transparent);
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--wine) 35%, transparent);
   }
 
   .shot-inline img {
@@ -588,6 +745,20 @@ const other = lang === 'fr' ? 'en' : 'fr';
     width: 100%;
     height: auto;
     border-radius: 22px;
+  }
+
+  /* A capture of the 3D phone carries its own body: no frame, a wine drop shadow on its outline. */
+  .shot-inline.mockup {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 24px 28px color-mix(in srgb, var(--wine) 28%, transparent));
+  }
+
+  .shot-inline.mockup img {
+    border-radius: 0;
   }
 
   @supports (animation-timeline: view()) {
@@ -666,7 +837,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
     content: counter(how);
     font-family: var(--font-display);
     font-weight: 700;
-    color: var(--terracotta);
+    color: var(--wine);
     font-size: 1.1rem;
   }
 
@@ -676,7 +847,8 @@ const other = lang === 'fr' ? 'en' : 'fr';
     width: 132px;
     padding: 12px;
     border-radius: 16px;
-    background: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--hairline);
   }
 
   .qr :global(svg) {
@@ -686,11 +858,11 @@ const other = lang === 'fr' ? 'en' : 'fr';
   }
 
   .qr :global(path[fill='#ffffff']) {
-    fill: var(--ink);
+    fill: var(--paper);
   }
 
   .qr :global(path[stroke]) {
-    stroke: var(--night-0);
+    stroke: var(--ink);
   }
 
   footer {
@@ -708,6 +880,116 @@ const other = lang === 'fr' ? 'en' : 'fr';
     color: var(--ink);
   }
 
+  /* Dark bands. The brush behind paper text uses --wine-soft (#9f3650), the data URI can't read it. */
+  .interlude,
+  .private,
+  .download {
+    color: var(--paper);
+  }
+
+  .interlude .ink,
+  .private .ink {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%239f3650' d='M6 14 C40 8 90 11 140 9 C200 7 260 12 320 9 C350 8 380 10 394 13 C398 20 396 28 392 33 C330 36 270 31 210 34 C150 36 90 32 40 35 C22 36 10 34 5 30 C2 24 3 18 6 14Z'/%3E%3C/svg%3E");
+  }
+
+  .interlude :is(a, input):focus-visible,
+  .private a:focus-visible,
+  .download a:focus-visible {
+    outline-color: var(--paper);
+  }
+
+  /* A full-bleed verse the phone slides under (z-index above the stage). */
+  .interlude {
+    position: relative;
+    z-index: 2;
+    min-height: 80vh;
+    padding-top: 14vh;
+    padding-bottom: 14vh;
+    background: var(--wine);
+  }
+
+  .interlude .verse blockquote {
+    max-width: 17ch;
+    color: var(--paper);
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    font-weight: 800;
+  }
+
+  .interlude .verse blockquote::before {
+    color: var(--wine-soft);
+  }
+
+  .interlude .verse figcaption {
+    color: var(--peach);
+  }
+
+  .private {
+    background: var(--wine);
+  }
+
+  .private h2 {
+    color: var(--paper);
+  }
+
+  .private .step-copy p {
+    color: var(--blush);
+  }
+
+  .private .step-copy h2 + p::first-letter {
+    color: var(--peach);
+  }
+
+  .step.private .panel {
+    background: var(--wine-soft);
+  }
+
+  .private .more,
+  .download .more {
+    color: var(--peach);
+    text-decoration-color: color-mix(in srgb, var(--peach) 50%, transparent);
+  }
+
+  .private .more:hover,
+  .download .more:hover {
+    text-decoration-color: var(--peach);
+  }
+
+  .download {
+    background: var(--ink);
+  }
+
+  .download h2 {
+    color: var(--paper);
+  }
+
+  .download p,
+  .how li {
+    color: var(--blush);
+  }
+
+  .download .requires {
+    color: var(--hairline);
+  }
+
+  .how h3 {
+    color: var(--paper);
+  }
+
+  .how li::before {
+    color: var(--peach);
+  }
+
+  /* On ink the action inverts: paper fill, wine text. */
+  .download .cta {
+    background: var(--paper);
+    color: var(--wine);
+    box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--peach) 35%, transparent);
+  }
+
+  .qr {
+    border-color: transparent;
+  }
+
   @media (min-width: 640px) {
     .shot-inline {
       width: 300px;
@@ -720,15 +1002,29 @@ const other = lang === 'fr' ? 'en' : 'fr';
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 
-    .hero-copy,
+    .hero-copy {
+      grid-column: 1 / span 6;
+    }
+
     .step-copy {
       grid-column: 1 / span 5;
     }
 
-    .hero .shot-inline,
-    .step .shot-inline-row {
+    .hero .shot-inline {
       grid-column: 7 / span 6;
       justify-self: center;
+    }
+
+    .step .panel {
+      grid-column: 7 / span 6;
+      grid-row: 1;
+      justify-self: stretch;
+    }
+
+    /* The panel stands in for the screenshots; the 3D phone floats over it. */
+    :global(.stage-on) .step .panel {
+      display: block;
+      align-self: stretch;
     }
 
     .step {
@@ -748,9 +1044,4 @@ const other = lang === 'fr' ? 'en' : 'fr';
     }
   }
 
-  @media (min-width: 960px) and (min-height: 760px) {
-    h1 {
-      font-size: 6rem;
-    }
-  }
 </style>

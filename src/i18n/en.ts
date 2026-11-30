@@ -7,6 +7,11 @@ export default {
       'A free Android Bible reader by Tout est accompli: passages in tabs, type a verse to jump there, brush highlights, offline Bibles. No account, no ads, no tracking.',
   },
   nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/' },
+  // Scripture set as display type. KJV and Louis Segond 1910, both public domain and both in the app.
+  verses: {
+    hero: { before: 'For God ', mark: 'so loved the world', after: ', that he gave his only begotten Son…', ref: 'John 3:16' },
+    lamp: { before: 'Thy word is a ', mark: 'lamp unto my feet', after: ', and a light unto my path.', ref: 'Psalm 119:105' },
+  },
   hero: {
     by: 'by Tout est accompli',
     lead: 'Keep every passage open in tabs, type any verse to jump straight to it, and paint highlights that look like ink.',
@@ -15,38 +20,47 @@ export default {
   },
   steps: {
     tabs: {
+      kicker: 'Tabs',
       title: 'Keep every passage open.',
       body: 'Tabs work like a browser’s: Genesis in one, a Psalm in another, your French Bible in a third. Each tab keeps its version and its place.',
     },
     goto: {
+      kicker: 'Quick go-to',
       title: 'Type a verse. You’re there.',
       body: 'Write jn 3 16, ps 23 or gn 1. Quick go-to understands short book names, suggests as you type, and takes you straight to the verse.',
     },
     highlights: {
+      kicker: 'Highlights',
       title: 'Highlights that look like ink.',
       body: 'The brush paints over the words with a soft, uneven stroke, in the colour you pick from a sliding drawer. Bookmarks and notes sit right in the margin.',
     },
     parallel: {
+      kicker: 'Parallel reading',
       title: 'Read two versions side by side.',
       body: 'Long-press a verse to compare it across your Bibles, then open one in a split panel and read both together.',
     },
     search: {
+      kicker: 'Search',
       title: 'Search every word.',
       body: 'Full-text search runs on your phone, across every Bible you have installed.',
     },
     library: {
+      kicker: 'Library',
       title: 'Find it all again.',
       body: 'The Library gathers your bookmarks, notes and highlights in one place, filtered by book.',
     },
     offline: {
+      kicker: 'Offline Bibles',
       title: 'Download once. Read anywhere.',
       body: 'Pick Bibles from open repositories, the way a Linux system installs packages, or add your own. Once a Bible is on your phone, it needs no connection.',
     },
     styles: {
+      kicker: 'Styles',
       title: 'Make it yours.',
       body: 'Classic or Crayon, a hand-drawn style with brush titles. Light or dark. Font size, line height, and how copied verses are formatted.',
     },
     daily: {
+      kicker: 'Daily verse',
       title: 'A verse for every morning.',
       body: 'The daily verse waits in the app, arrives as a notification at the time you choose, and stays on a home-screen widget.',
     },

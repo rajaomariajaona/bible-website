@@ -1,0 +1,97 @@
+---
+// Capture page for scripts/capture-mockups.ts. It is copied into src/pages only while the script runs.
+---
+
+<html>
+  <body style="margin:0;background:transparent">
+    <canvas id="c"></canvas>
+    <script>
+      import { Box3, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, Scene, ShaderMaterial, SRGBColorSpace, Texture, TextureLoader, Vector3, WebGLRenderer } from 'three';
+      import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+      const shots = import.meta.glob('../assets/screenshots/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+      const W = 820;
+      const H = 1640;
+      const FOV = 8;
+      const canvas = document.getElementById('c') as HTMLCanvasElement;
+      const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.outputColorSpace = SRGBColorSpace;
+      renderer.setClearColor(0, 0);
+
+      // Same screen mapping as src/scripts/stage.ts, without the wipe.
+      const vertexShader = `varying vec2 vUv;
+        void main() { vUv = vec2(uv.x, 1.0 - uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+      const fragmentShader = `uniform sampler2D uA; varying vec2 vUv;
+        void main() { gl_FragColor = texture2D(uA, vUv);
+        #include <colorspace_fragment>
+        }`;
+
+      /** The rendered canvas cropped to the phone's outline, as a WebP data URL. */
+      function cropped(): string {
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H;
+        const g = c.getContext('2d')!;
+        g.drawImage(canvas, 0, 0);
+        const a = g.getImageData(0, 0, W, H).data;
+        let x0 = W, y0 = H, x1 = 0, y1 = 0;
+        for (let y = 0; y < H; y++)
+          for (let x = 0; x < W; x++)
+            if (a[(y * W + x) * 4 + 3]) {
+              x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+            }
+        const pad = 4;
+        const out = document.createElement('canvas');
+        out.width = x1 - x0 + 1 + pad * 2;
+        out.height = y1 - y0 + 1 + pad * 2;
+        out.getContext('2d')!.drawImage(c, x0 - pad, y0 - pad, out.width, out.height, 0, 0, out.width, out.height);
+        return out.toDataURL('image/webp', 1);
+      }
+
+      (window as any).capture = async () => {
+        const gltf = await new GLTFLoader().loadAsync('/models/phone.glb');
+        const out: Record<string, string> = {};
+        for (const [path, url] of Object.entries(shots)) {
+          const t: Texture = await new TextureLoader().loadAsync(url);
+          t.colorSpace = SRGBColorSpace;
+          t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+          const model = gltf.scene.clone(true);
+          let screen: Mesh | undefined;
+          model.traverse((o) => {
+            if (!(o instanceof Mesh)) return;
+            const { name, map } = o.material as MeshStandardMaterial;
+            if (name === 'Screen') {
+              screen = o;
+              o.material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms: { uA: { value: t } } });
+            } else {
+              o.material = new MeshBasicMaterial({ map });
+            }
+          });
+          // Same fit as the stage: the phone stretched to the screenshot's ratio, 1 unit tall.
+          const img = t.image as { width: number; height: number };
+          const fit = new Group();
+          fit.add(model);
+          const box = new Box3().setFromObject(model);
+          const size = box.getSize(new Vector3());
+          model.position.sub(box.getCenter(new Vector3()));
+          fit.updateMatrixWorld(true);
+          const s = new Box3().setFromObject(screen!).getSize(new Vector3());
+          const stretch = s.x / s.y / (img.width / img.height);
+          fit.scale.set(1 / size.y / stretch, 1 / size.y, 1 / size.y / stretch);
+          const scene = new Scene();
+          scene.add(fit);
+          // Long lens, straight on: almost no perspective, the phone fills the frame.
+          const camera = new PerspectiveCamera(FOV, W / H, 0.1, 100);
+          const fitW = (size.x / size.y / stretch) * 1.02;
+          camera.position.z = Math.max(1.02, (fitW * H) / W) / 2 / Math.tan((FOV * Math.PI) / 360);
+          renderer.render(scene, camera);
+          out[path.split('/').pop()!.replace('.png', '')] = cropped();
+          t.dispose();
+        }
+        return out;
+      };
+    </script>
+  </body>
+</html>
