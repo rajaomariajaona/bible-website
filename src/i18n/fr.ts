@@ -19,6 +19,20 @@ const fr: typeof en = {
     cta: 'Télécharger pour Android',
     facts: ['Gratuite', 'Sans compte', 'Sans pub', 'Lecture hors ligne', 'Android 7.0+'],
   },
+  // La page de démo : la vraie application dans la page, en KJV.
+  demo: {
+    meta: {
+      title: "Essayer l'application Bible · dans votre navigateur",
+      description: "La vraie application Bible dans votre navigateur, sur la version King James : onglets, accès rapide, recherche et surlignages. Rien n'est envoyé nulle part.",
+    },
+    title: "Essayer l'application",
+    lead: "La vraie application, dans cette page, sur la version King James. Vos onglets et votre place sont retenus ici ; signets, surlignages et notes restent dans la page jusqu'à sa fermeture. Rien n'est envoyé nulle part.",
+    start: 'Lancer la démo',
+    loading: 'Démarrage de la démo…',
+    unavailable: "La démo n'est pas disponible dans cette version.",
+    back: 'Bible',
+    frame: "La démo de l'application Bible",
+  },
   // The chapter rail beside the paged landing.
   rail: { label: 'Pages', study: 'Étude', prev: 'Précédent', next: 'Suivant' },
   steps: {

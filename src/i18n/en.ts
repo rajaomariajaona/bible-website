@@ -18,6 +18,20 @@ export default {
     cta: 'Download for Android',
     facts: ['Free', 'No account', 'No ads', 'Reads offline', 'Android 7.0+'],
   },
+  // The demo page: the real app in the page, on KJV (never says where the app's source lives).
+  demo: {
+    meta: {
+      title: 'Try the Bible app · in your browser',
+      description: 'The real Bible app running in your browser on the King James Version: tabs, quick go-to, search and highlights. Nothing is sent anywhere.',
+    },
+    title: 'Try the app',
+    lead: 'The real app, running in this page on the King James Version. Your tabs and place are remembered here; bookmarks, highlights and notes stay in the page until you close it. Nothing is sent anywhere.',
+    start: 'Start the demo',
+    loading: 'Starting the demo…',
+    unavailable: 'The demo is not available in this build.',
+    back: 'Bible',
+    frame: 'The Bible app demo',
+  },
   // The chapter rail beside the paged landing.
   rail: { label: 'Pages', study: 'Study', prev: 'Previous', next: 'Next' },
   steps: {
