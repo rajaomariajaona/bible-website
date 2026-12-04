@@ -1,13 +1,28 @@
 // The quick go-to demo: the same short references the app understands. It types sample
 // references on its own, once through, unless the visitor focuses the field and takes over.
-// shortcut: suggestions come from the site's books.ts suggest(); swap in the app's real go-to function when provided.
-import { suggest } from './books';
+// Suggestions come from the app's own go-to engine (wasm), linked from the web demo submodule in package.json.
 
-/** What the demo types, in order: a verse, a chapter, a book, and one chapter past the end. */
+/** What the demo types, in order: verses, a chapter, and a bare prefix that matches several books. */
 const SAMPLES = {
-  en: ['jn 3 16', 'ps 23', 'gen 1 1', 'rom 8 28', 'jn 30'],
-  fr: ['jn 3 16', 'ps 23', 'gn 1 1', 'rm 8 28', 'jn 30'],
+  en: ['john 3 16', 'ps 23', 'gen 1 1', 'rom 8 28', 'jo'],
+  fr: ['jean 3 16', 'ps 23', 'gn 1 1', 'rm 8 28', 'jo'],
 };
+
+type Match = { book_name: string; chapter: number; verse: number };
+type Engine = { find(query: string, lang: string, limit: number): Match[] };
+
+// One engine for every demo on the page, with both languages loaded.
+let engine: Promise<Engine> | undefined;
+function loadEngine(): Promise<Engine> {
+  engine ??= import('bible-quick-go-to-wasm').then(async (m) => {
+    await m.default();
+    const q = new m.QuickGoTo();
+    q.setLanguage('en', m.en());
+    q.setLanguage('fr', m.fr());
+    return q as unknown as Engine;
+  });
+  return engine;
+}
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -16,35 +31,39 @@ export function startGoto(root: HTMLElement) {
   const list = root.querySelector('ul')!;
   const status = root.querySelector<HTMLElement>('[data-status]')!;
   const lang = (root.dataset.lang as 'en' | 'fr') ?? 'en';
-  const msg = JSON.parse(root.dataset.msg!) as { hint: string; noMatch: string; tooFar: string; opens: string };
+  const msg = JSON.parse(root.dataset.msg!) as { hint: string; noMatch: string; opens: string };
+  let find: Engine['find'] | undefined;
 
   function render() {
     const q = input.value;
     list.replaceChildren();
-    if (!q.trim()) {
+    // Until the engine has loaded (or if it failed), the field just shows the hint.
+    if (!q.trim() || !find) {
       status.textContent = msg.hint;
       return;
     }
-    const found = suggest(q, lang);
+    const found = find(q, lang, 4);
     if (!found.length) {
       status.textContent = msg.noMatch;
       return;
     }
     for (const [i, s] of found.entries()) {
       const li = document.createElement('li');
-      const ref = s.chapter ? `${s.name} ${s.chapter}${s.verse ? `:${s.verse}` : ''}` : s.name;
-      li.textContent = ref;
+      li.textContent = `${s.book_name} ${s.chapter}:${s.verse}`;
       if (i === 0) li.className = 'best';
       list.append(li);
     }
-    const best = found[0];
-    status.textContent =
-      best.chapter && best.chapter > best.chapters
-        ? msg.tooFar.replace('{book}', best.name).replace('{n}', String(best.chapters))
-        : msg.opens;
+    status.textContent = msg.opens;
   }
   input.addEventListener('input', render);
   render();
+  loadEngine().then(
+    (e) => {
+      find = (q, l, n) => e.find(q, l, n);
+      render();
+    },
+    (err) => console.warn('quick go-to engine failed to load', err),
+  );
 
   const samples = SAMPLES[lang];
   // Screen readers hear the visitor's own typing, not every letter of the demo.

@@ -11,11 +11,12 @@ const t = copy(lang);
 
 <div class="goto flex flex-col gap-3" data-lang={lang} data-msg={JSON.stringify(t.goto)}>
   <label for={`goto-${lang}`}>{t.goto.label}</label>
-  <div class="field flex items-center gap-3 px-4">
+  <div class="field relative flex items-center gap-3 px-4">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
     <input id={`goto-${lang}`} type="text" autocomplete="off" spellcheck="false" placeholder={t.goto.placeholder} aria-describedby={`goto-status-${lang}`} />
+    <!-- Floats over the copy above the field, so showing results never moves the page. -->
+    <ul class="suggestions absolute left-0 right-0 z-10 flex flex-col px-0 py-1" role="list" aria-live="polite" />
   </div>
-  <ul class="suggestions flex flex-col" role="list" aria-live="polite" />
   <p class="status" id={`goto-status-${lang}`} data-status>{t.goto.hint}</p>
 </div>
 
@@ -78,9 +79,15 @@ const t = copy(lang);
   }
 
   .suggestions {
+    /* Opens upward: the field sits at the foot of its page, where a list below would be cut. */
+    bottom: calc(100% + 0.4rem);
     margin: 0;
-    padding: 0;
     list-style: none;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 1.25rem;
+    box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--ink) 35%, transparent);
+    overflow: hidden;
   }
 
   .suggestions:empty {
@@ -91,7 +98,6 @@ const t = copy(lang);
     margin: 0;
     padding: 0.55rem 1.1rem;
     color: var(--ink-muted);
-    border-bottom: 1px solid var(--hairline);
     font-variant-numeric: tabular-nums;
   }
 
