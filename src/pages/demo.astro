@@ -1,0 +1,37 @@
+---
+import DemoApp from '../components/DemoApp.astro';
+import Base from '../layouts/Base.astro';
+import { copy } from '../i18n';
+
+const lang = 'en';
+const t = copy(lang).demo;
+---
+
+<Base title={t.meta.title} lang={lang} description={t.meta.description} alternates={{ fr: '/fr/demo/' }}>
+  <main class="max-w-3xl mx-auto px-4 py-10 sm:py-16">
+    <a class="back inline-flex items-center gap-2 mb-8" href="/">
+      <img src="/logo.svg" alt="" width="28" height="28" />
+      {t.back}
+    </a>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <DemoApp lang={lang} />
+  </main>
+</Base>
+
+<style>
+  .back {
+    color: var(--on-surface);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .back:hover {
+    color: var(--primary);
+  }
+
+  .lead {
+    max-width: 60ch;
+    margin-bottom: 2rem;
+  }
+</style>

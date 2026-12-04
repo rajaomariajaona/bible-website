@@ -1,0 +1,223 @@
+---
+import { Image } from 'astro:assets';
+import { existsSync } from 'node:fs';
+import skin from '../assets/mockups/phone-skin.webp';
+import { copy, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = copy(lang).demo;
+// The build lives in the `public/app` submodule: a clone without it shows a note instead of a dead button.
+const available = existsSync('public/app/flutter_bootstrap.js');
+---
+
+<div class="demo" data-demo-available={available ? '' : undefined}>
+  <div class="frame" role="region" aria-label={t.frame}>
+    <div class="host" id="bible-demo-host">
+      {
+        available ? (
+          <button class="start" type="button" data-loading={t.loading}>
+            {t.start}
+          </button>
+        ) : (
+          <p class="note">{t.unavailable}</p>
+        )
+      }
+    </div>
+    <Image class="skin" src={skin} alt="" widths={[390, 778]} sizes="390px" loading="lazy" />
+    {
+      available && (
+        <nav class="keys" aria-label={t.frame} hidden>
+          <button type="button" data-key="back" aria-label={t.back} title={t.back}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5v14L6 12z" /></svg>
+          </button>
+          <button type="button" data-key="home" aria-label={t.home} title={t.home}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" /></svg>
+          </button>
+        </nav>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .demo {
+    display: grid;
+    justify-items: center;
+  }
+
+  /* The 2D phone of the landing (src/assets/mockups/phone-skin.webp, made by `pnpm mockups`):
+     the app runs under it and shows through its empty screen. */
+  .frame {
+    position: relative;
+    aspect-ratio: 778 / 1622;
+    height: min(86svh, 800px, calc((100vw - 2rem) * 1622 / 778));
+    filter: drop-shadow(0 24px 28px color-mix(in srgb, var(--wine) 28%, transparent));
+  }
+
+  /* The screen's place in the skin, measured on phone-skin.webp: remeasure if the model changes. */
+  .frame::before {
+    content: '';
+    position: absolute;
+    inset: 2.28% 5.91% 2.28% 5.4%;
+    border-radius: 9% / 4%;
+    background: var(--surface);
+  }
+
+  /* The app fills the screen from its top edge down to the navigation bar. */
+  .host {
+    position: absolute;
+    inset: 2.28% 5.91% 7.68% 5.4%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 9% 9% 0 0 / 4.3% 4.3% 0 0;
+    background: var(--surface);
+  }
+
+  .skin {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .start {
+    padding: 0.85rem 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--on-primary, #fff);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .start:hover {
+    filter: brightness(1.08);
+  }
+
+  .start[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  /* A browser has no system back: Android's three-button bar, at the bottom of the screen. */
+  .keys {
+    position: absolute;
+    inset: auto 5.91% 2.28% 5.4%;
+    height: 5.4%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  /* Hidden until the app runs: the bar is just screen then. */
+  .keys[hidden] {
+    visibility: hidden;
+  }
+
+  .keys button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--on-surface-variant);
+    opacity: 0.8;
+    cursor: pointer;
+  }
+
+  .keys button:hover {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .keys svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .note {
+    margin: 0;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--on-surface-variant);
+  }
+</style>
+
+<script>
+  // The app is Flutter web, started in this page element when the visitor asks: nothing of it
+  // loads before the click. Everything comes from /app/ on this site (no third-party request).
+  const BASE = '/app/';
+  const host = document.getElementById('bible-demo-host');
+  const button = host?.querySelector<HTMLButtonElement>('.start');
+  const keys = document.querySelector<HTMLElement>('.demo .keys');
+
+  type Loader = {
+    load(options: {
+      config: Record<string, string>;
+      onEntrypointLoaded(engine: {
+        initializeEngine(config: { hostElement: HTMLElement; assetBase: string }): Promise<{ runApp(): Promise<void> }>;
+      }): Promise<void>;
+    }): Promise<void>;
+  };
+
+  const loadScript = (src: string) =>
+    new Promise<void>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error(`could not load ${src}`));
+      document.head.append(script);
+    });
+
+  if (host && button) {
+    // The page is not a deck: only the app should take the wheel and the keys over it.
+    for (const type of ['wheel', 'keydown', 'touchmove']) host.addEventListener(type, (e) => e.stopPropagation());
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      button.textContent = button.dataset.loading ?? '';
+      // The app's bootstrap starts at once unless told the page does it.
+      (window as unknown as { bibleDemoManualStart: boolean }).bibleDemoManualStart = true;
+      await loadScript(`${BASE}flutter_bootstrap.js`);
+      const loader = (window as unknown as { _flutter: { loader: Loader } })._flutter.loader;
+      await loader.load({
+        config: {
+          entrypointBaseUrl: BASE,
+          assetBase: BASE,
+          // Relative to the page by default, not to /app/.
+          canvasKitBaseUrl: `${BASE}canvaskit/`,
+          // Default is fonts.gstatic.com (Google): none of that here, a missing glyph shows a box.
+          fontFallbackBaseUrl: `${location.origin}${BASE}fallback-fonts/`,
+        },
+        onEntrypointLoaded: async (engine) => {
+          host.replaceChildren();
+          const app = await engine.initializeEngine({ hostElement: host, assetBase: BASE });
+          await app.runApp();
+          if (keys) keys.hidden = false;
+        },
+      });
+    });
+
+    // The app sets `window.bibleDemo` when it starts (lib/web_demo/navigation in the app repo).
+    type Keys = Record<'back' | 'home', () => void>;
+    keys?.addEventListener('click', (e) => {
+      const key = (e.target as Element).closest<HTMLElement>('[data-key]')?.dataset.key as keyof Keys | undefined;
+      if (key) (window as unknown as { bibleDemo?: Keys }).bibleDemo?.[key]();
+    });
+  }
+</script>
