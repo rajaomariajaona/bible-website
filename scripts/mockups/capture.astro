@@ -50,11 +50,27 @@
         return out.toDataURL('image/webp', 1);
       }
 
+      /** A fully transparent screen the size of a screenshot: the phone's skin, a hole for a live app. */
+      function blank(like: Texture): Texture {
+        const { width, height } = like.image as { width: number; height: number };
+        const c = document.createElement('canvas');
+        c.width = width;
+        c.height = height;
+        const t = new Texture(c);
+        t.needsUpdate = true;
+        return t;
+      }
+
       (window as any).capture = async () => {
         const gltf = await new GLTFLoader().loadAsync('/models/phone.glb');
         const out: Record<string, string> = {};
-        for (const [path, url] of Object.entries(shots)) {
-          const t: Texture = await new TextureLoader().loadAsync(url);
+        const entries: [string, string | null][] = Object.entries(shots);
+        // Last, the same phone with an empty screen, sized like the first screenshot.
+        if (entries.length) entries.push(['phone-skin', null]);
+        let first: Texture | undefined;
+        for (const [path, url] of entries) {
+          const t: Texture = url ? await new TextureLoader().loadAsync(url) : blank(first!);
+          first ??= t;
           t.colorSpace = SRGBColorSpace;
           t.anisotropy = renderer.capabilities.getMaxAnisotropy();
           const model = gltf.scene.clone(true);
@@ -88,8 +104,9 @@
           camera.position.z = Math.max(1.02, (fitW * H) / W) / 2 / Math.tan((FOV * Math.PI) / 360);
           renderer.render(scene, camera);
           out[path.split('/').pop()!.replace('.png', '')] = cropped();
-          t.dispose();
+          if (t !== first) t.dispose();
         }
+        first?.dispose();
         return out;
       };
     </script>

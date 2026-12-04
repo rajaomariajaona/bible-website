@@ -16,6 +16,8 @@ export default {
     by: 'by Tout est accompli',
     lead: 'Keep every passage open in tabs, type any verse to jump straight to it, and paint highlights that look like ink.',
     cta: 'Download for Android',
+    try: 'Try the app here',
+    close: 'Close',
     facts: ['Free', 'No account', 'No ads', 'Reads offline', 'Android 7.0+'],
   },
   // The demo page: the real app in the page, on KJV (never says where the app's source lives).
@@ -28,6 +30,8 @@ export default {
     lead: 'The real app, running in this page on the King James Version. Your tabs and place are remembered here; bookmarks, highlights and notes stay in the page until you close it. Nothing is sent anywhere.',
     start: 'Start the demo',
     loading: 'Starting the demo…',
+    back: 'Back',
+    home: 'Home',
     unavailable: 'The demo is not available in this build.',
     back: 'Bible',
     frame: 'The Bible app demo',

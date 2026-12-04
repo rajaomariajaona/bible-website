@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { existsSync } from 'node:fs';
+import skin from '../assets/mockups/phone-skin.webp';
 import { copy, type Lang } from '../i18n';
 
 interface Props {
@@ -25,7 +27,20 @@ const available = existsSync('public/app/flutter_bootstrap.js');
         )
       }
     </div>
+    <Image class="skin" src={skin} alt="" widths={[390, 778]} sizes="390px" loading="lazy" />
   </div>
+  {
+    available && (
+      <nav class="keys" aria-label={t.frame} hidden>
+        <button type="button" data-key="back" aria-label={t.back} title={t.back}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5v14L6 12z" /></svg>
+        </button>
+        <button type="button" data-key="home" aria-label={t.home} title={t.home}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" /></svg>
+        </button>
+      </nav>
+    )
+  }
 </div>
 
 <style>
@@ -34,24 +49,41 @@ const available = existsSync('public/app/flutter_bootstrap.js');
     justify-items: center;
   }
 
+  /* The 2D phone of the landing (src/assets/mockups/phone-skin.webp, made by `pnpm mockups`):
+     the app runs under it and shows through its empty screen. */
   .frame {
-    width: min(100%, 390px);
-    height: min(80svh, 760px);
-    padding: 10px;
-    border-radius: 38px;
-    border: 1px solid var(--outline-variant);
-    background: var(--surface);
-    box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--on-surface) 55%, transparent);
+    position: relative;
+    aspect-ratio: 778 / 1622;
+    height: min(86svh, 800px, calc((100vw - 2rem) * 1622 / 778));
+    filter: drop-shadow(0 24px 28px color-mix(in srgb, var(--wine) 28%, transparent));
   }
 
+  /* The screen's place in the skin, measured on phone-skin.webp: remeasure if the model changes. */
+  .frame::before {
+    content: '';
+    position: absolute;
+    inset: 2.28% 5.91% 2.28% 5.4%;
+    border-radius: 9% / 4%;
+    background: var(--surface);
+  }
+
+  /* The app starts below the camera pill (it ends at 7.1% of the skin's height), as under a status bar. */
   .host {
+    position: absolute;
+    inset: 7.6% 5.91% 2.28% 5.4%;
     display: grid;
     place-items: center;
+    overflow: hidden;
+    border-radius: 0 0 9% 9% / 0 0 4.3% 4.3%;
+    background: var(--surface);
+  }
+
+  .skin {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    overflow: hidden;
-    border-radius: 28px;
-    background: var(--surface);
+    pointer-events: none;
   }
 
   .start {
@@ -74,6 +106,43 @@ const available = existsSync('public/app/flutter_bootstrap.js');
     cursor: progress;
   }
 
+  /* A browser has no system back: Android's buttons, under the phone. */
+  .keys {
+    display: flex;
+    gap: 3rem;
+    margin-top: 0.75rem;
+  }
+
+  .keys[hidden] {
+    display: none;
+  }
+
+  .keys button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+  }
+
+  .keys button:hover {
+    background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  }
+
+  .keys svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
   .note {
     margin: 0;
     padding: 1.5rem;
@@ -88,6 +157,7 @@ const available = existsSync('public/app/flutter_bootstrap.js');
   const BASE = '/app/';
   const host = document.getElementById('bible-demo-host');
   const button = host?.querySelector<HTMLButtonElement>('.start');
+  const keys = document.querySelector<HTMLElement>('.demo .keys');
 
   type Loader = {
     load(options: {
@@ -131,8 +201,16 @@ const available = existsSync('public/app/flutter_bootstrap.js');
           host.replaceChildren();
           const app = await engine.initializeEngine({ hostElement: host, assetBase: BASE });
           await app.runApp();
+          if (keys) keys.hidden = false;
         },
       });
+    });
+
+    // The app sets `window.bibleDemo` when it starts (lib/web_demo/navigation in the app repo).
+    type Keys = Record<'back' | 'home', () => void>;
+    keys?.addEventListener('click', (e) => {
+      const key = (e.target as Element).closest<HTMLElement>('[data-key]')?.dataset.key as keyof Keys | undefined;
+      if (key) (window as unknown as { bibleDemo?: Keys }).bibleDemo?.[key]();
     });
   }
 </script>

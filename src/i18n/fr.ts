@@ -17,6 +17,8 @@ const fr: typeof en = {
     by: 'par Tout est accompli',
     lead: 'Gardez chaque passage ouvert dans un onglet, tapez un verset pour y aller tout de suite, et surlignez avec un trait qui ressemble à de l’encre.',
     cta: 'Télécharger pour Android',
+    try: "Essayer l'application ici",
+    close: 'Fermer',
     facts: ['Gratuite', 'Sans compte', 'Sans pub', 'Lecture hors ligne', 'Android 7.0+'],
   },
   // La page de démo : la vraie application dans la page, en KJV.
@@ -29,6 +31,8 @@ const fr: typeof en = {
     lead: "La vraie application, dans cette page, sur la version King James. Vos onglets et votre place sont retenus ici ; signets, surlignages et notes restent dans la page jusqu'à sa fermeture. Rien n'est envoyé nulle part.",
     start: 'Lancer la démo',
     loading: 'Démarrage de la démo…',
+    back: 'Retour',
+    home: 'Accueil',
     unavailable: "La démo n'est pas disponible dans cette version.",
     back: 'Bible',
     frame: "La démo de l'application Bible",
