@@ -98,10 +98,9 @@ const fr: typeof en = {
   },
   goto: {
     label: 'Essayez l’accès rapide',
-    placeholder: 'jn 3 16',
+    placeholder: 'jean 3 16',
     hint: 'Un livre, un chapitre, un verset.',
     noMatch: 'Aucun livre ne correspond pour l’instant.',
-    tooFar: "{book} compte {n} chapitres.",
     opens: 'Dans l’app, cela ouvre le passage.',
   },
   private: {

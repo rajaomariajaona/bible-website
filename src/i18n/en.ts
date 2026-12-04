@@ -97,10 +97,9 @@ export default {
   },
   goto: {
     label: 'Try quick go-to',
-    placeholder: 'jn 3 16',
+    placeholder: 'john 3 16',
     hint: 'A book, a chapter, a verse.',
     noMatch: 'No book matches that yet.',
-    tooFar: "{book} has {n} chapters.",
     opens: 'In the app, this opens the passage.',
   },
   private: {
