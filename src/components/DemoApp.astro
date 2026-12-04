@@ -113,8 +113,9 @@ const available = existsSync('public/app/flutter_bootstrap.js');
     margin-top: 0.75rem;
   }
 
+  /* Space kept while hidden: the phone does not move when they appear. */
   .keys[hidden] {
-    display: none;
+    visibility: hidden;
   }
 
   .keys button {
@@ -126,12 +127,15 @@ const available = existsSync('public/app/flutter_bootstrap.js');
     border: 0;
     border-radius: 999px;
     background: transparent;
-    color: var(--on-surface-variant);
+    /* The page's text color: dark on the demo page, light in the hero's dark room. */
+    color: inherit;
+    opacity: 0.8;
     cursor: pointer;
   }
 
   .keys button:hover {
-    background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 12%, transparent);
   }
 
   .keys svg {
