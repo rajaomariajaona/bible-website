@@ -78,6 +78,8 @@
           model.traverse((o) => {
             if (!(o instanceof Mesh)) return;
             const { name, map } = o.material as MeshStandardMaterial;
+            // The skin has no camera pill: the live app fills the screen to its top edge.
+            if (!url && name === 'SelfieCam') o.visible = false;
             if (name === 'Screen') {
               screen = o;
               o.material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms: { uA: { value: t } } });

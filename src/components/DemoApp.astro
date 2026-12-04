@@ -28,19 +28,19 @@ const available = existsSync('public/app/flutter_bootstrap.js');
       }
     </div>
     <Image class="skin" src={skin} alt="" widths={[390, 778]} sizes="390px" loading="lazy" />
+    {
+      available && (
+        <nav class="keys" aria-label={t.frame} hidden>
+          <button type="button" data-key="back" aria-label={t.back} title={t.back}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5v14L6 12z" /></svg>
+          </button>
+          <button type="button" data-key="home" aria-label={t.home} title={t.home}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" /></svg>
+          </button>
+        </nav>
+      )
+    }
   </div>
-  {
-    available && (
-      <nav class="keys" aria-label={t.frame} hidden>
-        <button type="button" data-key="back" aria-label={t.back} title={t.back}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5v14L6 12z" /></svg>
-        </button>
-        <button type="button" data-key="home" aria-label={t.home} title={t.home}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" /></svg>
-        </button>
-      </nav>
-    )
-  }
 </div>
 
 <style>
@@ -67,14 +67,14 @@ const available = existsSync('public/app/flutter_bootstrap.js');
     background: var(--surface);
   }
 
-  /* The app starts below the camera pill (it ends at 7.1% of the skin's height), as under a status bar. */
+  /* The app fills the screen from its top edge down to the navigation bar. */
   .host {
     position: absolute;
-    inset: 7.6% 5.91% 2.28% 5.4%;
+    inset: 2.28% 5.91% 7.68% 5.4%;
     display: grid;
     place-items: center;
     overflow: hidden;
-    border-radius: 0 0 9% 9% / 0 0 4.3% 4.3%;
+    border-radius: 9% 9% 0 0 / 4.3% 4.3% 0 0;
     background: var(--surface);
   }
 
@@ -106,14 +106,18 @@ const available = existsSync('public/app/flutter_bootstrap.js');
     cursor: progress;
   }
 
-  /* A browser has no system back: Android's buttons, under the phone. */
+  /* A browser has no system back: Android's three-button bar, at the bottom of the screen. */
   .keys {
+    position: absolute;
+    inset: auto 5.91% 2.28% 5.4%;
+    height: 5.4%;
     display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 3rem;
-    margin-top: 0.75rem;
   }
 
-  /* Space kept while hidden: the phone does not move when they appear. */
+  /* Hidden until the app runs: the bar is just screen then. */
   .keys[hidden] {
     visibility: hidden;
   }
@@ -122,13 +126,12 @@ const available = existsSync('public/app/flutter_bootstrap.js');
     display: grid;
     place-items: center;
     width: 2.75rem;
-    height: 2.75rem;
+    height: 100%;
     padding: 0;
     border: 0;
     border-radius: 999px;
     background: transparent;
-    /* The page's text color: dark on the demo page, light in the hero's dark room. */
-    color: inherit;
+    color: var(--on-surface-variant);
     opacity: 0.8;
     cursor: pointer;
   }
