@@ -310,6 +310,22 @@ sfx('pop.wav', 19.0, -10);        // logo
 for (si = 0; si < ft.length; si++) sfx('pop.wav', ft[si], -16); // facts
 sfx('chime.wav', 22.1, -14);       // download call to action
 
+// ---- Music bed (assets/music). The track is at -15.8 LUFS: -10 dB in the gaps, -16 dB under the voice.
+var music = item('atlasaudio-background-music-630757.mp3');
+if (music) {
+  var ml = comp.layers.add(music); ml.name = 'Music'; ml.startTime = 0; ml.outPoint = DUR;
+  var lv = ml.property('Audio').property('Audio Levels');
+  // speech segments of audio1.flac; the music only comes back up in gaps of 0.8 s or more
+  var speech = [[0, 14.34], [15.27, 23.62], [24.67, 26.06]], UNDER = -16, GAP = -10, R = 0.25;
+  lv.setValueAtTime(0, [-40, -40]); lv.setValueAtTime(0.5, [UNDER, UNDER]);
+  for (var sp = 0; sp < speech.length; sp++) {
+    if (sp > 0) lv.setValueAtTime(speech[sp][0], [UNDER, UNDER]);            // back under as the voice starts
+    lv.setValueAtTime(speech[sp][1], [UNDER, UNDER]); lv.setValueAtTime(speech[sp][1] + R, [GAP, GAP]);
+    if (sp + 1 < speech.length) lv.setValueAtTime(speech[sp + 1][0] - R, [GAP, GAP]); // 0.25 s ramp down
+  }
+  lv.setValueAtTime(26.5, [GAP, GAP]); lv.setValueAtTime(DUR, [-60, -60]);
+}
+
 // Make sure the voice is at the very bottom (audio only) and the logo above the paper
 audio.moveToEnd();
 'built: ' + comp.numLayers + ' layers';
