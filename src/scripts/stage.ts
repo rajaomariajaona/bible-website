@@ -41,7 +41,6 @@ const POSES: Record<string, Pose> = {
   'side-1': { ry: 0.02, rx: 0.1 },
   'side-2': { ry: 0.32 },
   away: { s: 0.9, ry: -0.6, lift: -3.4 },
-  back: { ry: 0.1, flip: Math.PI },
   download: { s: 0.82, ry: -0.4, rx: 0.12 },
 };
 

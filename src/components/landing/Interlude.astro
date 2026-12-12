@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../../assets/toutestaccompli.png';
 import { copy, type Lang } from '../../i18n';
 import Verse from './Verse.astro';
 
@@ -10,11 +12,42 @@ const { lang } = Astro.props;
 const t = copy(lang);
 ---
 
-<section class="page interlude flex flex-col justify-center px-4 sm:px-8" id="lamp" data-page data-chapter="lamp" data-pose="away" data-ground="dark" aria-label={t.verses.lamp.ref}>
-  <Verse verse={t.verses.lamp} lang={lang} size="interlude" />
+<section class="page interlude flex flex-col justify-center px-4 sm:px-8" id="about" data-page data-chapter="about" data-pose="away" data-ground="dark" aria-label={t.about.title}>
+  <div class="flex flex-col md:flex-row md:items-center gap-6 md:gap-16">
+    <Image class="seal" src={logo} width={640} alt={t.about.title} widths={[160, 320, 640]} sizes="(min-width: 768px) 18rem, 7rem" format="webp" />
+    <div>
+      <Verse verse={t.verses.coworkers} lang={lang} />
+      <p class="about">{t.about.body}</p>
+      <a class="more" href={t.about.more.href} rel="noopener">{t.about.more.label}</a>
+    </div>
+  </div>
 </section>
 
 <style>
+  /* The logo's red drop needs a paper ground: on wine it would sink. */
+  .seal {
+    flex: none;
+    width: 7rem;
+    height: auto;
+    border-radius: 50%;
+    background: var(--paper);
+  }
+
+  @media (min-width: 768px) {
+    .seal {
+      width: clamp(12rem, 22vw, 18rem);
+    }
+  }
+
+  /* The publisher's statement under the verse. */
+  .about {
+    max-width: 52ch;
+    margin: 2rem 0 1.25rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
   /* Dark bands. The brush behind paper text uses --wine-soft (#9f3650), the data URI can't read it. */
   .interlude {
     color: var(--paper);

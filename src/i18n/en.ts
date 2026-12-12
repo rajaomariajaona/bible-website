@@ -9,7 +9,13 @@ export default {
   nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/', phone3d: '3D phone' },
   // Scripture set as display type. KJV and Louis Segond 1910, both public domain and both in the app.
   verses: {
-    lamp: { before: 'Thy word is a ', mark: 'lamp unto my feet', after: ', and a light unto my path.', ref: 'Psalm 119:105' },
+    coworkers: { before: 'For we are ', mark: 'labourers together with God', after: '.', ref: '1 Corinthians 3:9' },
+  },
+  // Tout est accompli's own statement of who they are.
+  about: {
+    title: 'Tout est accompli',
+    body: 'Tout est accompli is a group of co-labourers with Christ, called to proclaim the Gospel, to manifest the power of the Kingdom of God, and to equip the saints for the work of the ministry, until they reach maturity in Christ.',
+    more: { label: 'Meet us', href: 'https://linktr.ee/_tout_est_accompli' },
   },
   hero: {
     by: 'by Tout est accompli',
@@ -103,12 +109,6 @@ export default {
     hint: 'A book, a chapter, a verse.',
     noMatch: 'No book matches that yet.',
     opens: 'In the app, this opens the passage.',
-  },
-  private: {
-    title: 'Free. Private. Yours.',
-    body: 'No account, no ads, no analytics, no tracking. Your notes, highlights and bookmarks stay on your phone.',
-    sync: 'Want them on another phone too? Google Drive sync is there if you turn it on, and you can export a backup file anytime.',
-    policy: 'Read the privacy policy',
   },
   download: {
     title: 'Get Bible.',

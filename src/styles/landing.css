@@ -263,7 +263,7 @@ html.deck-on body {
   padding-right: 5rem;
 }
 
-.deck-on :is(.interlude, .private) {
+.deck-on .interlude {
   background: var(--wine);
 }
 

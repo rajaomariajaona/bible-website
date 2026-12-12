@@ -1,6 +1,6 @@
 ---
 name: Bible, by Tout est accompli
-description: Landing and legal pages for a free, private Android Bible reader. The landing page is light and editorial, opening on a verse, with numbered feature chapters, three dark wine and ink bands, and a wine 3D phone floating over tinted panels.
+description: Landing and legal pages for a free, private Android Bible reader. The landing page is light and editorial, opening on a verse, with numbered feature chapters, two dark bands, wine and ink, and a wine 3D phone floating over tinted panels.
 colors:
   paper: "#fff9fa"
   blush: "#ffeef2"
@@ -107,8 +107,8 @@ The landing page is a bright, warm-white room, after the light product pages of 
 Everything comes from the app's own palette and face. Wine and peach from the logo, DM Sans from the app, the brush from the app's highlight tool. Decoration is limited to what the product itself does: highlights painted as ink and soft tinted panels. The legal pages are a separate, plain reading register that follows the system light/dark theme with the app's Classic palette.
 
 **Key Characteristics:**
-- Light landing on paper with a blush hero, cut by three full-bleed dark bands: a wine verse interlude, the wine privacy section and the ink download section. No system dark mode.
-- Editorial "Ink & Scripture" voice: a centered hero ("The Bible you want to read", the last words painted by the brush) over the phone rising from the bottom edge, with five small feature cards floating beside it from 960px (left: quick go-to, highlights / notes / bookmarks; right: tabs, where data is saved, offline), hidden when the space is too short; Psalm 119:105 fills the interlude. Verses are KJV (EN) and Louis Segond 1910 (FR), both public domain and both in the app.
+- Light landing on paper with a blush hero, cut by two full-bleed dark bands: a wine band presenting Tout est accompli after the daily verse chapter, then the ink download section. No system dark mode.
+- Editorial "Ink & Scripture" voice: a centered hero ("The Bible you want to read", the last words painted by the brush) over the phone rising from the bottom edge, with five small feature cards floating beside it from 960px (left: quick go-to, highlights / notes / bookmarks; right: tabs, where data is saved, offline), hidden when the space is too short; the interlude presents Tout est accompli: their logo in a paper disc, 1 Corinthians 3:9 as a verse, their statement under it and a link to them. Verses are KJV (EN) and Louis Segond 1910 (FR), both public domain and both in the app.
 - Each feature is a numbered chapter: an outlined giant numeral in peach, a wine kicker with a short rule, the heading, and a wine drop cap on the body. Side pages of one chapter share its numeral and panel tint.
 - One filled action color (wine with paper text, pill-shaped); everything else is ink on paper.
 - Big tight grotesque claims in deep wine-black over calm DM Sans reading text.
@@ -154,7 +154,7 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 
 ### Hierarchy
 - **Hero title** (800, clamp(2.6rem, min(6vw, 8.5svh), 4.75rem), 1.02, -0.045em): the h1, centered, ink with the brushed words in wine, under a wine uppercase eyebrow ("Bible · by Tout est accompli").
-- **Verse** (800, clamp(2.6rem, 7vw, 6rem)): the interlude verse, paper on wine, max 17ch, with a hanging quote mark.
+- **Verse** (800, clamp(2.3rem, 4.6vw, 3.7rem)): 1 Corinthians 3:9 on the interlude, paper on wine, with a hanging quote mark.
 - **Chapter numeral** (800, clamp(5.5rem, 10vw, 9rem), 0.8; small steps clamp(4rem, 7vw, 6rem)): transparent fill, 1.5px peach stroke (wine-soft on wine), decorative, aria-hidden.
 - **Kicker** (600, 0.8rem, 0.14em tracking, uppercase, wine): the feature name, after a 2.5rem rule.
 - **Drop cap**: first letter of each feature body, Bricolage 800, 3.5em, wine (peach on wine).

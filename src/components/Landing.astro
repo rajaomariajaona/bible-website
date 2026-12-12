@@ -7,7 +7,6 @@ import Download from './landing/Download.astro';
 import Header from './landing/Header.astro';
 import Hero from './landing/Hero.astro';
 import Interlude from './landing/Interlude.astro';
-import Private from './landing/Private.astro';
 import Rail from './landing/Rail.astro';
 import Step from './landing/Step.astro';
 
@@ -38,11 +37,10 @@ const other = lang === 'fr' ? 'en' : 'fr';
       chapters.map((c, i) => (
         <Fragment>
           {c.map((s, j) => <Step lang={lang} step={s} chapter={c} chapterIndex={i} index={j} />)}
-          {c[0].id === 'highlights' && <Interlude lang={lang} />}
+          {c[0].id === 'daily' && <Interlude lang={lang} />}
         </Fragment>
       ))
     }
-    <Private lang={lang} />
     <Download lang={lang} />
   </main>
 

@@ -10,7 +10,12 @@ const fr: typeof en = {
   },
   nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
   verses: {
-    lamp: { before: 'Ta parole est une ', mark: 'lampe à mes pieds', after: ', et une lumière sur mon sentier.', ref: 'Psaume 119:105' },
+    coworkers: { before: 'Car nous sommes ', mark: 'ouvriers avec Dieu', after: '.', ref: '1 Corinthiens 3:9' },
+  },
+  about: {
+    title: 'Tout est accompli',
+    body: 'Tout est accompli est un groupe d’ouvriers avec Christ, appelés à annoncer l’Évangile, à manifester la puissance du Royaume de Dieu et à former les saints pour l’œuvre du ministère, jusqu’à ce qu’ils parviennent à la maturité en Christ.',
+    more: { label: 'Nous rencontrer', href: 'https://linktr.ee/_tout_est_accompli' },
   },
   hero: {
     by: 'par Tout est accompli',
@@ -104,12 +109,6 @@ const fr: typeof en = {
     hint: 'Un livre, un chapitre, un verset.',
     noMatch: 'Aucun livre ne correspond pour l’instant.',
     opens: 'Dans l’app, cela ouvre le passage.',
-  },
-  private: {
-    title: 'Gratuite. Privée. À vous.',
-    body: 'Sans compte, sans pub, sans statistiques, sans pistage. Vos notes, surlignages et signets restent sur votre téléphone.',
-    sync: 'Vous les voulez aussi sur un autre téléphone ? La synchronisation Google Drive est là si vous l’activez, et vous pouvez exporter une sauvegarde à tout moment.',
-    policy: 'Lire la politique de confidentialité (en anglais)',
   },
   download: {
     title: 'Installez Bible.',
