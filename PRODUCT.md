@@ -26,7 +26,7 @@ Bible is a free Android Bible reader published by Tout est accompli. This site p
 
 ## Capabilities and Constraints
 Shipped features, from the app's CHANGELOG:
-- Reading: tabs, Quick go-to, and parallel reading (a compared verse opens a second version in a split panel).
+- Reading: tabs, Quick go-to, and parallel reading (a compared verse opens a second version in a split panel; both scroll together, verse by verse).
 - Search: full-text search.
 - Study: highlight brush, bookmarks with colors, notes, and a Library that gathers them.
 - Daily verse: a page, a notification and a home-screen widget.
@@ -44,6 +44,7 @@ Constraints:
 
 ## Brand Commitments
 - Name: "Bible", published by "Tout est accompli". Shown as "Bible, by Tout est accompli".
+- Tout est accompli describes itself as a group of co-labourers with Christ (1 Corinthians 3:9), called to proclaim the Gospel, manifest the power of the Kingdom of God and equip the saints for the work of the ministry until they reach maturity in Christ. The landing's wine interlude carries this statement and their link.
 - Logo: `public/logo.svg` (terracotta spine, wine cover, peach flame).
 - Colors come from the app palette (`app_colors.dart` in the app): primary wine `#7F0032`, secondary terracotta `#CC5B36` / peach `#FFC4AD`, tertiary teal `#0081A0`, neutrals `#FFF9FA` to `#131010`.
 

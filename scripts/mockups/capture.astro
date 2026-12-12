@@ -64,51 +64,47 @@
       (window as any).capture = async () => {
         const gltf = await new GLTFLoader().loadAsync('/models/phone.glb');
         const out: Record<string, string> = {};
-        const entries: [string, string | null][] = Object.entries(shots);
-        // Last, the same phone with an empty screen, sized like the first screenshot.
-        if (entries.length) entries.push(['phone-skin', null]);
-        let first: Texture | undefined;
-        for (const [path, url] of entries) {
-          const t: Texture = url ? await new TextureLoader().loadAsync(url) : blank(first!);
-          first ??= t;
-          t.colorSpace = SRGBColorSpace;
-          t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-          const model = gltf.scene.clone(true);
-          let screen: Mesh | undefined;
-          model.traverse((o) => {
-            if (!(o instanceof Mesh)) return;
-            const { name, map } = o.material as MeshStandardMaterial;
-            // The skin has no camera pill: the live app fills the screen to its top edge.
-            if (!url && name === 'SelfieCam') o.visible = false;
-            if (name === 'Screen') {
-              screen = o;
-              o.material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms: { uA: { value: t } } });
-            } else {
-              o.material = new MeshBasicMaterial({ map });
-            }
-          });
-          // Same fit as the stage: the phone stretched to the screenshot's ratio, 1 unit tall.
-          const img = t.image as { width: number; height: number };
-          const fit = new Group();
-          fit.add(model);
-          const box = new Box3().setFromObject(model);
-          const size = box.getSize(new Vector3());
-          model.position.sub(box.getCenter(new Vector3()));
-          fit.updateMatrixWorld(true);
-          const s = new Box3().setFromObject(screen!).getSize(new Vector3());
-          const stretch = s.x / s.y / (img.width / img.height);
-          fit.scale.set(1 / size.y / stretch, 1 / size.y, 1 / size.y / stretch);
-          const scene = new Scene();
-          scene.add(fit);
-          // Long lens, straight on: almost no perspective, the phone fills the frame.
-          const camera = new PerspectiveCamera(FOV, W / H, 0.1, 100);
-          const fitW = (size.x / size.y / stretch) * 1.02;
-          camera.position.z = Math.max(1.02, (fitW * H) / W) / 2 / Math.tan((FOV * Math.PI) / 360);
-          renderer.render(scene, camera);
-          out[path.split('/').pop()!.replace('.png', '')] = cropped();
-          if (t !== first) t.dispose();
-        }
-        first?.dispose();
+        // Only the phone with an empty screen, sized like the first screenshot: the pages lay the screenshots in it.
+        const url = Object.values(shots)[0];
+        if (!url) return out;
+        const first = await new TextureLoader().loadAsync(url);
+        const t = blank(first);
+        first.dispose();
+        t.colorSpace = SRGBColorSpace;
+        const model = gltf.scene.clone(true);
+        let screen: Mesh | undefined;
+        model.traverse((o) => {
+          if (!(o instanceof Mesh)) return;
+          const { name, map } = o.material as MeshStandardMaterial;
+          // No camera pill: the live demo fills the screen to its top edge (Shot.astro draws its own).
+          if (name === 'SelfieCam') o.visible = false;
+          if (name === 'Screen') {
+            screen = o;
+            o.material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms: { uA: { value: t } } });
+          } else {
+            o.material = new MeshBasicMaterial({ map });
+          }
+        });
+        // Same fit as the stage: the phone stretched to the screenshot's ratio, 1 unit tall.
+        const img = t.image as { width: number; height: number };
+        const fit = new Group();
+        fit.add(model);
+        const box = new Box3().setFromObject(model);
+        const size = box.getSize(new Vector3());
+        model.position.sub(box.getCenter(new Vector3()));
+        fit.updateMatrixWorld(true);
+        const s = new Box3().setFromObject(screen!).getSize(new Vector3());
+        const stretch = s.x / s.y / (img.width / img.height);
+        fit.scale.set(1 / size.y / stretch, 1 / size.y, 1 / size.y / stretch);
+        const scene = new Scene();
+        scene.add(fit);
+        // Long lens, straight on: almost no perspective, the phone fills the frame.
+        const camera = new PerspectiveCamera(FOV, W / H, 0.1, 100);
+        const fitW = (size.x / size.y / stretch) * 1.02;
+        camera.position.z = Math.max(1.02, (fitW * H) / W) / 2 / Math.tan((FOV * Math.PI) / 360);
+        renderer.render(scene, camera);
+        out['phone-skin'] = cropped();
+        t.dispose();
         return out;
       };
     </script>

@@ -24,10 +24,11 @@ const pose = c.length > 1 ? `side-${j}` : (s.pose ?? (i % 2 === 0 ? 'feature' : 
 ---
 
 <section
-  class:list={['page step px-4 sm:px-8', i % 2 === 0 && 'alt']}
+  class:list={['page step px-4 sm:px-8', i % 2 === 0 && 'alt', c.length > 1 && j === 0 && 'side-on']}
   id={s.id}
   data-page
   data-chapter={c[0].id}
+  data-side={c.length > 1 ? '' : undefined}
   data-pose={pose}
   data-ground="light"
   data-shots={shot(lang, s.shot) ? s.shot : undefined}
@@ -39,6 +40,11 @@ const pose = c.length > 1 ? `side-${j}` : (s.pose ?? (i % 2 === 0 ? 'feature' : 
       <span class="ink">{text.title}</span>
     </h2>
     <p>{text.body}</p>
+    {'more' in text && (
+      <p>
+        <a class="more" href={text.more.href} rel="noopener">{text.more.label}</a>
+      </p>
+    )}
     {s.demo && <GotoDemo lang={lang} />}
     {c.length > 1 && <SideNav lang={lang} chapter={c} index={j} />}
   </div>
@@ -50,6 +56,14 @@ const pose = c.length > 1 ? `side-${j}` : (s.pose ?? (i % 2 === 0 ? 'feature' : 
 </section>
 
 <style>
+  /* Without the deck (phones, reduced motion) a chapter's side pages show one at a time in the same
+     spot; the arrows swap them (SideNav). The others stay laid out, unseen, so their copy heights can be evened. */
+  :global(html:not(.deck-on)) .step[data-side]:not(.side-on) {
+    position: absolute;
+    inset-inline: 0;
+    visibility: hidden;
+  }
+
   /* Inline screenshots (phones, narrow screens, reduced motion). */
   .shot-inline-row {
     overflow-x: auto;

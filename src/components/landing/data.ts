@@ -41,8 +41,7 @@ export const rail = (t: Copy) => [
   { id: 'top', label: 'Bible' },
   ...chapters.flatMap((c) => [
     { id: c[0].id, label: chapterLabel(t, c) },
-    ...(c[0].id === 'highlights' ? [{ id: 'lamp', label: t.verses.lamp.ref }] : []),
+    ...(c[0].id === 'daily' ? [{ id: 'about', label: t.about.title }] : []),
   ]),
-  { id: 'private', label: t.private.title },
   { id: 'download', label: t.nav.download },
 ];

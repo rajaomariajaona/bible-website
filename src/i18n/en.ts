@@ -2,19 +2,26 @@
 export default {
   lang: 'en',
   meta: {
-    title: 'Bible · Tabs, quick go-to and ink highlights, free for Android',
+    title: 'Bible by Tout est accompli · Free Bible app for Android',
     description:
       'A free Android Bible reader by Tout est accompli: passages in tabs, type a verse to jump there, brush highlights, offline Bibles. No account, no ads, no tracking.',
   },
   nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/', phone3d: '3D phone' },
   // Scripture set as display type. KJV and Louis Segond 1910, both public domain and both in the app.
   verses: {
-    hero: { before: 'For God ', mark: 'so loved the world', after: ', that he gave his only begotten Son…', ref: 'John 3:16' },
-    lamp: { before: 'Thy word is a ', mark: 'lamp unto my feet', after: ', and a light unto my path.', ref: 'Psalm 119:105' },
+    coworkers: { before: 'For we are ', mark: 'labourers together with God', after: '.', ref: '1 Corinthians 3:9' },
+  },
+  // Tout est accompli's own statement of who they are.
+  about: {
+    title: 'Tout est accompli',
+    body: 'Tout est accompli is a group of co-labourers with Christ, called to proclaim the Gospel, to manifest the power of the Kingdom of God, and to equip the saints for the work of the ministry, until they reach maturity in Christ.',
+    more: { label: 'Meet us', href: 'https://linktr.ee/_tout_est_accompli' },
   },
   hero: {
     by: 'by Tout est accompli',
-    lead: 'Keep every passage open in tabs, type any verse to jump straight to it, and paint highlights that look like ink.',
+    title: { before: 'The Bible you ', mark: 'want to read' },
+    lead: 'Every feature is designed to make reading and studying the Bible smooth and enjoyable.',
+    cards: { gotoLabel: 'Quick go-to', goto: 'jh116', gotoHits: ['John 11:6', 'John 1:16'], data: { title: 'Save your data', local: 'On this phone', drive: 'Google Drive' }, study: { highlight: 'Highlights', note: 'Notes', bookmark: 'Bookmarks' }, tabs: ['Multiple', 'tabs'], offline: 'Reads offline · No account' },
     cta: 'Download for Android',
     try: 'Try the app here',
     close: 'Close',
@@ -51,18 +58,18 @@ export default {
     },
     highlights: {
       kicker: 'Highlights',
-      title: 'Highlights that look like ink.',
-      body: 'The brush paints over the words with a soft, uneven stroke, in the colour you pick from a sliding drawer. Bookmarks and notes sit right in the margin.',
+      title: 'Highlights, like on paper.',
+      body: 'Mark the verses that speak to you, so you can find them again. Give each theme its own colour, one for promises, another for prayer, and the threads of your reading show at a glance.',
     },
     parallel: {
       kicker: 'Parallel reading',
       title: 'Read two versions side by side.',
-      body: 'Long-press a verse to compare it across your Bibles, then open one in a split panel and read both together.',
+      body: 'Sometimes another version speaks more to your heart. Long-press a verse to compare it across your Bibles, then open one in a split panel: both scroll together, verse by verse.',
     },
     search: {
       kicker: 'Search',
       title: 'Search every word.',
-      body: 'Full-text search runs on your phone, across every Bible you have installed.',
+      body: 'An AI assistant can find a passage too, but some moments call for being fully offline. So we built a complete search that runs on your phone, across every word of every Bible you have installed.',
     },
     library: {
       kicker: 'Library',
@@ -72,12 +79,13 @@ export default {
     offline: {
       kicker: 'Offline Bibles',
       title: 'Download once. Read anywhere.',
-      body: 'Pick Bibles from open repositories, the way a Linux system installs packages, or add your own. Once a Bible is on your phone, it needs no connection.',
+      body: 'Pick the Bibles you want and download them once: from then on they read without any connection, wherever you are. Publish a Bible version and want it in the app? Get in touch with us.',
+      more: { label: 'Contact us', href: 'https://linktr.ee/_tout_est_accompli' },
     },
     styles: {
       kicker: 'Styles',
       title: 'Make it yours.',
-      body: 'Classic, or Crayon: a hand-drawn style with brush titles.',
+      body: 'Two themes to choose from, the clean Classic or the hand-drawn Crayon, and several fonts, so every page reads the way you like.',
     },
     dark: {
       kicker: 'Styles',
@@ -87,12 +95,12 @@ export default {
     daily: {
       kicker: 'Daily verse',
       title: 'A verse for every morning.',
-      body: 'The daily verse waits in the app and arrives as a notification at the time you choose.',
+      body: 'Read the daily verse wherever suits you: in the app, on a home screen widget, or as a notification at the time you choose.',
     },
     widget: {
       kicker: 'Daily verse',
       title: 'On your home screen.',
-      body: 'A home-screen widget keeps the day’s verse in sight.',
+      body: 'Read the daily verse wherever suits you: in the app, on a home screen widget, or as a notification at the time you choose.',
     },
   },
   goto: {
@@ -101,12 +109,6 @@ export default {
     hint: 'A book, a chapter, a verse.',
     noMatch: 'No book matches that yet.',
     opens: 'In the app, this opens the passage.',
-  },
-  private: {
-    title: 'Free. Private. Yours.',
-    body: 'No account, no ads, no analytics, no tracking. Your notes, highlights and bookmarks stay on your phone.',
-    sync: 'Want them on another phone too? Google Drive sync is there if you turn it on, and you can export a backup file anytime.',
-    policy: 'Read the privacy policy',
   },
   download: {
     title: 'Get Bible.',

@@ -4,18 +4,24 @@ import type en from './en';
 const fr: typeof en = {
   lang: 'fr',
   meta: {
-    title: 'Bible · Onglets, accès rapide et surlignage à l’encre, gratuite sur Android',
+    title: 'Bible par Tout est accompli · Bible gratuite pour Android',
     description:
       'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage.',
   },
   nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
   verses: {
-    hero: { before: 'Car Dieu a ', mark: 'tant aimé le monde', after: ' qu’il a donné son Fils unique…', ref: 'Jean 3:16' },
-    lamp: { before: 'Ta parole est une ', mark: 'lampe à mes pieds', after: ', et une lumière sur mon sentier.', ref: 'Psaume 119:105' },
+    coworkers: { before: 'Car nous sommes ', mark: 'ouvriers avec Dieu', after: '.', ref: '1 Corinthiens 3:9' },
+  },
+  about: {
+    title: 'Tout est accompli',
+    body: 'Tout est accompli est un groupe de collaborateurs de Christ, appelés à annoncer l’Évangile, à manifester la puissance du Royaume de Dieu et à équiper les saints pour l’œuvre du ministère, jusqu’à ce qu’ils parviennent à la maturité en Christ.',
+    more: { label: 'Nous rencontrer', href: 'https://linktr.ee/_tout_est_accompli' },
   },
   hero: {
     by: 'par Tout est accompli',
-    lead: 'Gardez chaque passage ouvert dans un onglet, tapez un verset pour y aller tout de suite, et surlignez avec un trait qui ressemble à de l’encre.',
+    title: { before: 'La Bible que vous ', mark: 'aurez envie de lire' },
+    lead: 'Chaque fonctionnalité est pensée pour rendre la lecture et l’étude de la Bible fluides et agréables.',
+    cards: { gotoLabel: 'Accès rapide', goto: 'jh116', gotoHits: ['Jean 11:6', 'Jean 1:16'], data: { title: 'Gardez vos données', local: 'Sur ce téléphone', drive: 'Google Drive' }, study: { highlight: 'Surlignages', note: 'Notes', bookmark: 'Signets' }, tabs: ['Plusieurs', 'onglets'], offline: 'Hors ligne · Sans compte' },
     cta: 'Télécharger pour Android',
     try: "Essayer l'application ici",
     close: 'Fermer',
@@ -52,18 +58,18 @@ const fr: typeof en = {
     },
     highlights: {
       kicker: 'Surlignage',
-      title: 'Un surlignage comme à l’encre.',
-      body: 'Le pinceau passe sur les mots d’un trait doux et irrégulier, dans la couleur choisie depuis un tiroir coulissant. Signets et notes se placent dans la marge.',
+      title: 'Surligner comme sur le papier.',
+      body: 'Marquez les versets qui vous parlent, pour les retrouver. Donnez à chaque thème sa couleur, une pour les promesses, une autre pour la prière, et le fil de votre lecture se voit d’un coup d’œil.',
     },
     parallel: {
       kicker: 'Lecture parallèle',
       title: 'Deux versions côte à côte.',
-      body: 'Un appui long sur un verset le compare dans vos Bibles, puis ouvre l’une d’elles dans un panneau partagé pour lire les deux ensemble.',
+      body: 'Parfois, une autre version parle davantage à votre cœur. Un appui long sur un verset le compare dans vos Bibles, puis ouvre l’une d’elles dans un panneau partagé : les deux défilent ensemble, verset par verset.',
     },
     search: {
       kicker: 'Recherche',
       title: 'Cherchez chaque mot.',
-      body: 'La recherche plein texte se fait sur votre téléphone, dans toutes les Bibles installées.',
+      body: 'Un assistant IA peut aussi retrouver un passage, mais certains moments demandent d’être complètement déconnecté. Nous avons donc conçu une recherche complète qui tourne sur votre téléphone, dans chaque mot de toutes vos Bibles installées.',
     },
     library: {
       kicker: 'Bibliothèque',
@@ -73,12 +79,13 @@ const fr: typeof en = {
     offline: {
       kicker: 'Bibles hors ligne',
       title: 'Téléchargez une fois. Lisez partout.',
-      body: 'Choisissez des Bibles dans des dépôts ouverts, comme un système Linux installe ses paquets, ou ajoutez le vôtre. Une fois sur votre téléphone, une Bible n’a plus besoin de connexion.',
+      body: 'Choisissez les Bibles que vous voulez et téléchargez-les une fois : elles se lisent ensuite sans connexion, où que vous soyez. Vous publiez une version de la Bible et souhaitez la voir dans l’application ? Écrivez-nous.',
+      more: { label: 'Nous contacter', href: 'https://linktr.ee/_tout_est_accompli' },
     },
     styles: {
       kicker: 'Styles',
       title: 'À votre goût.',
-      body: 'Classique, ou Crayon : un style dessiné à la main aux titres au pinceau.',
+      body: 'Deux thèmes au choix, le Classique épuré ou le Crayon dessiné à la main, et plusieurs polices, pour que chaque page se lise comme vous l’aimez.',
     },
     dark: {
       kicker: 'Styles',
@@ -88,12 +95,12 @@ const fr: typeof en = {
     daily: {
       kicker: 'Verset du jour',
       title: 'Un verset chaque matin.',
-      body: 'Le verset du jour vous attend dans l’app et arrive en notification à l’heure choisie.',
+      body: 'Lisez le verset du jour là où ça vous convient : dans l’app, sur un widget d’écran d’accueil, ou en notification à l’heure choisie.',
     },
     widget: {
       kicker: 'Verset du jour',
       title: 'Sur votre écran d’accueil.',
-      body: 'Un widget d’écran d’accueil garde le verset du jour sous vos yeux.',
+      body: 'Lisez le verset du jour là où ça vous convient : dans l’app, sur un widget d’écran d’accueil, ou en notification à l’heure choisie.',
     },
   },
   goto: {
@@ -102,12 +109,6 @@ const fr: typeof en = {
     hint: 'Un livre, un chapitre, un verset.',
     noMatch: 'Aucun livre ne correspond pour l’instant.',
     opens: 'Dans l’app, cela ouvre le passage.',
-  },
-  private: {
-    title: 'Gratuite. Privée. À vous.',
-    body: 'Sans compte, sans pub, sans statistiques, sans pistage. Vos notes, surlignages et signets restent sur votre téléphone.',
-    sync: 'Vous les voulez aussi sur un autre téléphone ? La synchronisation Google Drive est là si vous l’activez, et vous pouvez exporter une sauvegarde à tout moment.',
-    policy: 'Lire la politique de confidentialité (en anglais)',
   },
   download: {
     title: 'Installez Bible.',

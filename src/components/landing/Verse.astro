@@ -4,14 +4,12 @@ import type { Lang } from '../../i18n';
 interface Props {
   verse: { before: string; mark: string; after: string; ref: string };
   lang: Lang;
-  /** `interlude`: the full-bleed verse, set larger. */
-  size?: 'hero' | 'interlude';
 }
 
-const { verse, lang, size = 'hero' } = Astro.props;
+const { verse, lang } = Astro.props;
 ---
 
-<figure class:list={['verse', size === 'interlude' && 'large']}>
+<figure class="verse">
   <blockquote lang={lang}>
     {verse.before}<span class="ink">{verse.mark}</span>{verse.after}
   </blockquote>
@@ -67,12 +65,6 @@ const { verse, lang, size = 'hero' } = Astro.props;
     width: 2.5rem;
     height: 1px;
     background: currentColor;
-  }
-
-  .large blockquote {
-    max-width: 17ch;
-    font-size: clamp(2.6rem, 7vw, 6rem);
-    font-weight: 800;
   }
 
   /* On a dark page the verse is set in paper, with a wine-soft quote mark and a peach reference. */

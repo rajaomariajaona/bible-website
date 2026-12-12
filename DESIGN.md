@@ -1,6 +1,6 @@
 ---
 name: Bible, by Tout est accompli
-description: Landing and legal pages for a free, private Android Bible reader. The landing page is light and editorial, opening on a verse, with numbered feature chapters, three dark wine and ink bands, and a wine 3D phone floating over tinted panels.
+description: Landing and legal pages for a free, private Android Bible reader. The landing page is light and editorial, opening on a verse, with numbered feature chapters, two dark bands, wine and ink, and a wine 3D phone floating over tinted panels.
 colors:
   paper: "#fff9fa"
   blush: "#ffeef2"
@@ -102,13 +102,13 @@ components:
 
 **Creative North Star: "The Phone on the Table"**
 
-The landing page is a bright, warm-white room, after the light product pages of modern fintech apps (seen.com/mobile-app was the reference). The real app is the only object in it. On wide screens the page is a deck of full-screen pages: one wheel notch, key or swipe turns one page, and the next paints in over the last with an ink wipe. A single 3D phone (wine body, rose-gold camera ring) stays on screen over a tinted, round-cornered panel in the right columns, takes a pose authored for each page, wipes its screen to that page's real screenshots, and turns to show its back on the wine privacy page. Copy stays in the left five columns, large and quiet. Where the stage cannot run, the same screenshots sit inline in phone-like frames inside the same panels.
+The landing page is a bright, warm-white room, after the light product pages of modern fintech apps (seen.com/mobile-app was the reference). The real app is the only object in it. On wide screens the page is a deck of full-screen pages: one wheel notch, key or swipe turns one page, and the next paints in over the last with an ink wipe. A single 3D phone (wine body, rose-gold camera ring) stays on screen over a tinted, round-cornered panel in the right columns, takes a pose authored for each page, and wipes its screen to that page's real screenshots. Copy stays in the left five columns, large and quiet. Where the stage cannot run, the same screenshots sit inline in phone-like frames inside the same panels.
 
 Everything comes from the app's own palette and face. Wine and peach from the logo, DM Sans from the app, the brush from the app's highlight tool. Decoration is limited to what the product itself does: highlights painted as ink and soft tinted panels. The legal pages are a separate, plain reading register that follows the system light/dark theme with the app's Classic palette.
 
 **Key Characteristics:**
-- Light landing on paper with a blush hero, cut by three full-bleed dark bands: a wine verse interlude, the wine privacy section and the ink download section. No system dark mode.
-- Editorial "Ink & Scripture" voice: the hero opens on John 3:16 set as display type; Psalm 119:105 fills the interlude. Verses are KJV (EN) and Louis Segond 1910 (FR), both public domain and both in the app.
+- Light landing on paper with a blush hero, cut by two full-bleed dark bands: a wine band presenting Tout est accompli after the daily verse chapter, then the ink download section. No system dark mode.
+- Editorial "Ink & Scripture" voice: a centered hero ("The Bible you want to read", the last words painted by the brush) over the phone rising from the bottom edge (shown whole below 960px), with five small feature cards floating beside it (left: quick go-to, highlights / notes / bookmarks; right: tabs, where data is saved, offline); from 960px they hide when the space is too short, below it they shrink to 70% and overlap the phone's edges; the interlude presents Tout est accompli: their logo in a paper disc, 1 Corinthians 3:9 as a verse, their statement under it and a link to them. Verses are KJV (EN) and Louis Segond 1910 (FR), both public domain and both in the app.
 - Each feature is a numbered chapter: an outlined giant numeral in peach, a wine kicker with a short rule, the heading, and a wine drop cap on the body. Side pages of one chapter share its numeral and panel tint.
 - One filled action color (wine with paper text, pill-shaped); everything else is ink on paper.
 - Big tight grotesque claims in deep wine-black over calm DM Sans reading text.
@@ -153,14 +153,14 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 **Character:** Heavy, tightly tracked grotesque for claims; open, unhurried DM Sans for everything read. Both self-hosted with `@fontsource-variable`.
 
 ### Hierarchy
-- **Verse** (700, clamp(2.3rem, 4.6vw, 3.7rem), 1.04, -0.035em): the hero verse, ink, with a hanging peach quote mark and a wine uppercase reference under a short rule. The interlude verse is 800, clamp(2.6rem, 7vw, 6rem), paper on wine, max 17ch.
-- **Wordmark** (800, clamp(2.75rem, 6vw, 3.5rem), 1): "Bible" (the h1) in wine, under a wine hairline, with the "by" line beside it.
+- **Hero title** (800, clamp(2.6rem, min(6vw, 8.5svh), 4.75rem), 1.02, -0.045em): the h1, centered, ink with the brushed words in wine, under a wine uppercase eyebrow ("Bible · by Tout est accompli").
+- **Verse** (800, clamp(2.3rem, 4.6vw, 3.7rem)): 1 Corinthians 3:9 on the interlude, paper on wine, with a hanging quote mark.
 - **Chapter numeral** (800, clamp(5.5rem, 10vw, 9rem), 0.8; small steps clamp(4rem, 7vw, 6rem)): transparent fill, 1.5px peach stroke (wine-soft on wine), decorative, aria-hidden.
 - **Kicker** (600, 0.8rem, 0.14em tracking, uppercase, wine): the feature name, after a 2.5rem rule.
 - **Drop cap**: first letter of each feature body, Bricolage 800, 3.5em, wine (peach on wine).
 - **Headline** (750, clamp(2.25rem, 5.2vw, 3.75rem), 1.08): headings of big feature steps, balanced wrap. The download heading goes larger and heavier (800, clamp(2.75rem, 7vw, 5rem), -0.04em).
 - **Title** (750, clamp(1.6rem, 3vw, 2.25rem), 1.08): headings of small feature steps.
-- **Lead** (400, clamp(1.2rem, 2.2vw, 1.45rem), 1.5): hero pitch, max 34ch, pretty wrap.
+- **Lead** (400, clamp(1.05rem, 1.6vw, 1.25rem), 1.5): hero pitch, centered, max 40ch, balanced wrap.
 - **Body** (400, 1.15rem, 1.65): step and download copy, max 60ch (44ch in download).
 - **Label** (0.95rem): facts, nav, footer, hints. The go-to label is 0.9rem / 600.
 - Small display accents: brand wordmark and "by" line (1.25rem, 700 / 500), install-steps heading (1.25rem).
@@ -170,11 +170,11 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 
 ## Layout
 
-Fifteen pages in eleven chapters: hero, Tabs, Quick go-to, Highlights, the Psalm interlude, Study (side pages Parallel reading, Search, Library), Offline, Styles (side pages Classic/Crayon, Light or dark), Daily verse (side pages the daily verse, the widget), Privacy, Download (which holds the footer). Every page shows one screenshot. Single column below 960px with 16px gutters (32px from 640px). From 960px, hero and steps become a 12-column grid: copy in columns 1 to 5, the tinted panel in 7 to 12 (stretched to the page's height when the stage runs, holding the inline screenshots otherwise).
+Fourteen pages in ten chapters: hero, Tabs, Quick go-to, Highlights, Study (side pages Parallel reading, Search, Library), Offline, Styles (side pages Classic/Crayon, Light or dark), Daily verse (side pages the daily verse, the widget), the Tout est accompli interlude, Download (which holds the footer). Every feature page shows one screenshot. Single column below 960px with 16px gutters (32px from 640px). The hero is one centered column at every width: copy, then a stage taking the height left, where the phone (1.7× the stage, 30 to 44rem tall) is cut by the page's bottom edge, over faint hairline rings (below 960px the phone shows whole, min(32rem, 125vw) tall); from 960px the 3D phone lands on it. From 960px, steps become a 12-column grid: copy in columns 1 to 5, the tinted panel in 7 to 12 (stretched to the page's height when the stage runs, holding the inline screenshots otherwise).
 
-**The deck** (`deck-on`, any width with motion allowed): every page is fixed, full-viewport, 6rem top and 3rem bottom padding, 5rem on the right for the rail, and scrolls inside itself only if its content overflows (the deck turns once it reaches the edge). On phones (below 960px) each page is a flex column under a 5.25rem top: copy first (numerals hidden), then the phone panel takes the rest of the height (at least 12rem, 10rem for the hero's phone) and the whole phone scales to fit it. Without the deck (reduced motion) the same pages scroll normally with `scroll-snap-type: y mandatory`, each at least the viewport under the 4.75rem sticky header. Copy columns cap at 30rem; the download block caps at 34rem, then 41.6% (the 5/12 column) on wide screens. Spacing inside copy stacks is gap 1.25 to 1.5rem.
+**The deck** (`deck-on`, from 960px with motion allowed): every page is fixed, full-viewport, 6rem top and 3rem bottom padding, 5rem on the right for the rail, and scrolls inside itself only if its content overflows (the deck turns once it reaches the edge). Below 960px there is no deck and no snap: the pages scroll as one plain page with inline screenshots; side pages show one at a time in the same spot, and only their arrows and marks turn them (scrolling never does). Wide screens without the deck (reduced motion) scroll with `scroll-snap-type: y mandatory`, each page at least the viewport under the 4.75rem sticky header. Copy columns cap at 30rem; the download block caps at 34rem, then 41.6% (the 5/12 column) on wide screens. Spacing inside copy stacks is gap 1.25 to 1.5rem.
 
-An inline head script sets the gates before paint: `deck-on` when `prefers-reduced-motion` is `no-preference`, `gl-ok` when WebGL2 exists, and `stage-on` when the 3D phone should show: the visitor's saved choice, else on from 960px and off below. Without the stage, inline screenshot frames show inside the panels, in a horizontal snap row when a section has several.
+An inline head script sets the gates before paint: all three only from 960px (crossing it reloads the page): `deck-on` when `prefers-reduced-motion` is `no-preference`, `gl-ok` when WebGL2 exists, and `stage-on` unless the visitor switched the 3D phone off. Without the stage, inline screenshot frames show inside the panels, in a horizontal snap row when a section has several.
 
 ## Elevation & Depth
 
@@ -229,7 +229,7 @@ A column of 44px-wide buttons at the right edge, vertically centered, one per ch
 The field types sample references on its own (a verse, a chapter, a book, a chapter past the end), holds each with its suggestions, erases it and moves on, only while its page is on screen. Its suggestions are not announced during the demo. Focusing the field stops the demo for good and clears it. Under reduced motion it shows one filled sample instead.
 
 ### Inline Phone Mockup
-Each real screenshot captured on the same 3D phone, straight on (`pnpm mockups`), shown inside its tinted panel with a wine drop shadow (`drop-shadow(0 24px 28px)`, wine 28%) on the phone's outline. A shot without a capture falls back to the phone-like frame (paper fill, hairline border, 7px padding). Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
+Each real screenshot laid in the screen of the 3D phone captured empty and straight on (`phone-skin.webp`, from `pnpm mockups`), with the camera pill drawn over it, shown inside its tinted panel with a wine drop shadow (`drop-shadow(0 24px 28px)`, wine 28%) on the phone's outline. Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
 
 ### Install Steps and QR
 Numbered list with wine Bricolage numerals in a 2rem column. A QR code to the APK on a paper plate with a hairline border shows only from 960px.
