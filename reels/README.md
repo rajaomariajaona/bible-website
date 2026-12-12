@@ -37,7 +37,11 @@ Built in EffectCraft from manual screen captures of the real app, with an AI-gen
 - Fonts: Bricolage Grotesque (display: hooks, titles), DM Sans (captions, small text). Both are free (Google Fonts / Fontsource); install them locally for EffectCraft.
 - Logo: `public/logo.svg`.
 - Name: "Bible", shown as "Bible, by Tout est accompli".
-- Phone frame (optional): `src/assets/mockups/phone-skin.webp`, the same phone as the site. Put the capture in its screen, or run the capture full-bleed. Pick one per series and stick to it.
+- Phone mockup: use the site's phone in every reel, never full-bleed, so the reels look like the site. Both files are copied in `assets/`:
+  - `assets/phone-skin.webp` (778 × 1622): the phone straight on, with a transparent screen hole. **Use this one in EffectCraft.** Put the capture on a layer under the skin, in the screen hole: insets top 2.28%, left 5.4%, width 88.69%, height 95.44%, corners rounded about 9% / 4%. Then draw the camera pill on top: an ink (`#230008`) rounded rectangle at left 36.89%, top 3.64%, width 25.71%, height 3.39%. These are the values the site uses (`Shot.astro`).
+  - For depth, make the skin and the capture one pre-composition and give it a 3D layer with a slight tilt (Y rotation of a few degrees), like the site's 3D phone.
+  - `assets/phone.glb`: the 3D model behind the site's WebGL phone (wine body, rose-gold camera ring, lighting baked into one texture; its screen material is named `Screen`). EffectCraft 0.26 has no glTF import, so use it only to render a real 3D shot in Blender, with the capture on the `Screen` material.
+  - The skin is 1622 px tall: keep the phone at most about that height in the 1920 px frame, or it softens.
 - Pain look: ink background `#230008`, muted, slightly desaturated, fast cuts.
 - Payoff look: paper background `#FFF9FA`, calm, the real app.
 - The turn: an ink-wipe / brush mask from ink to paper (echoes the site's page turns and the highlight brush).
@@ -80,16 +84,16 @@ Built in EffectCraft from manual screen captures of the real app, with an AI-gen
 scrcpy --no-audio --max-fps=60 --video-bit-rate=16M --record=tabs-01.mp4
 ```
 
-- Record each shot as its own short clip (file names in the shot lists below). Timing is decided in the edit, not on the phone.
+- Record either one long take with a 2 s pause between beats (the pauses are the cut points), or one short clip per shot. Timing is decided in the edit, not on the phone.
 - Move slowly and deliberately: pause about 0.5 s before and after each tap.
 - Do each shot 3 times and keep the best take.
-- The phone records at its own ratio (often 20:9). In EffectCraft, either crop it to 9:16 full-bleed or put it in the phone frame.
+- The phone records at its own ratio (often 20:9). In EffectCraft it goes in the phone mockup's screen hole (see Brand kit): scale it to fill the hole and crop the overflow.
 
 ## Voiceover
 
 - Generated with your own AI voice. Use one voice for the whole series: warm, calm, not salesy.
 - About 2.5 words per second. The scripts below fit their timings at that pace.
-- Export each line as a separate file (`tabs-vo-01.wav`, …), so lines can move in the edit.
+- Generate the whole script as one file (`tabs-vo.wav`, …) and cut it at the gaps between sentences in the edit.
 - Music: one soft, royalty-free track under all reels, ducked under the voice (about −18 dB under speech).
 - Mix the voice to about −14 LUFS for social.
 
