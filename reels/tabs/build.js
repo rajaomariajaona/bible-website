@@ -65,7 +65,12 @@ var comp = item('Tabs reel');
 comp.duration = DUR;
 comp.bgColor = PAPER;
 var audio = comp.layer('audio1.flac');
-audio.property('Audio').property('Audio Levels').setValue([7, 7]); // +7 dB lands the mix at about -14 LUFS (measured on the export)
+audio.property('Audio').property('Audio Levels').setValue([0, 0]);
+// The voice is quiet (-24 LUFS) but peaky: compress it, add the +7 dB as makeup gain, and limit it at -1.5 dB,
+// render.sh then masters the export to -14 LUFS, -1.5 dBTP.
+var comp_ = audio.property('Effects').addProperty('ec.audio.compressor');
+comp_.property('Threshold (dB)').setValue(-26); comp_.property('Ratio (x:1)').setValue(4); comp_.property('Knee (dB)').setValue(8);
+comp_.property('Attack (ms)').setValue(3); comp_.property('Makeup Gain (dB)').setValue(8); comp_.property('Output Limit (dB)').setValue(-2);
 var logo = comp.layer('Logo');
 
 // ---- Phone: a reel-only copy of Phone 3D, so the model can move without touching the generic comp
@@ -292,31 +297,31 @@ function sfx(file, t, db) {
   l.property('Audio').property('Audio Levels').setValue([db, db]);
 }
 // One tick on the first line only: more ticks under the voice clashed with the flips and the badge pop.
-sfx('tick.wav', 0.0, -14);
+sfx('tick.wav', 0.0, -11);
 var si;
-for (si = 0; si < flips.length; si++) sfx('page-flip.wav', flips[si] - 0.12, -12); // the card flips
-sfx('pop.wav', 2.05, -14);         // "Back to the top" badge
-sfx('whoosh.wav', 4.35, -8);       // ink wipe
-sfx('pop.wav', 4.95, -14);         // "had tabs?"
-sfx('marker.wav', 5.25, -14);      // highlight stroke
-sfx('whoosh.wav', 6.3, -10);       // phone swings in
-sfx('pop.wav', 6.95, -16); sfx('pop.wav', 8.4, -16); sfx('pop.wav', 10.05, -16); // tab chips
-sfx('tap.wav', 8.27, -10); sfx('tap.wav', 9.99, -10);   // + taps (new tab)
-sfx('whoosh.wav', 12.25, -12);     // zoom onto the tab strip
-sfx('tap.wav', 13.21, -10); sfx('tap.wav', 14.41, -10); // the arrow's clicks (Ps 23, then Gen 1)
-sfx('whoosh.wav', 14.95, -14);     // zoom out
-sfx('whoosh.wav', 18.7, -12);      // phone drops away
-sfx('pop.wav', 19.0, -10);        // logo
-for (si = 0; si < ft.length; si++) sfx('pop.wav', ft[si], -16); // facts
-sfx('chime.wav', 22.1, -14);       // download call to action
+for (si = 0; si < flips.length; si++) sfx('page-flip.wav', flips[si] - 0.12, -9); // the card flips
+sfx('pop.wav', 2.05, -11);         // "Back to the top" badge
+sfx('whoosh.wav', 4.35, -5);       // ink wipe
+sfx('pop.wav', 4.95, -11);         // "had tabs?"
+sfx('marker.wav', 5.25, -11);      // highlight stroke
+sfx('whoosh.wav', 6.3, -7);       // phone swings in
+sfx('pop.wav', 6.95, -13); sfx('pop.wav', 8.4, -13); sfx('pop.wav', 10.05, -13); // tab chips
+sfx('tap.wav', 8.27, -7); sfx('tap.wav', 9.99, -7);   // + taps (new tab)
+sfx('whoosh.wav', 12.25, -9);     // zoom onto the tab strip
+sfx('tap.wav', 13.21, -7); sfx('tap.wav', 14.41, -7); // the arrow's clicks (Ps 23, then Gen 1)
+sfx('whoosh.wav', 14.95, -11);     // zoom out
+sfx('whoosh.wav', 18.7, -9);      // phone drops away
+sfx('pop.wav', 19.0, -7);        // logo
+for (si = 0; si < ft.length; si++) sfx('pop.wav', ft[si], -13); // facts
+sfx('chime.wav', 22.1, -11);       // download call to action
 
-// ---- Music bed (assets/music). The track is at -15.8 LUFS: -10 dB in the gaps, -16 dB under the voice.
+// ---- Music bed (assets/music). The track is at -15.8 LUFS: -7 dB in the gaps, -13 dB under the voice.
 var music = item('atlasaudio-background-music-630757.mp3');
 if (music) {
   var ml = comp.layers.add(music); ml.name = 'Music'; ml.startTime = 0; ml.outPoint = DUR;
   var lv = ml.property('Audio').property('Audio Levels');
   // speech segments of audio1.flac; the music only comes back up in gaps of 0.8 s or more
-  var speech = [[0, 14.34], [15.27, 23.62], [24.67, 26.06]], UNDER = -16, GAP = -10, R = 0.25;
+  var speech = [[0, 14.34], [15.27, 23.62], [24.67, 26.06]], UNDER = -13, GAP = -7, R = 0.25;
   lv.setValueAtTime(0, [-40, -40]); lv.setValueAtTime(0.5, [UNDER, UNDER]);
   for (var sp = 0; sp < speech.length; sp++) {
     if (sp > 0) lv.setValueAtTime(speech[sp][0], [UNDER, UNDER]);            // back under as the voice starts
