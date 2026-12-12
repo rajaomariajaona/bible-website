@@ -39,6 +39,11 @@ const pose = c.length > 1 ? `side-${j}` : (s.pose ?? (i % 2 === 0 ? 'feature' : 
       <span class="ink">{text.title}</span>
     </h2>
     <p>{text.body}</p>
+    {'more' in text && (
+      <p>
+        <a class="more" href={text.more.href} rel="noopener">{text.more.label}</a>
+      </p>
+    )}
     {s.demo && <GotoDemo lang={lang} />}
     {c.length > 1 && <SideNav lang={lang} chapter={c} index={j} />}
   </div>

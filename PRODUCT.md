@@ -26,7 +26,7 @@ Bible is a free Android Bible reader published by Tout est accompli. This site p
 
 ## Capabilities and Constraints
 Shipped features, from the app's CHANGELOG:
-- Reading: tabs, Quick go-to, and parallel reading (a compared verse opens a second version in a split panel).
+- Reading: tabs, Quick go-to, and parallel reading (a compared verse opens a second version in a split panel; both scroll together, verse by verse).
 - Search: full-text search.
 - Study: highlight brush, bookmarks with colors, notes, and a Library that gathers them.
 - Daily verse: a page, a notification and a home-screen widget.

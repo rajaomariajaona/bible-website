@@ -52,18 +52,18 @@ export default {
     },
     highlights: {
       kicker: 'Highlights',
-      title: 'Highlights that look like ink.',
-      body: 'The brush paints over the words with a soft, uneven stroke, in the colour you pick from a sliding drawer. Bookmarks and notes sit right in the margin.',
+      title: 'Highlights, like on paper.',
+      body: 'Mark the verses that speak to you, so you can find them again. Give each theme its own colour, one for promises, another for prayer, and the threads of your reading show at a glance.',
     },
     parallel: {
       kicker: 'Parallel reading',
       title: 'Read two versions side by side.',
-      body: 'Long-press a verse to compare it across your Bibles, then open one in a split panel and read both together.',
+      body: 'Sometimes another version speaks more to your heart. Long-press a verse to compare it across your Bibles, then open one in a split panel: both scroll together, verse by verse.',
     },
     search: {
       kicker: 'Search',
       title: 'Search every word.',
-      body: 'Full-text search runs on your phone, across every Bible you have installed.',
+      body: 'An AI assistant can find a passage too, but some moments call for being fully offline. So we built a complete search that runs on your phone, across every word of every Bible you have installed.',
     },
     library: {
       kicker: 'Library',
@@ -73,12 +73,13 @@ export default {
     offline: {
       kicker: 'Offline Bibles',
       title: 'Download once. Read anywhere.',
-      body: 'Pick Bibles from open repositories, the way a Linux system installs packages, or add your own. Once a Bible is on your phone, it needs no connection.',
+      body: 'Pick the Bibles you want and download them once: from then on they read without any connection, wherever you are. Publish a Bible version and want it in the app? Get in touch with us.',
+      more: { label: 'Contact us', href: 'https://linktr.ee/_tout_est_accompli' },
     },
     styles: {
       kicker: 'Styles',
       title: 'Make it yours.',
-      body: 'Classic, or Crayon: a hand-drawn style with brush titles.',
+      body: 'Two themes to choose from, the clean Classic or the hand-drawn Crayon, and several fonts, so every page reads the way you like.',
     },
     dark: {
       kicker: 'Styles',
@@ -88,12 +89,12 @@ export default {
     daily: {
       kicker: 'Daily verse',
       title: 'A verse for every morning.',
-      body: 'The daily verse waits in the app and arrives as a notification at the time you choose.',
+      body: 'Read the daily verse wherever suits you: in the app, on a home screen widget, or as a notification at the time you choose.',
     },
     widget: {
       kicker: 'Daily verse',
       title: 'On your home screen.',
-      body: 'A home-screen widget keeps the day’s verse in sight.',
+      body: 'Read the daily verse wherever suits you: in the app, on a home screen widget, or as a notification at the time you choose.',
     },
   },
   goto: {
