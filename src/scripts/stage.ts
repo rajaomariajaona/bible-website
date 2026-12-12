@@ -231,8 +231,8 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
   const target = (el: HTMLElement | null) => {
     const p = POSES[el?.dataset.pose ?? ''] ?? POSES.hero;
     if (view.w < 960 || p.inline) {
-      // The inline mockup is this phone captured straight on, edge to edge: match its box.
-      const r = el?.querySelector('.shot-inline img')?.getBoundingClientRect();
+      // The inline phone is this phone captured straight on, edge to edge: match its box.
+      const r = el?.querySelector('.shot-inline .skin')?.getBoundingClientRect();
       const k = view.visH / view.h; // scene units per CSS pixel on the phone's plane
       if (!r?.height) return { x: 0, y: 0, scale: base.scale, ry: p.ry * 0.4, rx: 0.04, flip: 0, lift: POSES.away.lift! };
       return {

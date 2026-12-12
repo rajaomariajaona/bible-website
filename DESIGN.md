@@ -229,7 +229,7 @@ A column of 44px-wide buttons at the right edge, vertically centered, one per ch
 The field types sample references on its own (a verse, a chapter, a book, a chapter past the end), holds each with its suggestions, erases it and moves on, only while its page is on screen. Its suggestions are not announced during the demo. Focusing the field stops the demo for good and clears it. Under reduced motion it shows one filled sample instead.
 
 ### Inline Phone Mockup
-Each real screenshot captured on the same 3D phone, straight on (`pnpm mockups`), shown inside its tinted panel with a wine drop shadow (`drop-shadow(0 24px 28px)`, wine 28%) on the phone's outline. A shot without a capture falls back to the phone-like frame (paper fill, hairline border, 7px padding). Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
+Each real screenshot laid in the screen of the 3D phone captured empty and straight on (`phone-skin.webp`, from `pnpm mockups`), with the camera pill drawn over it, shown inside its tinted panel with a wine drop shadow (`drop-shadow(0 24px 28px)`, wine 28%) on the phone's outline. Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
 
 ### Install Steps and QR
 Numbered list with wine Bricolage numerals in a 2rem column. A QR code to the APK on a paper plate with a hairline border shows only from 960px.

@@ -1,5 +1,6 @@
-// Renders every screenshot on the 3D phone, straight on, into src/assets/mockups/<name>.webp.
-// Run after new screenshots: `pnpm mockups`. Needs a Chromium: Playwright's own
+// Renders the 3D phone with an empty screen, straight on, into src/assets/mockups/phone-skin.webp.
+// The inline phones (Shot.astro) and the live demo (DemoApp.astro) lay their screens in it.
+// Run only when the phone model changes: `pnpm mockups`. Needs a Chromium: Playwright's own
 // (`pnpm dlx playwright install chromium`) or one named by CHROME=/path/to/chrome.
 import { spawn } from 'node:child_process';
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -33,7 +34,7 @@ try {
   const shots: Record<string, string> = await page.evaluate(() => (window as any).capture());
   await browser.close();
 
-  if (!Object.keys(shots).length) throw new Error('no screenshots captured');
+  if (!shots['phone-skin']) throw new Error('no phone skin captured');
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
   for (const [name, data] of Object.entries(shots)) {
