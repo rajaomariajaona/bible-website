@@ -31,8 +31,9 @@ const phone = mock(lang, name);
     visibility: hidden;
   }
 
+  /* The hero's phone keeps its place at every width: the 3D phone lands on it there too. */
   @media (min-width: 960px) {
-    :global(.stage-on) .shot-inline {
+    :global(.stage-on) :global(.step) .shot-inline {
       display: none;
     }
   }
@@ -86,24 +87,11 @@ const phone = mock(lang, name);
     }
   }
 
-  @media (min-width: 960px) {
-    :global(.hero) .shot-inline {
-      grid-column: 7 / span 6;
-      justify-self: center;
-    }
-  }
-
   :global(.deck-on) .shot-inline {
     animation: none;
   }
 
   @media (max-width: 959px) {
-    :global(.deck-on) :global(.hero) .shot-inline {
-      flex: 1 1 0;
-      min-height: 10rem;
-      align-self: center;
-    }
-
     :global(.deck-on) .shot-inline,
     :global(.deck-on) .shot-inline img {
       width: auto;

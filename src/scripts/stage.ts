@@ -28,9 +28,11 @@ const PHONE_H = 1.68;
 /**
  * Where the phone stands on each page (`data-pose`), relative to its place over the right panel:
  * x and s scale that place and size, ry/rx turn it, flip shows its back, lift moves it off screen.
+ * inline: it lands on the page's inline phone at every width, as it does on narrow screens.
  */
-const POSES: Record<string, { x?: number; s?: number; ry: number; rx?: number; flip?: number; lift?: number }> = {
-  hero: { ry: -0.22 },
+type Pose = { x?: number; s?: number; ry: number; rx?: number; flip?: number; lift?: number; inline?: boolean };
+const POSES: Record<string, Pose> = {
+  hero: { ry: -0.12, inline: true },
   feature: { ry: -0.32 },
   'feature-alt': { ry: 0.2 },
   goto: { x: 0.96, s: 1.1, ry: -0.05, rx: 0.02 },
@@ -228,7 +230,7 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
   let page: HTMLElement | null = document.querySelector<HTMLElement>('[data-page].is-active');
   const target = (el: HTMLElement | null) => {
     const p = POSES[el?.dataset.pose ?? ''] ?? POSES.hero;
-    if (view.w < 960) {
+    if (view.w < 960 || p.inline) {
       // The inline mockup is this phone captured straight on, edge to edge: match its box.
       const r = el?.querySelector('.shot-inline img')?.getBoundingClientRect();
       const k = view.visH / view.h; // scene units per CSS pixel on the phone's plane
@@ -237,7 +239,7 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
         x: (r.left + r.width / 2 - view.w / 2) * k,
         y: (view.h / 2 - (r.top + r.height / 2)) * k,
         scale: (r.height * k) / PHONE_H,
-        ry: p.ry * 0.4,
+        ry: view.w < 960 ? p.ry * 0.4 : p.ry,
         rx: 0.04,
         flip: 0,
         lift: 0,
@@ -273,7 +275,7 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
 
   // Narrow: copy that changes height (the go-to demo typing) moves the phone's spot; follow it.
   const ro = new ResizeObserver(() => {
-    if (view.w >= 960) return;
+    if (view.w >= 960 && !POSES[page?.dataset.pose ?? '']?.inline) return;
     const { x, y, scale } = target(page);
     gsap.to(pose, { x, y, scale, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
   });

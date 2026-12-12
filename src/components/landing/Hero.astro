@@ -4,7 +4,6 @@ import { APK } from './data';
 import DemoApp from '../DemoApp.astro';
 import DownloadButton from './DownloadButton.astro';
 import Shot from './Shot.astro';
-import Verse from './Verse.astro';
 
 interface Props {
   lang: Lang;
@@ -14,23 +13,80 @@ const { lang } = Astro.props;
 const t = copy(lang);
 ---
 
-<section class="page hero grid px-4 sm:px-8" id="top" data-page data-chapter="top" data-pose="hero" data-ground="light" data-shots="reader">
-  <div class="hero-copy flex flex-col gap-6">
-    <Verse verse={t.verses.hero} lang={lang} />
-    <div class="title-row flex flex-wrap items-baseline gap-x-4 gap-y-1">
-      <h1>Bible</h1>
-      <p class="by">{t.hero.by}</p>
-    </div>
+<section class="page hero flex flex-col items-center px-4 sm:px-8" id="top" data-page data-chapter="top" data-pose="hero" data-ground="light" data-shots="reader">
+  <div class="hero-copy flex flex-col items-center gap-5">
+    <p class="eyebrow">Bible · {t.hero.by}</p>
+    <h1>{t.hero.title.before}<span class="ink">{t.hero.title.mark}</span></h1>
     <p class="lead">{t.hero.lead}</p>
-    <div class="flex flex-wrap items-center gap-4">
+    <div class="flex flex-wrap items-center justify-center gap-3">
       <DownloadButton href={APK} label={t.hero.cta} />
       <button class="try" type="button" data-try>{t.hero.try}</button>
     </div>
-    <ul class="facts flex flex-wrap gap-x-5 gap-y-2" role="list">
+    <ul class="facts flex flex-wrap justify-center gap-x-5 gap-y-2" role="list">
       {t.hero.facts.map((f) => <li>{f}</li>)}
     </ul>
   </div>
-  <Shot lang={lang} name="reader" alt={t.alt.reader} sizes="(min-width: 640px) 320px, 70vw" loading="eager" />
+  <div class="hero-stage flex justify-center">
+    <Shot lang={lang} name="reader" alt={t.alt.reader} sizes="(min-width: 640px) 360px, 70vw" loading="eager" />
+    <!-- Decorative: each card echoes a feature the copy already names. -->
+    <div class="float-card goto flex flex-col gap-2 p-2" aria-hidden="true">
+      <span class="goto-label px-2 pt-1">{t.hero.cards.gotoLabel}</span>
+      <span class="goto-box flex flex-col">
+        <span class="field flex items-center gap-2 px-3 py-2">
+          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+          <span class="typed">{t.hero.cards.goto}</span>
+        </span>
+        {
+          t.hero.cards.gotoHits.map((hit, i) => (
+            <span class:list={['hit flex items-center justify-between gap-4 px-3 py-2', i === 0 && 'best']}>
+              {hit}
+              {i === 0 && <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>}
+            </span>
+          ))
+        }
+      </span>
+    </div>
+    <div class="float-card data flex flex-col gap-2 p-2" aria-hidden="true">
+      <span class="data-title px-2 pt-1">{t.hero.cards.data.title}</span>
+      <span class="place flex items-center gap-2 px-3 py-2">
+        <svg viewBox="0 0 24 24" width="16" height="16"><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></svg>
+        {t.hero.cards.data.local}
+      </span>
+      <span class="place flex items-center gap-2 px-3 py-2">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18Z" /></svg>
+        {t.hero.cards.data.drive}
+      </span>
+    </div>
+    <div class="float-card tabs flex items-center gap-1 p-2" aria-hidden="true">
+      {
+        t.hero.cards.tabs.map((tab, i) => (
+          <span class:list={['tab flex items-center gap-2 px-3 py-1', i === 0 && 'on']}>
+            {tab}
+            <svg viewBox="0 0 24 24" width="12" height="12"><path d="M7 7l10 10M17 7 7 17" /></svg>
+          </span>
+        ))
+      }
+      <svg class="add" viewBox="0 0 24 24" width="16" height="16"><path d="M12 5v14M5 12h14" /></svg>
+    </div>
+    <div class="float-card swatches flex gap-2 p-2" aria-hidden="true">
+      <span class="tool flex flex-col items-center gap-1 px-3 py-2">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="m14 4 6 6-8 8H6v-6z" /><path d="M4 21h16" /></svg>
+        {t.hero.cards.study.highlight}
+      </span>
+      <span class="tool flex flex-col items-center gap-1 px-3 py-2">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 3h9l4 4v14H6z" /><path d="M9 11h7M9 15h5" /></svg>
+        {t.hero.cards.study.note}
+      </span>
+      <span class="tool flex flex-col items-center gap-1 px-3 py-2">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 3h10v18l-5-4-5 4z" /></svg>
+        {t.hero.cards.study.bookmark}
+      </span>
+    </div>
+    <div class="float-card offline flex items-center gap-2 px-4 py-2" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12.5 9 17.5 20 6.5" /></svg>
+      {t.hero.cards.offline}
+    </div>
+  </div>
 </section>
 
 <dialog class="try-dialog" data-try-dialog aria-labelledby="try-title">
@@ -247,48 +303,51 @@ const t = copy(lang);
     }
   }
 
-  /* Hero: copy on the left 5 of 12 columns; on wide screens the 3D phone owns the rest. */
+  /* Hero: one centered stack, the phone rising from the bottom edge with feature cards around it. */
   .hero {
     background: var(--blush);
     min-height: calc(100svh - 4.5rem);
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: 3rem;
     padding-top: 4vh;
-    padding-bottom: 8vh;
+    padding-bottom: 0;
+    text-align: center;
   }
 
-  .title-row {
-    padding-top: 1.5rem;
-    border-top: 1px solid color-mix(in srgb, var(--wine) 25%, transparent);
+  .hero-copy {
+    max-width: 46rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
   }
 
   h1 {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 6vw, 3.5rem);
+    font-size: clamp(2.6rem, min(6vw, 8.5svh), 4.75rem);
     font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
     margin: 0;
-    color: var(--wine);
+    color: var(--ink);
+    text-wrap: balance;
     font-variation-settings: 'opsz' 96;
   }
 
-  .by {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--ink-muted);
+  h1 .ink {
+    color: var(--wine);
   }
 
   .lead {
     margin: 0;
-    max-width: 38ch;
-    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    max-width: 40ch;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
     line-height: 1.5;
     color: var(--ink-muted);
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   .facts {
@@ -296,7 +355,7 @@ const t = copy(lang);
     padding: 0;
     list-style: none;
     color: var(--ink-muted);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 
   .facts li {
@@ -314,13 +373,235 @@ const t = copy(lang);
     background: var(--terracotta);
   }
 
-  @media (min-width: 960px) {
-    .hero {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* The stage takes the height left; the phone is half again as tall, so the page edge cuts it.
+     Hairline rings behind it, like a faint globe. */
+  .hero-stage {
+    position: relative;
+    flex: 1 1 0;
+    width: 100%;
+    max-width: 72rem;
+    min-height: 14rem;
+    margin-top: 2rem;
+    padding-top: 0.5rem;
+    container-type: size;
+    overflow: clip;
+    /* Phone height: 1.7× the stage (within bounds), so about half of it shows. Phone width is 0.48 of it (778 × 1622). */
+    --ph: clamp(30rem, 170cqh, 44rem);
+  }
+
+  .hero-stage::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 12cqh;
+    width: 150cqh;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 calc(18% - 1px), var(--hairline) calc(18% - 1px) 18%);
+    mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+    z-index: -1;
+  }
+
+  .hero .hero-stage :global(.shot-inline) {
+    width: auto;
+    height: var(--ph);
+    align-self: flex-start;
+  }
+
+  .hero .hero-stage :global(.shot-inline img) {
+    width: auto;
+    height: 100%;
+  }
+
+  /* Cards sit off the phone's edges, half a phone width (0.24 × --ph) from the center and more. */
+  .float-card {
+    position: absolute;
+    z-index: 3;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--wine) 40%, transparent);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .float-card svg {
+    fill: none;
+    stroke: var(--wine);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Left: go-to over the study tools. Right: tabs, data, then the offline badge, stepping down. */
+  .goto {
+    top: 4%;
+    right: calc(50% + var(--ph) * 0.27);
+    min-width: 13rem;
+    rotate: -3deg;
+  }
+
+  .goto-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+  }
+
+  /* The field and its suggestion are one block, as in the app. */
+  .goto-box {
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .field {
+    background: var(--paper);
+    font-weight: 500;
+  }
+
+  /* A caret after the typed text. */
+  .typed::after {
+    content: '';
+    display: inline-block;
+    width: 1.5px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: var(--wine);
+  }
+
+  /* Suggestions as the engine returns them for the typed text; the first is the one Enter opens. */
+  .hit {
+    border-top: 1px solid var(--hairline);
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .hit.best {
+    background: var(--blush);
+    color: var(--wine);
+    font-weight: 700;
+  }
+
+  .data {
+    top: 26%;
+    left: calc(50% + var(--ph) * 0.29);
+    rotate: 2deg;
+  }
+
+  .data-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+  }
+
+  .place {
+    border-radius: 10px;
+    background: var(--blush);
+    color: var(--wine);
+  }
+
+  /* Like the app's tab strip: the open tab filled, each with its close mark, then a +. */
+  .tabs {
+    top: 4%;
+    left: calc(50% + var(--ph) * 0.27);
+    rotate: 3deg;
+    border-radius: 14px;
+  }
+
+  .tab {
+    border-radius: 9px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .tab.on {
+    background: var(--blush);
+    color: var(--wine);
+    font-weight: 700;
+  }
+
+  .tab svg,
+  .tabs .add {
+    stroke: currentColor;
+    stroke-width: 2.4;
+  }
+
+  .tabs .add {
+    margin: 0 0.4rem;
+    color: var(--ink-muted);
+  }
+
+  .swatches {
+    top: 64%;
+    right: calc(50% + var(--ph) * 0.29);
+    rotate: -2deg;
+  }
+
+  /* Three study tools, one tile each, none above the others. */
+  .tool {
+    min-width: 5rem;
+    border-radius: 10px;
+    background: var(--blush);
+    color: var(--wine);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 1199px) {
+    .tool {
+      min-width: 0;
+      padding-inline: 0.6rem;
+    }
+  }
+
+  .offline {
+    top: 76%;
+    left: calc(50% + var(--ph) * 0.29);
+    rotate: -2deg;
+    border-radius: 999px;
+    color: var(--wine);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .float-card {
+      animation: drift 7s ease-in-out infinite alternate;
     }
 
-    .hero-copy {
-      grid-column: 1 / span 6;
+    .data,
+    .offline {
+      animation-delay: -3.5s;
+    }
+  }
+
+  @keyframes drift {
+    to {
+      translate: 0 -0.6rem;
+    }
+  }
+
+  /* A short stage (low screens, two-line titles) has no room for them either. */
+  @container (max-height: 17rem) {
+    .float-card {
+      display: none;
+    }
+  }
+
+  /* Below 960px the phone needs the width: no cards. */
+  @media (max-width: 959px) {
+    .float-card {
+      display: none;
+    }
+
+    .hero-stage {
+      margin-top: 1.5rem;
     }
   }
 

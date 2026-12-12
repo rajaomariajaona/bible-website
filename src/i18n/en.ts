@@ -9,12 +9,13 @@ export default {
   nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/', phone3d: '3D phone' },
   // Scripture set as display type. KJV and Louis Segond 1910, both public domain and both in the app.
   verses: {
-    hero: { before: 'For God ', mark: 'so loved the world', after: ', that he gave his only begotten Son…', ref: 'John 3:16' },
     lamp: { before: 'Thy word is a ', mark: 'lamp unto my feet', after: ', and a light unto my path.', ref: 'Psalm 119:105' },
   },
   hero: {
     by: 'by Tout est accompli',
-    lead: 'Keep every passage open in tabs, type any verse to jump straight to it, and paint highlights that look like ink.',
+    title: { before: 'The Bible you ', mark: 'want to read' },
+    lead: 'Every feature is designed to make reading and studying the Bible smooth and enjoyable.',
+    cards: { gotoLabel: 'Quick go-to', goto: 'jh116', gotoHits: ['John 11:6', 'John 1:16'], data: { title: 'Save your data', local: 'On this phone', drive: 'Google Drive' }, study: { highlight: 'Highlights', note: 'Notes', bookmark: 'Bookmarks' }, tabs: ['Multiple', 'tabs'], offline: 'Reads offline · No account' },
     cta: 'Download for Android',
     try: 'Try the app here',
     close: 'Close',

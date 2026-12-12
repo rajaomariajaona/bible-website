@@ -108,7 +108,7 @@ Everything comes from the app's own palette and face. Wine and peach from the lo
 
 **Key Characteristics:**
 - Light landing on paper with a blush hero, cut by three full-bleed dark bands: a wine verse interlude, the wine privacy section and the ink download section. No system dark mode.
-- Editorial "Ink & Scripture" voice: the hero opens on John 3:16 set as display type; Psalm 119:105 fills the interlude. Verses are KJV (EN) and Louis Segond 1910 (FR), both public domain and both in the app.
+- Editorial "Ink & Scripture" voice: a centered hero ("The Bible you want to read", the last words painted by the brush) over the phone rising from the bottom edge, with five small feature cards floating beside it from 960px (left: quick go-to, highlights / notes / bookmarks; right: tabs, where data is saved, offline), hidden when the space is too short; Psalm 119:105 fills the interlude. Verses are KJV (EN) and Louis Segond 1910 (FR), both public domain and both in the app.
 - Each feature is a numbered chapter: an outlined giant numeral in peach, a wine kicker with a short rule, the heading, and a wine drop cap on the body. Side pages of one chapter share its numeral and panel tint.
 - One filled action color (wine with paper text, pill-shaped); everything else is ink on paper.
 - Big tight grotesque claims in deep wine-black over calm DM Sans reading text.
@@ -153,14 +153,14 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 **Character:** Heavy, tightly tracked grotesque for claims; open, unhurried DM Sans for everything read. Both self-hosted with `@fontsource-variable`.
 
 ### Hierarchy
-- **Verse** (700, clamp(2.3rem, 4.6vw, 3.7rem), 1.04, -0.035em): the hero verse, ink, with a hanging peach quote mark and a wine uppercase reference under a short rule. The interlude verse is 800, clamp(2.6rem, 7vw, 6rem), paper on wine, max 17ch.
-- **Wordmark** (800, clamp(2.75rem, 6vw, 3.5rem), 1): "Bible" (the h1) in wine, under a wine hairline, with the "by" line beside it.
+- **Hero title** (800, clamp(2.6rem, min(6vw, 8.5svh), 4.75rem), 1.02, -0.045em): the h1, centered, ink with the brushed words in wine, under a wine uppercase eyebrow ("Bible · by Tout est accompli").
+- **Verse** (800, clamp(2.6rem, 7vw, 6rem)): the interlude verse, paper on wine, max 17ch, with a hanging quote mark.
 - **Chapter numeral** (800, clamp(5.5rem, 10vw, 9rem), 0.8; small steps clamp(4rem, 7vw, 6rem)): transparent fill, 1.5px peach stroke (wine-soft on wine), decorative, aria-hidden.
 - **Kicker** (600, 0.8rem, 0.14em tracking, uppercase, wine): the feature name, after a 2.5rem rule.
 - **Drop cap**: first letter of each feature body, Bricolage 800, 3.5em, wine (peach on wine).
 - **Headline** (750, clamp(2.25rem, 5.2vw, 3.75rem), 1.08): headings of big feature steps, balanced wrap. The download heading goes larger and heavier (800, clamp(2.75rem, 7vw, 5rem), -0.04em).
 - **Title** (750, clamp(1.6rem, 3vw, 2.25rem), 1.08): headings of small feature steps.
-- **Lead** (400, clamp(1.2rem, 2.2vw, 1.45rem), 1.5): hero pitch, max 34ch, pretty wrap.
+- **Lead** (400, clamp(1.05rem, 1.6vw, 1.25rem), 1.5): hero pitch, centered, max 40ch, balanced wrap.
 - **Body** (400, 1.15rem, 1.65): step and download copy, max 60ch (44ch in download).
 - **Label** (0.95rem): facts, nav, footer, hints. The go-to label is 0.9rem / 600.
 - Small display accents: brand wordmark and "by" line (1.25rem, 700 / 500), install-steps heading (1.25rem).
@@ -170,9 +170,9 @@ A warm light palette: paper and blush grounds, wine for action and emphasis, pea
 
 ## Layout
 
-Fifteen pages in eleven chapters: hero, Tabs, Quick go-to, Highlights, the Psalm interlude, Study (side pages Parallel reading, Search, Library), Offline, Styles (side pages Classic/Crayon, Light or dark), Daily verse (side pages the daily verse, the widget), Privacy, Download (which holds the footer). Every page shows one screenshot. Single column below 960px with 16px gutters (32px from 640px). From 960px, hero and steps become a 12-column grid: copy in columns 1 to 5, the tinted panel in 7 to 12 (stretched to the page's height when the stage runs, holding the inline screenshots otherwise).
+Fifteen pages in eleven chapters: hero, Tabs, Quick go-to, Highlights, the Psalm interlude, Study (side pages Parallel reading, Search, Library), Offline, Styles (side pages Classic/Crayon, Light or dark), Daily verse (side pages the daily verse, the widget), Privacy, Download (which holds the footer). Every page shows one screenshot. Single column below 960px with 16px gutters (32px from 640px). The hero is one centered column at every width: copy, then a stage taking the height left, where the phone (1.7× the stage, 30 to 44rem tall) is cut by the page's bottom edge, over faint hairline rings; the 3D phone lands on it at every width. From 960px, steps become a 12-column grid: copy in columns 1 to 5, the tinted panel in 7 to 12 (stretched to the page's height when the stage runs, holding the inline screenshots otherwise).
 
-**The deck** (`deck-on`, any width with motion allowed): every page is fixed, full-viewport, 6rem top and 3rem bottom padding, 5rem on the right for the rail, and scrolls inside itself only if its content overflows (the deck turns once it reaches the edge). On phones (below 960px) each page is a flex column under a 5.25rem top: copy first (numerals hidden), then the phone panel takes the rest of the height (at least 12rem, 10rem for the hero's phone) and the whole phone scales to fit it. Without the deck (reduced motion) the same pages scroll normally with `scroll-snap-type: y mandatory`, each at least the viewport under the 4.75rem sticky header. Copy columns cap at 30rem; the download block caps at 34rem, then 41.6% (the 5/12 column) on wide screens. Spacing inside copy stacks is gap 1.25 to 1.5rem.
+**The deck** (`deck-on`, any width with motion allowed): every page is fixed, full-viewport, 6rem top and 3rem bottom padding, 5rem on the right for the rail, and scrolls inside itself only if its content overflows (the deck turns once it reaches the edge). On phones (below 960px) each page is a flex column under a 5.25rem top: copy first (numerals hidden), then the phone panel takes the rest of the height (at least 12rem) and the whole phone scales to fit it; the hero keeps its phone cut by the bottom edge. Without the deck (reduced motion) the same pages scroll normally with `scroll-snap-type: y mandatory`, each at least the viewport under the 4.75rem sticky header. Copy columns cap at 30rem; the download block caps at 34rem, then 41.6% (the 5/12 column) on wide screens. Spacing inside copy stacks is gap 1.25 to 1.5rem.
 
 An inline head script sets the gates before paint: `deck-on` when `prefers-reduced-motion` is `no-preference`, `gl-ok` when WebGL2 exists, and `stage-on` when the 3D phone should show: the visitor's saved choice, else on from 960px and off below. Without the stage, inline screenshot frames show inside the panels, in a horizontal snap row when a section has several.
 

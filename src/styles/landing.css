@@ -394,12 +394,16 @@ main {
     padding-right: 2rem;
   }
 
-  .deck-on :is(.hero, .step) {
+  .deck-on .step {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
     padding-top: 5.25rem;
     padding-bottom: 1rem;
+  }
+
+  .deck-on .hero {
+    padding-top: 5.25rem;
   }
 
   /* The numerals are decoration; a phone screen needs the room for the phone. */
@@ -427,3 +431,14 @@ main {
   }
 }
 
+
+/* The hero's phone runs off the bottom edge; on wide screens the copy centers between both gutters. */
+.deck-on .hero {
+  padding-bottom: 0;
+}
+
+@media (min-width: 960px) {
+  .deck-on .hero {
+    padding-left: 5rem;
+  }
+}

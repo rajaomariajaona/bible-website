@@ -10,12 +10,13 @@ const fr: typeof en = {
   },
   nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
   verses: {
-    hero: { before: 'Car Dieu a ', mark: 'tant aimé le monde', after: ' qu’il a donné son Fils unique…', ref: 'Jean 3:16' },
     lamp: { before: 'Ta parole est une ', mark: 'lampe à mes pieds', after: ', et une lumière sur mon sentier.', ref: 'Psaume 119:105' },
   },
   hero: {
     by: 'par Tout est accompli',
-    lead: 'Gardez chaque passage ouvert dans un onglet, tapez un verset pour y aller tout de suite, et surlignez avec un trait qui ressemble à de l’encre.',
+    title: { before: 'La Bible que vous ', mark: 'aurez envie de lire' },
+    lead: 'Chaque fonctionnalité est pensée pour rendre la lecture et l’étude de la Bible fluides et agréables.',
+    cards: { gotoLabel: 'Accès rapide', goto: 'jh116', gotoHits: ['Jean 11:6', 'Jean 1:16'], data: { title: 'Gardez vos données', local: 'Sur ce téléphone', drive: 'Google Drive' }, study: { highlight: 'Surlignages', note: 'Notes', bookmark: 'Signets' }, tabs: ['Plusieurs', 'onglets'], offline: 'Hors ligne · Sans compte' },
     cta: 'Télécharger pour Android',
     try: "Essayer l'application ici",
     close: 'Fermer',
