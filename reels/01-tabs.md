@@ -39,26 +39,27 @@ Put `tabs.mp4` on the timeline once per beat, trim each copy to its beat (in and
 
 | Time | Visual | On-screen text | Voice |
 | --- | --- | --- | --- |
-| 0–3 s | Ink. Words snap in: "Genesis." "Psalm 23." "Genesis…" | Lost your place again? | "Genesis. Then a Psalm. Then back to Genesis…" |
-| 3–8 s | Blurred generic page: each time it comes back it jumps to the top, a "chapter 1" counter resets | Back to the top… again. | "Where was I? Every switch, you lose your place." |
+| 0–3 s | Ink. Words snap in: "Genesis." "Psalm 23." "Genesis…" | Several books at once? | "Do you struggle too when you want to read several books of the Bible at the same time?" (runs over the next row) |
+| 3–8 s | Blurred generic page: each time it comes back it jumps to the top, a "chapter 1" counter resets | Back to the top… again. | (the question ends) |
 | 8–10 s | Ink-wipe to paper | What if your Bible had tabs? | "What if your Bible had tabs?" |
 | 10–12 s | `genesis` | Genesis in one. | "Genesis in one." |
 | 12–14 s | `psalm` (steps after **+** sped up) | A Psalm in another. | "A Psalm in another." |
 | 14–16 s | `french` (same) | Your French Bible in a third. | "Your French Bible in a third." |
 | 16–19 s | `switch`, scaled ~2× onto the tab strip and the first verses below it, so the chips and verse numbers read on a phone | Each tab keeps its place. | "Each tab keeps its version and its place." |
-| 19–23 s | End card | | End card line |
+| 19–27 s | End card | | "We built a Bible app with you in mind, to help you enjoy reading the Word. Free, no account, no ads." |
+| 27–31 s | End card: the "Link in bio" line grows, with the site address under it | Free · Android only for now · Link in bio | "Available on Android for now: tap the link in our bio." |
 
 ## Voiceover script
 
 Paste this into the AI voice as is, and generate it as one file, `tabs-vo.wav`. Cut it in the edit at the gaps between sentences to fit the timeline.
 
 ```
-Genesis. Then a Psalm. Then back to Genesis… Where was I? Every switch, you lose your place. What if your Bible had tabs? Genesis in one. A Psalm in another. Your French Bible in a third. Each tab keeps its version and its place. Bible, by Tout est accompli. Free. No account. No ads.
+Do you struggle too when you want to read several books of the Bible at the same time? What if your Bible had tabs? Genesis in one. A Psalm in another. Your French Bible in a third. Each tab keeps its version and its place. We built a Bible app with you in mind, to help you enjoy reading the Word. Free, no account, no ads. Available on Android for now: tap the link in our bio.
 ```
 
-About 55 words, so about 22 s at 2.5 words per second.
+About 80 words, so about 31 s at 2.5 words per second.
 
-Say "Tout est accompli" in French (*too-tay-ta-kom-plee*). If the voice gets it wrong, write it phonetically for the generator only, never in the captions.
+The publisher's name is not spoken; it shows on the end card.
 
 ## Edit notes
 

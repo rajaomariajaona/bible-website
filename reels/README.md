@@ -17,7 +17,7 @@ Built in EffectCraft from manual screen captures of the real app, with an AI-gen
 | Item | Value |
 | --- | --- |
 | Composition | 1080 × 1920, 9:16, 30 fps (60 fps if the captures are 60) |
-| Length | 18–25 s each |
+| Length | 25–32 s each |
 | Export | H.264 MP4, high bitrate (~16 Mbit/s), AAC audio |
 | Safe zone | Keep text out of the top ~250 px, bottom ~380 px and right ~120 px (platform UI covers them) |
 | Captions | Burned in, every spoken line. Many people watch muted |
@@ -54,7 +54,7 @@ Built in EffectCraft from manual screen captures of the real app, with an AI-gen
 | Pain | 3–8 s | ink | Make it worse: repetition, fast cuts, "back, back, back" |
 | Turn | 8–10 s | wipe | The question, e.g. "What if your Bible had tabs?" |
 | Payoff | 10–19 s | paper | Real capture of the app doing it, with captions |
-| End card | 19–23 s | paper | Logo, name, facts, CTA (shared across all reels) |
+| End card | 19–31 s | paper | Logo, name, facts, CTA (shared across all reels) |
 
 ## Capturing the app
 
@@ -117,8 +117,9 @@ Each file has the shots to record and the timeline. The end card below is shared
   - **Bible**
   - by Tout est accompli
   - Free · No account · No ads · Reads offline
-  - Android 7.0+ · Link in bio
-- Voice: "Bible, by Tout est accompli. Free. No account. No ads."
+  - Android only for now (7.0+) · Link in bio
+  - bible-by-tout-est-accompli.pages.dev (small, under the CTA, for people who watch without opening the profile)
+- Voice: "We built a Bible app with you in mind, to help you enjoy reading the Word. Free, no account, no ads. Available on Android for now: tap the link in our bio." (about 12 s, so the end card runs 19–31 s; the last 4 s are the call to action) The publisher's name is on screen only, never spoken.
 - Keep it identical across all reels. Build it once as a nested composition and reuse it.
 
 ## Post caption template
