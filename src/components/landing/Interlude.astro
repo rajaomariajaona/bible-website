@@ -13,7 +13,7 @@ const t = copy(lang);
 ---
 
 <section class="page interlude flex flex-col justify-center px-4 sm:px-8" id="about" data-page data-chapter="about" data-pose="away" data-ground="dark" aria-label={t.about.title}>
-  <div class="flex flex-col md:flex-row md:items-center gap-6 md:gap-16">
+  <div class="flex flex-col md:flex-row md:items-center gap-12 md:gap-16">
     <Image class="seal" src={logo} width={640} alt={t.about.title} widths={[160, 320, 640]} sizes="(min-width: 768px) 18rem, 7rem" format="webp" />
     <div>
       <Verse verse={t.verses.coworkers} lang={lang} />
@@ -63,12 +63,6 @@ const t = copy(lang);
   @media (min-width: 960px) {
     :global(.deck-on) .interlude {
       padding-top: 6rem;
-      padding-bottom: 3rem;
-    }
-  }
-
-  @media (max-width: 959px) {
-    :global(.deck-on) .interlude {
       padding-bottom: 3rem;
     }
   }

@@ -45,12 +45,15 @@ const abs = (path: string) => new URL(path, Astro.site).href;
       stage && (
         <script is:inline>
           // Set before paint so the layout never flashes: `deck-on` pages the landing one screen
-          // at a time, `gl-ok` offers the 3D phone switch, `stage-on` shows the 3D phone. The phone
-          // is on by default from 960px; the header switch saves the visitor's own choice.
+          // at a time, `gl-ok` offers the 3D phone switch, `stage-on` shows the 3D phone. Both are
+          // for screens from 960px only: phones scroll one plain page with 2D screenshots. The phone
+          // is on by default; the header switch saves the visitor's own choice.
           (() => {
             const still = matchMedia('(prefers-reduced-motion: reduce)');
+            const wide = matchMedia('(min-width: 960px)');
             still.addEventListener('change', () => location.reload());
-            if (still.matches) return;
+            wide.addEventListener('change', () => location.reload());
+            if (still.matches || !wide.matches) return;
             const cl = document.documentElement.classList;
             cl.add('deck-on');
             if (!document.createElement('canvas').getContext('webgl2')) return;
@@ -59,7 +62,7 @@ const abs = (path: string) => new URL(path, Astro.site).href;
             try {
               saved = localStorage.getItem('phone-3d');
             } catch {}
-            if (saved ? saved === 'on' : matchMedia('(min-width: 960px)').matches) cl.add('stage-on');
+            if (saved !== 'off') cl.add('stage-on');
           })();
         </script>
       )

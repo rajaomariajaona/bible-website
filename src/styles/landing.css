@@ -17,14 +17,16 @@ html {
   scroll-padding-top: 4.75rem;
 }
 
-/* Without the deck (phones, reduced motion), the pages still settle one at a time. */
-html:not(.deck-on) {
-  scroll-snap-type: y mandatory;
-}
+/* Phones scroll freely. Wide screens without the deck (reduced motion) still settle one page at a time. */
+@media (min-width: 960px) {
+  html:not(.deck-on) {
+    scroll-snap-type: y mandatory;
+  }
 
-.page {
-  scroll-snap-align: start;
-  min-height: calc(100svh - 4.75rem);
+  .page {
+    scroll-snap-align: start;
+    min-height: calc(100svh - 4.75rem);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -386,51 +388,6 @@ main {
 [tabindex='-1']:focus {
   outline: none;
 }
-
-@media (max-width: 959px) {
-  /* ── The deck on phones: copy on top, the whole phone below in the height left ── */
-  .deck-on .page {
-    padding-top: 5.25rem;
-    padding-right: 2rem;
-  }
-
-  .deck-on .step {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding-top: 5.25rem;
-    padding-bottom: 1rem;
-  }
-
-  .deck-on .hero {
-    padding-top: 5.25rem;
-  }
-
-  /* The numerals are decoration; a phone screen needs the room for the phone. */
-  .deck-on .big-num {
-    display: none;
-  }
-
-  .deck-on .step-copy {
-    gap: 1rem;
-  }
-
-  /* Whatever height is left goes to the phone, shown whole: it scales to fit the panel. */
-  .deck-on .page {
-    padding-bottom: 1rem;
-  }
-
-  .deck-on .step .panel {
-    flex: 1 1 0;
-    min-height: 12rem;
-    padding: 1rem;
-  }
-
-  .deck-on .mark {
-    width: 0.6rem;
-  }
-}
-
 
 /* The hero's phone runs off the bottom edge; on wide screens the copy centers between both gutters. */
 .deck-on .hero {

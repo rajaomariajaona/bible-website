@@ -49,6 +49,34 @@ const last = c.length - 1;
   }
   document.fonts.ready.then(evenSides);
   addEventListener('resize', evenSides);
+
+  // Without the deck, the arrows and marks swap the chapter's side page in place instead of scrolling.
+  if (!document.documentElement.classList.contains('deck-on')) {
+    const show = (page: HTMLElement) =>
+      document.querySelectorAll<HTMLElement>(`[data-chapter="${page.dataset.chapter}"]`).forEach((p) => p.classList.toggle('side-on', p === page));
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('.sides a');
+      const page = a && document.getElementById(a.hash.slice(1));
+      if (!page) return;
+      e.preventDefault();
+      const k = [...a.closest('.sides')!.querySelectorAll('a')].indexOf(a);
+      show(page);
+      // Keep focus on the same control, or on the current mark when that arrow is now at its end.
+      // The ring shows only for the keyboard (a click from it has detail 0), never after a tap.
+      const links = page.querySelectorAll<HTMLAnchorElement>('.sides a');
+      (links[k]?.classList.contains('off') ? page.querySelector<HTMLAnchorElement>('.sides [aria-current]') : links[k])?.focus({
+        preventScroll: true,
+        focusVisible: e.detail === 0,
+      } as FocusOptions);
+    });
+    // A chapter always opens on its first page. A hash to a later side page (the deck writes one on
+    // wide screens) lands on the chapter instead: the browser's own jump aimed at the hidden page.
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.dataset.side !== undefined && !target.classList.contains('side-on')) {
+      const first = document.querySelector<HTMLElement>(`[data-chapter="${target.dataset.chapter}"].side-on`);
+      addEventListener('load', () => first?.scrollIntoView({ behavior: 'instant' }));
+    }
+  }
 </script>
 
 <style>
