@@ -90,12 +90,12 @@ for (var k = 1; k <= tr.numKeys; k++) tr.setInterpolationTypeAtKey(k, KeyframeIn
 var mp = T(model).property('Position'), ms = T(model).property('Scale'),
   ry = T(model).property('Y Rotation'), rx = T(model).property('X Rotation');
 var ZS = 210, ZY = 960 + 333 * ZS / 100;
-keys(mp, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6, 21.3, 21.95],
+keys(mp, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6, 18.7, 19.3],
   [[540, 2900, 0], [540, 1110, 0], [540, 1110, 0], [540, ZY, 0], [540, ZY, 0], [540, 1150, 0], [540, 1150, 0], [540, 3100, 0]], 85);
 keys(ms, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6],
   [[100, 100, 100], [105, 105, 105], [105, 105, 105], [ZS, ZS, ZS], [ZS, ZS, ZS], [100, 100, 100]], 85);
-keys(ry, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6, 21.3], [-38, -14, -6, 0, 0, -16, 10], 75);
-keys(rx, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6, 21.3, 21.95], [14, 4, 2, 0, 0, 4, 2, 24], 75);
+keys(ry, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6, 18.7], [-38, -14, -6, 0, 0, -16, 10], 75);
+keys(rx, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6, 18.7, 19.3], [14, 4, 2, 0, 0, 4, 2, 24], 75);
 
 // ---- Layers, bottom to top
 var phone = comp.layers.add(phoneComp); phone.name = 'Phone'; span(phone, 6.2, DUR);
@@ -135,23 +135,24 @@ chip('Gen 1', 'KJV', 6.95, 8.35); caption(['Genesis in one.'], 420, 7.0, 8.35);
 chip('Ps 23', 'KJV', 8.4, 10.05); caption(['A Psalm in another.'], 420, 8.45, 10.05);
 chip('Jean 3', 'LSG', 10.05, 12.25); caption(['Your French Bible', 'in a third.'], 400, 10.1, 12.25);
 caption(['Each tab keeps', 'its version and its place.'], 300, 12.3, 15.0);
-caption(['We built a Bible app', 'with you in mind,'], 300, 15.25, 19.25);
-caption(['to help you enjoy', 'reading the Word.'], 300, 19.35, 21.55, WINE);
+caption(['We built a Bible app', 'with you in mind,'], 300, 15.25, 17.2);  // voice: 15.27-17.05
+caption(['to help you enjoy', 'reading the Word.'], 300, 17.15, 18.95, WINE);  // voice: 17.15-18.7
 
 // ---- End card
 if (logo) {
   var r = logo.sourceRectAtTime(22, false);
   T(logo).property('Anchor Point').setValue([r.left + r.width / 2, r.top + r.height / 2]);
   T(logo).property('Position').setValue([540, 600]);
-  span(logo, 21.6, DUR);
-  keys(T(logo).property('Scale'), [21.65, 21.95, 22.15], [[0, 0], [158, 158], [145, 145]], 70);
-  keys(T(logo).property('Rotation'), [21.65, 22.15], [-12, 0], 80);
-  keys(T(logo).property('Opacity'), [21.65, 21.8], [0, 100]);
+  span(logo, 18.95, DUR);
+  keys(T(logo).property('Scale'), [19.0, 19.3, 19.5], [[0, 0], [158, 158], [145, 145]], 70);
+  keys(T(logo).property('Rotation'), [19.0, 19.5], [-12, 0], 80);
+  keys(T(logo).property('Opacity'), [19.0, 19.15], [0, 100]);
 }
-var name = text(comp, 'Bible', DISPLAY, 150, WINE, [540, 905]); span(name, 21.8, DUR); rise(name, 21.8, 50, 0.5);
-var by = text(comp, 'by Tout est accompli', BODY, 44, INK_MUTED, [540, 985]); span(by, 21.95, DUR); rise(by, 21.95, 30, 0.45);
+var name = text(comp, 'Bible', DISPLAY, 150, WINE, [540, 905]); span(name, 19.1, DUR); rise(name, 19.1, 50, 0.5);
+var by = text(comp, 'by Tout est accompli', BODY, 44, INK_MUTED, [540, 985]); span(by, 19.2, DUR); rise(by, 19.2, 30, 0.45);
 
-var facts = ['Free', 'No account', 'No ads'], ft = [22.1, 22.55, 23.0], widths = [], fl = [];
+// Each fact pops on its spoken word.
+var facts = ['Free', 'No account', 'No ads'], ft = [19.4, 20.24, 20.85], widths = [], fl = [];
 for (var f = 0; f < facts.length; f++) {
   var l = text(comp, facts[f], BODY, 40, WINE, [0, 0]); var rr = l.sourceRectAtTime(23, false);
   fl.push([l, rr]); widths.push(rr.width + 64);
@@ -172,11 +173,11 @@ var cr = cta.sourceRectAtTime(25, false);
 T(cta).property('Anchor Point').setValue([cr.left + cr.width / 2, cr.top + cr.height / 2]);
 T(cta).property('Position').setValue([540, 1300]);
 var ctaBg = rect(comp, 'CTA', [cr.width + 110, 112], WINE, [540, 1300], 56); ctaBg.moveAfter(cta);
-span(cta, 24.6, DUR); span(ctaBg, 24.6, DUR); pop(ctaBg, 24.6); pop(cta, 24.65);
-keys(T(ctaBg).property('Scale'), [24.6, 24.82, 24.96, 26.3, 26.6, 26.9, 27.2, 27.5],
+span(cta, 22.1, DUR); span(ctaBg, 22.1, DUR); pop(ctaBg, 22.1); pop(cta, 22.15);  // "Available on Android for now" 22.12
+keys(T(ctaBg).property('Scale'), [22.1, 22.32, 22.46, 24.67, 24.97, 25.27, 25.57, 25.87],  // pulses on "tap the link in our bio" 24.67
   [[0, 0], [110, 110], [100, 100], [100, 100], [105, 105], [100, 100], [105, 105], [100, 100]], 70);
 var url = text(comp, 'bible-by-tout-est-accompli.pages.dev', BODY, 34, INK_MUTED, [540, 1420]);
-span(url, 24.9, DUR); rise(url, 24.9, 20, 0.4);
+span(url, 24.67, DUR); rise(url, 24.67, 20, 0.4);
 
 // ---- Hook on ink, then the ink wipe (everything on ink is parented to it and leaves with it)
 function wave(color, name) {
@@ -244,6 +245,31 @@ keys(T(badge).property('Rotation'), [2.05, 2.4, 2.6, 2.8], [-6, 3, -2, 0], 60);
 // so the ink must still be at rest when the hook layers are parented to it.
 keys(T(ink).property('Position'), [4.3, 5.15], [[0, 0], [0, -2500]], 80);
 keys(T(peach).property('Position'), [4.315, 5.165], [[0, 0], [0, -2500]], 80);
+
+// ---- Sound effects (assets/sfx, CC0 / CC BY: see assets/sfx/CREDITS.md). Levels in dB, under the voice.
+function sfx(file, t, db) {
+  var it = item(file); if (!it) return;
+  var l = comp.layers.add(it); l.name = 'SFX ' + file + ' @' + t; l.startTime = t;
+  l.property('Audio').property('Audio Levels').setValue([db, db]);
+}
+// One tick on the first line only: more ticks under the voice clashed with the flips and the badge pop.
+sfx('tick.wav', 0.0, -14);
+var si;
+for (si = 0; si < flips.length; si++) sfx('page-flip.wav', flips[si] - 0.12, -12); // the card flips
+sfx('pop.wav', 2.05, -14);         // "Back to the top" badge
+sfx('whoosh.wav', 4.35, -8);       // ink wipe
+sfx('pop.wav', 4.95, -14);         // "had tabs?"
+sfx('marker.wav', 5.25, -14);      // highlight stroke
+sfx('whoosh.wav', 6.3, -10);       // phone swings in
+sfx('pop.wav', 6.95, -16); sfx('pop.wav', 8.4, -16); sfx('pop.wav', 10.05, -16); // tab chips
+sfx('tap.wav', 8.27, -10); sfx('tap.wav', 9.99, -10);   // + taps (new tab)
+sfx('whoosh.wav', 12.25, -12);     // zoom onto the tab strip
+sfx('tap.wav', 12.22, -10); sfx('tap.wav', 13.42, -10); // tab switches (Ps 23, then Gen 1)
+sfx('whoosh.wav', 14.75, -14);     // zoom out
+sfx('whoosh.wav', 18.7, -12);      // phone drops away
+sfx('pop.wav', 19.0, -10);        // logo
+for (si = 0; si < ft.length; si++) sfx('pop.wav', ft[si], -16); // facts
+sfx('chime.wav', 22.1, -14);       // download call to action
 
 // Make sure the voice is at the very bottom (audio only) and the logo above the paper
 audio.moveToEnd();
