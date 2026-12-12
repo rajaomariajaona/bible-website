@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { copy } from '../i18n';
-import { chapters } from './landing/data';
+import { APK, chapters } from './landing/data';
 import { textures } from './landing/shots';
 import Download from './landing/Download.astro';
 import Header from './landing/Header.astro';
@@ -17,6 +17,25 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy(lang);
 const other = lang === 'fr' ? 'en' : 'fr';
+const home = new URL(lang === 'fr' ? '/fr/' : '/', Astro.site).href;
+
+// The app for search engines. Facts only: no rating or review, there are none.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'Bible',
+  alternateName: t.meta.title.split(' · ')[0],
+  description: t.meta.description,
+  url: home,
+  inLanguage: lang,
+  operatingSystem: 'Android 7.0+',
+  applicationCategory: 'ReferenceApplication',
+  downloadUrl: APK,
+  image: new URL('/logo.svg', Astro.site).href,
+  screenshot: new URL(lang === 'fr' ? '/og-fr.png' : '/og.png', Astro.site).href,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Tout est accompli', url: t.about.more.href },
+};
 ---
 
 <Base
@@ -25,6 +44,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
   description={t.meta.description}
   alternates={{ [lang]: lang === 'fr' ? '/fr/' : '/', [other]: t.nav.switchHref }}
   image={lang === 'fr' ? '/og-fr.png' : '/og.png'}
+  jsonLd={jsonLd}
   stage
 >
   <canvas class="stage" aria-hidden="true" data-textures={JSON.stringify(await textures(lang))}></canvas>

@@ -4,7 +4,7 @@ import type en from './en';
 const fr: typeof en = {
   lang: 'fr',
   meta: {
-    title: 'Bible · Onglets, accès rapide et surlignage à l’encre, gratuite sur Android',
+    title: 'Bible par Tout est accompli · Bible gratuite pour Android',
     description:
       'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage.',
   },

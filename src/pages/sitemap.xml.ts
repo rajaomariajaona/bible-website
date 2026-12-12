@@ -4,15 +4,16 @@ import { getCollection } from 'astro:content';
 // Landing and demo in both languages, then every legal doc (English only), so a new doc needs no change here.
 export const GET: APIRoute = async ({ site }) => {
   const url = (path: string) => new URL(path, site).href;
+  // Each language version, plus x-default (English) for every other language.
+  const links = (v: Record<string, string>) =>
+    Object.entries({ ...v, 'x-default': v.en })
+      .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`)
+      .join('');
   const landing = { en: url('/'), fr: url('/fr/') };
-  const alternates = Object.entries(landing)
-    .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`)
-    .join('');
+  const alternates = links(landing);
 
   const demo = { en: url('/demo/'), fr: url('/fr/demo/') };
-  const demoAlternates = Object.entries(demo)
-    .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`)
-    .join('');
+  const demoAlternates = links(demo);
 
   const legal = (await getCollection('legal')).map((doc) => `<url><loc>${url(`/${doc.id}/`)}</loc></url>`);
   const urls = [

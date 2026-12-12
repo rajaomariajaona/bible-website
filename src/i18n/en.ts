@@ -2,7 +2,7 @@
 export default {
   lang: 'en',
   meta: {
-    title: 'Bible · Tabs, quick go-to and ink highlights, free for Android',
+    title: 'Bible by Tout est accompli · Free Bible app for Android',
     description:
       'A free Android Bible reader by Tout est accompli: passages in tabs, type a verse to jump there, brush highlights, offline Bibles. No account, no ads, no tracking.',
   },

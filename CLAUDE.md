@@ -26,6 +26,7 @@ pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 - The Quick go-to demo (`src/scripts/goto.ts`) types sample references until the visitor focuses it. Its suggestions come from the app's own go-to engine, the wasm build in `public/app/quick-go-to/` (part of the web demo submodule), linked in `package.json` as `bible-quick-go-to-wasm` and loaded only when the page runs.
 - The download links point at `releases/latest/download/bible-by-tout-est-accompli.apk` on the public `bible-db` repo, so they never go stale. No version number is shown.
 - `public/og.png` and `public/og-fr.png` are the 1200×630 link-preview cards (Open Graph tags in `Base.astro`). They are static renders of the site's type and palette with `reader.png` / `reader-fr.png`, so remake them if the hero copy or the reader shot changes.
+- SEO lives in `Base.astro`: canonical URL, absolute `hreflang` links (the page itself, the other language, `x-default` English), and the landing's `MobileApplication` JSON-LD built in `Landing.astro` (facts only: never add a rating or review). `src/pages/sitemap.xml.ts` lists the same alternates.
 
 ## Legal pages
 

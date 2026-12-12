@@ -11,10 +11,14 @@ interface Props {
   stage?: boolean;
   /** Social preview card in public/, 1200×630. */
   image?: string;
+  /** Structured data (schema.org) for search engines. */
+  jsonLd?: object;
 }
 
-const { title, lang = 'en', description, alternates = {}, stage = false, image = '/og.png' } = Astro.props;
+const { title, lang = 'en', description, alternates = {}, stage = false, image = '/og.png', jsonLd } = Astro.props;
 const abs = (path: string) => new URL(path, Astro.site).href;
+// Search engines want hreflang links absolute, listing the page itself, plus an x-default (English).
+const langs = Object.keys(alternates).length ? { [lang]: Astro.url.pathname, ...alternates } : {};
 ---
 
 <html lang={lang}>
@@ -29,10 +33,12 @@ const abs = (path: string) => new URL(path, Astro.site).href;
     </>}
     <meta name="google-site-verification" content="S4KY3OcZxm70ml_rIh-Y9_MfqJ7cz0sZV7QC60pdDkQ" />
     {description && <meta name="description" content={description} />}
-    {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
+    <link rel="canonical" href={abs(Astro.url.pathname)} />
+    {Object.entries(langs).map(([l, href]) => <link rel="alternate" hreflang={l} href={abs(href)} />)}
+    {langs.en && <link rel="alternate" hreflang="x-default" href={abs(langs.en)} />}
     <title>{title}</title>
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Bible" />
+    <meta property="og:site_name" content="Bible by Tout est accompli" />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={abs(Astro.url.pathname)} />
@@ -41,6 +47,7 @@ const abs = (path: string) => new URL(path, Astro.site).href;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {
       stage && (
         <script is:inline>
