@@ -29,7 +29,7 @@ const t = copy(lang);
   <div class="hero-stage flex justify-center">
     <Shot lang={lang} name="reader" alt={t.alt.reader} sizes="(min-width: 640px) 360px, 70vw" loading="eager" />
     <!-- Decorative: each card echoes a feature the copy already names. -->
-    <div class="float-card goto flex flex-col gap-2 p-2" aria-hidden="true">
+    <div class="float-card goto-card flex flex-col gap-2 p-2" aria-hidden="true">
       <span class="goto-label px-2 pt-1">{t.hero.cards.gotoLabel}</span>
       <span class="goto-box flex flex-col">
         <span class="field flex items-center gap-2 px-3 py-2">
@@ -438,7 +438,7 @@ const t = copy(lang);
   }
 
   /* Left: go-to over the study tools. Right: tabs, data, then the offline badge, stepping down. */
-  .goto {
+  .goto-card {
     top: 4%;
     right: calc(50% + var(--ph) * 0.27);
     min-width: 13rem;
