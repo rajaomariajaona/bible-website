@@ -82,7 +82,8 @@ while (tr.numKeys) tr.removeKey(1);
 // Each new tab cuts from the + tap straight to the passage already open (34.6 -> 40.95 Ps 23 KJV,
 // 44.45 -> 53.25 Jean 3 LSG), so the Quick go-to and the version menu never show.
 var remap = [[0, 30.0], [6.3, 30.0], [8.3, 34.6], [8.334, 40.95], [10.0, 44.45],
-  [10.034, 53.25], [12.2, 59.5], [12.234, 59.6], [14.6, 61.9], [DUR, 61.9]];
+  [10.034, 53.25], [12.2, 59.45], [13.1, 59.45], [15.55, 61.9], [DUR, 61.9]];
+// Jean 3 holds while the zoom lands, then the switches play in real time: Ps 23 tap 59.58 -> 13.23, Gen 1 tap 60.78 -> 14.43.
 for (var i = 0; i < remap.length; i++) tr.setValueAtTime(remap[i][0], remap[i][1]);
 for (var k = 1; k <= tr.numKeys; k++) tr.setInterpolationTypeAtKey(k, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
 
@@ -90,12 +91,12 @@ for (var k = 1; k <= tr.numKeys; k++) tr.setInterpolationTypeAtKey(k, KeyframeIn
 var mp = T(model).property('Position'), ms = T(model).property('Scale'),
   ry = T(model).property('Y Rotation'), rx = T(model).property('X Rotation');
 var ZS = 210, ZY = 960 + 333 * ZS / 100;
-keys(mp, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6, 18.7, 19.3],
+keys(mp, [6.3, 7.25, 12.25, 13.05, 14.95, 15.6, 18.7, 19.3],
   [[540, 2900, 0], [540, 1110, 0], [540, 1110, 0], [540, ZY, 0], [540, ZY, 0], [540, 1150, 0], [540, 1150, 0], [540, 3100, 0]], 85);
-keys(ms, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6],
+keys(ms, [6.3, 7.25, 12.25, 13.05, 14.95, 15.6],
   [[100, 100, 100], [105, 105, 105], [105, 105, 105], [ZS, ZS, ZS], [ZS, ZS, ZS], [100, 100, 100]], 85);
-keys(ry, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6, 18.7], [-38, -14, -6, 0, 0, -16, 10], 75);
-keys(rx, [6.3, 7.25, 12.25, 13.05, 14.75, 15.6, 18.7, 19.3], [14, 4, 2, 0, 0, 4, 2, 24], 75);
+keys(ry, [6.3, 7.25, 12.25, 13.05, 14.95, 15.6, 18.7], [-38, -14, -6, 0, 0, -16, 10], 75);
+keys(rx, [6.3, 7.25, 12.25, 13.05, 14.95, 15.6, 18.7, 19.3], [14, 4, 2, 0, 0, 4, 2, 24], 75);
 
 // ---- Layers, bottom to top
 var phone = comp.layers.add(phoneComp); phone.name = 'Phone'; span(phone, 6.2, DUR);
@@ -137,6 +138,44 @@ chip('Jean 3', 'LSG', 10.05, 12.25); caption(['Your French Bible', 'in a third.'
 caption(['Each tab keeps', 'its version and its place.'], 300, 12.3, 15.0);
 caption(['We built a Bible app', 'with you in mind,'], 300, 15.25, 17.2);  // voice: 15.27-17.05
 caption(['to help you enjoy', 'reading the Word.'], 300, 17.15, 18.95, WINE);  // voice: 17.15-18.7
+
+// ---- Finger dot that taps the tabs while the strip is zoomed (chip row at y 965: Gen 1 x 200, Ps 23 x 450)
+function disc(name, size, fill, opacity) {
+  var l = comp.layers.addShape(); l.name = name;
+  var g = l.property('Contents').addProperty('ADBE Vector Group');
+  g.property('Contents').addProperty('ADBE Vector Shape - Ellipse').property('Size').setValue([size, size]);
+  var f = g.property('Contents').addProperty('ADBE Vector Graphic - Fill');
+  f.property('Color').setValue(fill); f.property('Opacity').setValue(opacity);
+  T(l).property('Position').setValue([0, 0]); return l;
+}
+var shadow = disc('Tap shadow', 80, INK, 12);
+try { var bl = shadow.property('Effects').addProperty('ADBE Gaussian Blur 2'); bl.property('Blurriness').setValue(18); } catch (x) {}
+var arrow = disc('Tap dot', 72, PAPER, 45);  // translucent: the chip label stays readable under it
+var ring = arrow.property('Contents').property(1).property('Contents').addProperty('ADBE Vector Graphic - Stroke');
+ring.property('Color').setValue(WINE); ring.property('Stroke Width').setValue(4); ring.property('Opacity').setValue(70);
+var dotFill = arrow.property('Contents').property(1).property('Contents').property('ADBE Vector Graphic - Fill').property('Color');
+span(arrow, 12.9, 15.0); span(shadow, 12.9, 15.0);
+var ap = T(arrow).property('Position');
+keys(ap, [12.95, 13.18, 13.6, 14.36, 14.6, 14.95],
+  [[760, 1300], [450, 968], [450, 968], [200, 968], [200, 968], [380, 1200]], 80);
+keys(T(arrow).property('Scale'), [12.95, 13.2, 13.26, 13.4, 14.4, 14.46, 14.6],
+  [[100, 100], [100, 100], [78, 78], [100, 100], [100, 100], [78, 78], [100, 100]], 70);
+keys(T(arrow).property('Opacity'), [12.95, 13.08, 14.7, 14.95], [0, 100, 100, 0]);
+keys(dotFill, [13.2, 13.26, 13.4, 14.4, 14.46, 14.6], [PAPER, PEACH, PAPER, PAPER, PEACH, PAPER], 70);
+shadow.parent = arrow; T(shadow).property('Position').setValue([0, 8]);
+shadow.moveAfter(arrow);
+function ripple(x, y, t) {
+  var r = comp.layers.addShape(); r.name = 'Ripple ' + t;
+  var g = r.property('Contents').addProperty('ADBE Vector Group');
+  g.property('Contents').addProperty('ADBE Vector Shape - Ellipse').property('Size').setValue([70, 70]);
+  var st = g.property('Contents').addProperty('ADBE Vector Graphic - Stroke');
+  st.property('Color').setValue(WINE); st.property('Stroke Width').setValue(6);
+  T(r).property('Position').setValue([x, y]); span(r, t, t + 0.5);
+  keys(T(r).property('Scale'), [t, t + 0.45], [[40, 40], [240, 240]], 60);
+  keys(T(r).property('Opacity'), [t, t + 0.45], [90, 0], 60);
+  r.moveAfter(shadow);
+}
+ripple(450, 968, 13.22); ripple(200, 968, 14.42);
 
 // ---- End card
 if (logo) {
@@ -264,8 +303,8 @@ sfx('whoosh.wav', 6.3, -10);       // phone swings in
 sfx('pop.wav', 6.95, -16); sfx('pop.wav', 8.4, -16); sfx('pop.wav', 10.05, -16); // tab chips
 sfx('tap.wav', 8.27, -10); sfx('tap.wav', 9.99, -10);   // + taps (new tab)
 sfx('whoosh.wav', 12.25, -12);     // zoom onto the tab strip
-sfx('tap.wav', 12.22, -10); sfx('tap.wav', 13.42, -10); // tab switches (Ps 23, then Gen 1)
-sfx('whoosh.wav', 14.75, -14);     // zoom out
+sfx('tap.wav', 13.21, -10); sfx('tap.wav', 14.41, -10); // the arrow's clicks (Ps 23, then Gen 1)
+sfx('whoosh.wav', 14.95, -14);     // zoom out
 sfx('whoosh.wav', 18.7, -12);      // phone drops away
 sfx('pop.wav', 19.0, -10);        // logo
 for (si = 0; si < ft.length; si++) sfx('pop.wav', ft[si], -16); // facts
