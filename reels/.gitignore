@@ -1,2 +1,5 @@
 # Rendered reels: rebuild them from the project, never commit them
 *-reel.mp4
+
+# Sound and music previews to pick from, not used by the build
+candidates/
