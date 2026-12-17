@@ -1,13 +1,13 @@
 # Terms of Service
 
 **App:** Bible (Android, package `mg.toutestaccompli.bible`), published by Tout est accompli.
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-17
 
 By installing or using the Bible app, you agree to these terms. If you don't agree, don't use the app.
 
 ## 1. The app
 
-The app lets you read and search Bibles, and keep bookmarks, highlights and notes. It is free, has no account and no ads. Its use of your data is described in the [Privacy Policy](privacy-policy.md).
+The app lets you read and search Bibles, and keep bookmarks, highlights and notes. It is free, has no account and no ads. It also runs as a web app installed from the website, which stores everything in your browser on your device. Its use of your data is described in the [Privacy Policy](privacy-policy.md).
 
 ## 2. Bible texts
 
