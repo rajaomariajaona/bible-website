@@ -1,7 +1,7 @@
 # Privacy Policy
 
-**App:** Bible (Android, package `mg.toutestaccompli.bible`), published by Tout est accompli.
-**Last updated:** 2026-11-28
+**App:** Bible (Android, package `mg.toutestaccompli.bible`, and the web app installed from the website, section 7), published by Tout est accompli.
+**Last updated:** 2026-12-17
 
 This policy explains what the Bible app does with your data. In short: the app has no account, no ads, no analytics and no tracking. Your data stays on your phone, unless you turn on Google Drive sync, which stores a copy in your own Google Drive.
 
@@ -56,14 +56,22 @@ The app's use of information received from Google APIs follows the [Google API S
 - **Notifications:** for the daily verse and sync messages (for example "notes to resolve").
 - **Run at startup:** to schedule the daily verse again after the phone restarts.
 
-## 6. Children
+## 6. The web demo
+
+The website also offers a demo of the app in your browser. It stores in your browser's private storage, on your device only: a copy of the King James Version with its search index (so the next visit needs no download), your bookmarks, highlights, notes, open tabs and reading position, and the display settings. They are kept apart from the installed app's (section 7) and do not carry over to it. On its first start the demo deletes what an older version of the demo stored (its tabs, theme and language choice). The demo loads everything from the website itself (no third-party request) and sends nothing about you anywhere. Clearing the site's data in your browser deletes all of it.
+
+## 7. The web app
+
+The website also offers the app itself, installed from your browser (Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad). Installed, it works like the Android app without Google Drive sync or updates: the Bibles you download, their search index, your bookmarks, highlights, notes, tabs and settings are stored in your browser's private storage, on your device only. It downloads Bibles from the same repositories as the Android app (section 2) and loads the app itself from the website; it sends nothing about you anywhere else. This storage belongs to the website's address, shared with the demo above. Clearing the site's data in your browser deletes all of it. Uninstalling the app may not: on iPhone and iPad removing it from the Home Screen deletes its data, but Chrome and Edge (on Android and on computers) may keep it until you clear the site's data. Use **Export** to keep a backup.
+
+## 8. Children
 
 The app collects no personal data, from children or anyone else.
 
-## 7. Changes to this policy
+## 9. Changes to this policy
 
 When the app's handling of data changes, this policy is updated and its date changes. The current version is always at this address.
 
-## 8. Contact
+## 10. Contact
 
 Questions about this policy: open an issue at [github.com/rajaomariajaona/bible-db/issues](https://github.com/rajaomariajaona/bible-db/issues), or use the links at [linktr.ee/_tout_est_accompli](https://linktr.ee/_tout_est_accompli).

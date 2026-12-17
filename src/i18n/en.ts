@@ -34,7 +34,7 @@ export default {
       description: 'The real Bible app running in your browser on the King James Version: tabs, quick go-to, search and highlights. Nothing is sent anywhere.',
     },
     title: 'Try the app',
-    lead: 'The real app, running in this page on the King James Version. Your tabs and place are remembered here; bookmarks, highlights and notes stay in the page until you close it. Nothing is sent anywhere.',
+    lead: 'The real app, running in this page on the King James Version. Your tabs, place, bookmarks, highlights and notes are kept in this browser. Nothing is sent anywhere.',
     start: 'Start the demo',
     loading: 'Starting the demo…',
     back: 'Back',
