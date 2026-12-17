@@ -1,4 +1,4 @@
-# Reel 6: Offline Bibles
+# Reel 5: Offline Bibles
 
 **Pain:** no signal, no Bible. **Payoff:** download once, read anywhere.
 

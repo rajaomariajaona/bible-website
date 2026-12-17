@@ -1,4 +1,4 @@
-# Reel 5: Highlights
+# Reel 4: Highlights
 
 **Pain:** you marked a verse once, and can't find it again. **Payoff:** brush highlights, a colour per theme, the Library gathers them.
 

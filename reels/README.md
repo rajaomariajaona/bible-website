@@ -101,10 +101,9 @@ scrcpy --no-audio --max-fps=60 --video-bit-rate=16M --record=tabs-01.mp4
 
 - [Reel 1: Tabs](01-tabs.md)
 - [Reel 2: Quick go-to](02-quick-go-to.md)
-- [Reel 3: Parallel reading](03-parallel-reading.md)
-- [Reel 4: Search](04-search.md)
-- [Reel 5: Highlights](05-highlights.md)
-- [Reel 6: Offline Bibles](06-offline-bibles.md)
+- [Reel 3: Study deeper](03-study-deeper.md)
+- [Reel 4: Highlights](04-highlights.md)
+- [Reel 5: Offline Bibles](05-offline-bibles.md)
 
 Each file has the shots to record and the timeline. The end card below is shared by all of them.
 
