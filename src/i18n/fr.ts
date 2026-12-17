@@ -34,7 +34,7 @@ const fr: typeof en = {
       description: "La vraie application Bible dans votre navigateur, sur la version King James : onglets, accès rapide, recherche et surlignages. Rien n'est envoyé nulle part.",
     },
     title: "Essayer l'application",
-    lead: "La vraie application, dans cette page, sur la version King James. Vos onglets et votre place sont retenus ici ; signets, surlignages et notes restent dans la page jusqu'à sa fermeture. Rien n'est envoyé nulle part.",
+    lead: "La vraie application, dans cette page, sur la version King James. Vos onglets, votre place, vos signets, surlignages et notes sont gardés dans ce navigateur. Rien n'est envoyé nulle part.",
     start: 'Lancer la démo',
     loading: 'Démarrage de la démo…',
     back: 'Retour',
