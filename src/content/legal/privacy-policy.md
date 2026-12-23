@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **App:** Bible (Android, package `mg.toutestaccompli.bible`, and the web app installed from the website, section 7), published by Tout est accompli.
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-23
 
 This policy explains what the Bible app does with your data. In short: the app has no account, no ads, no analytics and no tracking. Your data stays on your phone, unless you turn on Google Drive sync, which stores a copy in your own Google Drive.
 
@@ -10,6 +10,7 @@ This policy explains what the Bible app does with your data. In short: the app h
 The app keeps these on your phone, in its private storage:
 
 - **Your study data:** bookmarks, highlights, notes, open tabs and app preferences.
+- **The last image you scanned** for a Bible reference (section 5).
 - **Display settings:** theme, font, text size and similar choices.
 - **Downloaded Bibles** and their search index.
 - **Your Bible repositories:** the list of repositories you added, with their order and on/off state.
@@ -25,7 +26,7 @@ The app connects to the internet only for these:
 |------|-------|-----------|
 | Bible catalog and Bible downloads | GitHub (`raw.githubusercontent.com`), and any other repository you add yourself | Standard HTTP request (your IP address, the file asked for) |
 | Checking for and downloading app updates | Cloudflare, to check GitHub releases for a new version, and GitHub to download it | Standard HTTP request, including the app's name as user agent |
-| Google Drive sync (optional, off by default) | Google (`www.googleapis.com`; `oauth2.googleapis.com` to give the access back) | See section 3 |
+| Google Drive sync (optional, off by default) | Google (`www.googleapis.com`; `oauth2.googleapis.com` to give the access back; `accounts.google.com` to sign in from the web app) | See section 3 |
 | Links you tap (for example in About) | The site you open, in your browser | Whatever your browser sends |
 
 These services see your IP address like any website does, and handle it under their own privacy policies: [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Cloudflare](https://www.cloudflare.com/privacypolicy/), [Google](https://policies.google.com/privacy). The app sends no identifier, account or study data in these requests.
@@ -37,7 +38,8 @@ If you connect a Google account in **Settings › Data and backup › Google Dri
 - **Permission asked:** only `drive.appdata`. This gives the app access to a hidden folder in your Google Drive that only this app can see. The app cannot see, read or change any of your other Drive files.
 - **What is stored there:** a file `sync.json` with the categories you chose to sync (bookmarks, highlights, notes, tabs and app preferences, and the addresses of your Bible repositories), the deletions needed to sync them, and the random device identifiers of your devices. While a sync runs, a short-lived lock file `lock-<device>.json` is also stored there.
 - **Why:** only to keep your study data the same on your devices. It is not used for anything else, not shown to anyone, and not sent to the developer. It is not encrypted by the app beyond Google's own storage protection.
-- **Sign-in:** Google Play Services handles the sign-in. The app gets a short-lived access token for each sync and doesn't save it.
+- **Sign-in:** on Android, Google Play Services handles the sign-in. The app gets a short-lived access token for each sync and doesn't save it.
+- **In the web app:** the page goes to Google's sign-in (`accounts.google.com`) and comes back with a short-lived access token for `drive.appdata`, plus your email address (`email`, shown in Settings). The token stays in the page's memory only, is never saved, and is gone when you close the app; your browser only keeps, for 10 minutes, a random code that checks the answer comes from your own sign-in. There is no background sync: when you open the app and a sync is due, it offers to sync in one tap. Disconnecting gives the access back to Google if the app still holds the token.
 - **Restoring on a new device:** on the first screen, **Restore from Google Drive** reads `sync.json` once to restore your data on this phone. The app gives the access back to Google right away. To keep syncing, turn the sync on in Settings.
 - **Background sync:** if you choose an interval, Android runs the sync in the background, also when the app is closed.
 - **Stopping:** turn off a category, or disconnect, in the same settings page. Disconnecting stops all syncing; the file already in Drive stays until you delete it.
@@ -54,6 +56,7 @@ The app's use of information received from Google APIs follows the [Google API S
 - **Internet:** for the requests in section 2.
 - **Install packages:** to install an app update you accepted.
 - **Notifications:** for the daily verse and sync messages (for example "notes to resolve").
+- **Camera:** to scan a printed Bible reference, only while the scanner is open. The photo you take, or a picture you choose, is read on your phone and never sent. The app keeps only the last one, in its private storage, so you can open it again: until you scan another, delete it in the scanner, or Android clears the app's cache.
 - **Run at startup:** to schedule the daily verse again after the phone restarts.
 
 ## 6. The web demo
@@ -62,7 +65,7 @@ The website also offers a demo of the app in your browser. It stores in your bro
 
 ## 7. The web app
 
-The website also offers the app itself, installed from your browser (Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad). Installed, it works like the Android app without Google Drive sync or updates: the Bibles you download, their search index, your bookmarks, highlights, notes, tabs and settings are stored in your browser's private storage, on your device only. It downloads Bibles from the same repositories as the Android app (section 2) and loads the app itself from the website; it sends nothing about you anywhere else. This storage belongs to the website's address, shared with the demo above. Clearing the site's data in your browser deletes all of it. Uninstalling the app may not: on iPhone and iPad removing it from the Home Screen deletes its data, but Chrome and Edge (on Android and on computers) may keep it until you clear the site's data. Use **Export** to keep a backup.
+The website also offers the app itself, installed from your browser (Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad). Installed, it works like the Android app without updates, and with Google Drive sync as section 3 describes: the Bibles you download, their search index, your bookmarks, highlights, notes, tabs and settings are stored in your browser's private storage, on your device only (and in your own Google Drive if you turn on sync). It downloads Bibles from the same repositories as the Android app (section 2) and loads the app itself from the website; apart from Google Drive sync if you use it, it sends nothing about you anywhere else. This storage belongs to the website's address, shared with the demo above. Clearing the site's data in your browser deletes all of it. Uninstalling the app may not: on iPhone and iPad removing it from the Home Screen deletes its data, but Chrome and Edge (on Android and on computers) may keep it until you clear the site's data. Use **Export** to keep a backup.
 
 ## 8. Children
 
