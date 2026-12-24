@@ -6,7 +6,7 @@ export default {
     description:
       'A free Android Bible reader by Tout est accompli: passages in tabs, type a verse to jump there, brush highlights, offline Bibles. No account, no ads, no tracking.',
   },
-  nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/', phone3d: '3D phone' },
+  nav: { download: 'Download', webApp: 'Install as web app (iOS)', switchLabel: 'Français', switchHref: '/fr/', phone3d: '3D phone' },
   // Scripture set as display type. KJV and Louis Segond 1910, both public domain and both in the app.
   verses: {
     coworkers: { before: 'For we are ', mark: 'labourers together with God', after: '.', ref: '1 Corinthians 3:9' },
@@ -34,7 +34,7 @@ export default {
       description: 'The real Bible app running in your browser on the King James Version: tabs, quick go-to, search and highlights. Nothing is sent anywhere.',
     },
     title: 'Try the app',
-    lead: 'The real app, running in this page on the King James Version. Your tabs and place are remembered here; bookmarks, highlights and notes stay in the page until you close it. Nothing is sent anywhere.',
+    lead: 'The real app, running in this page on the King James Version. Your tabs, place, bookmarks, highlights and notes are kept in this browser. Nothing is sent anywhere.',
     start: 'Start the demo',
     loading: 'Starting the demo…',
     back: 'Back',

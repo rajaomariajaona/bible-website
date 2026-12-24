@@ -1,10 +1,10 @@
 # Bible, by Tout est accompli
 
-> Bible is a free Android Bible reader (Android 7.0 or later), in English and French. No account, no ads, no analytics, no tracking. Bibles are downloaded once from repositories, then read offline.
+> Bible is a free Android Bible reader (Android 7.0 or later), in English and French. No account, no ads, no analytics, no tracking. Bibles are downloaded once from repositories, then read offline. Downloads continue in the background when the app is closed.
 
 Features: tabs for several passages and versions at once, Quick go-to (type a short reference such as `jn 3 16`), parallel reading of two versions, full-text search, highlights painted with a brush, bookmarks, notes, a daily verse with a home-screen widget, optional Google Drive sync, backup export and import, Classic and Crayon styles in light and dark.
 
-The app is installed from its APK, outside any app store. Updates then arrive inside the app.
+The Android app is installed from its APK, outside any app store. Updates then arrive inside the app. It can also be installed from the browser as a web app: Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad.
 
 ## Pages
 
@@ -15,6 +15,7 @@ The app is installed from its APK, outside any app store. Updates then arrive in
 ## Download
 
 - [Android APK](https://github.com/rajaomariajaona/bible-db/releases/latest/download/bible-by-tout-est-accompli.apk): latest release, with a `.sha256` file next to it
+- [Web app](https://bible-by-tout-est-accompli.pages.dev/app/): install guide for your browser
 
 ## Legal
 

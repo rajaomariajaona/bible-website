@@ -91,7 +91,7 @@ const available = existsSync('public/app/flutter_bootstrap.js');
     border: 0;
     border-radius: 999px;
     background: var(--primary);
-    color: var(--on-primary, #fff);
+    color: var(--surface);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -193,6 +193,8 @@ const available = existsSync('public/app/flutter_bootstrap.js');
       button.textContent = button.dataset.loading ?? '';
       // The app's bootstrap starts at once unless told the page does it.
       (window as unknown as { bibleDemoManualStart: boolean }).bibleDemoManualStart = true;
+      // One build, two modes: this page runs the demo (KJV), /app/ the installed app.
+      (window as unknown as { bibleDemoMode: boolean }).bibleDemoMode = true;
       await loadScript(`${BASE}flutter_bootstrap.js`);
       const loader = (window as unknown as { _flutter: { loader: Loader } })._flutter.loader;
       await loader.load({
@@ -213,7 +215,7 @@ const available = existsSync('public/app/flutter_bootstrap.js');
       });
     });
 
-    // The app sets `window.bibleDemo` when it starts (lib/web_demo/navigation in the app repo).
+    // The app sets `window.bibleDemo` when it starts (lib/web/demo/navigation in the app repo).
     type Keys = Record<'back' | 'home', () => void>;
     keys?.addEventListener('click', (e) => {
       const key = (e.target as Element).closest<HTMLElement>('[data-key]')?.dataset.key as keyof Keys | undefined;

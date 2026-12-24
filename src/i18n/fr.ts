@@ -8,7 +8,7 @@ const fr: typeof en = {
     description:
       'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage.',
   },
-  nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
+  nav: { download: 'Télécharger', webApp: 'Installer l’app web (iOS)', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
   verses: {
     coworkers: { before: 'Car nous sommes ', mark: 'ouvriers avec Dieu', after: '.', ref: '1 Corinthiens 3:9' },
   },
@@ -34,7 +34,7 @@ const fr: typeof en = {
       description: "La vraie application Bible dans votre navigateur, sur la version King James : onglets, accès rapide, recherche et surlignages. Rien n'est envoyé nulle part.",
     },
     title: "Essayer l'application",
-    lead: "La vraie application, dans cette page, sur la version King James. Vos onglets et votre place sont retenus ici ; signets, surlignages et notes restent dans la page jusqu'à sa fermeture. Rien n'est envoyé nulle part.",
+    lead: "La vraie application, dans cette page, sur la version King James. Vos onglets, votre place, vos signets, surlignages et notes sont gardés dans ce navigateur. Rien n'est envoyé nulle part.",
     start: 'Lancer la démo',
     loading: 'Démarrage de la démo…',
     back: 'Retour',
