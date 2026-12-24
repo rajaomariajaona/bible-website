@@ -67,6 +67,8 @@ input:focus-visible {
 /* Feature steps: tall enough for the phone to dwell on each screen. */
 .step {
   display: grid;
+  /* Not auto: Safari would widen the column to the go-to input's own width. */
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 2.5rem;
   padding-top: 12vh;

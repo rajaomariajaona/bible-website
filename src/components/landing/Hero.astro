@@ -599,6 +599,8 @@ const t = copy(lang);
   @media (max-width: 959px) {
     .hero {
       min-height: 0;
+      /* The rings are wider than a phone screen. */
+      overflow-x: clip;
     }
 
     .hero-stage {
