@@ -1,7 +1,7 @@
 ---
 import QRCode from 'qrcode';
 import { copy, type Lang } from '../../i18n';
-import { APK, RELEASES } from './data';
+import { APK, RELEASES, WEB_APP } from './data';
 import DownloadButton from './DownloadButton.astro';
 import Footer from './Footer.astro';
 import { shot } from './shots';
@@ -22,6 +22,7 @@ const qr = await QRCode.toString(APK, { type: 'svg', margin: 0, errorCorrectionL
       <p>{t.download.body}</p>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
         <DownloadButton href={APK} label={t.download.cta} />
+        <a class="more" href={WEB_APP}>{t.nav.webApp}</a>
         <a class="more" href={`${APK}.sha256`}>{t.download.checksum}</a>
         <a class="more" href={RELEASES}>{t.download.notes}</a>
       </div>

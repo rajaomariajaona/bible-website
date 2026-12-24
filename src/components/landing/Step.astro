@@ -50,7 +50,9 @@ const pose = c.length > 1 ? `side-${j}` : (s.pose ?? (i % 2 === 0 ? 'feature' : 
   </div>
   {shot(lang, s.shot) && (
     <div class="panel shot-inline-row flex gap-4">
-      <Shot lang={lang} name={s.shot} alt={t.alt[s.shot] ?? ''} sizes="(min-width: 640px) 300px, 70vw" />
+      <Shot lang={lang} name={s.shot} alt={t.alt[s.shot] ?? ''} sizes="(min-width: 640px) 300px, 70vw">
+        <button class="try solid on-shot" type="button" data-try>{t.hero.try}</button>
+      </Shot>
     </div>
   )}
 </section>
@@ -62,6 +64,22 @@ const pose = c.length > 1 ? `side-${j}` : (s.pose ?? (i % 2 === 0 ? 'feature' : 
     position: absolute;
     inset-inline: 0;
     visibility: hidden;
+  }
+
+  /* Across the phone's bottom edge, narrow enough for the smallest phone. */
+  .shot-inline-row .on-shot {
+    position: absolute;
+    z-index: 3;
+    inset: auto 0 -1rem;
+    width: max-content;
+    margin-inline: auto;
+    padding: 0.8rem 1.2rem;
+    font-size: 1rem;
+  }
+
+  /* In the deck a low window would cut the phone and its button: fit it in the panel (page and panel paddings off). */
+  :global(.deck-on) .shot-inline-row :global(.shot-inline) {
+    width: min(300px, calc((100svh - 13rem) * 778 / 1622));
   }
 
   /* Inline screenshots (phones, narrow screens, reduced motion). */

@@ -2,6 +2,8 @@ import type en from '../../i18n/en';
 
 export const RELEASES = 'https://github.com/rajaomariajaona/bible-db/releases/latest';
 export const APK = `${RELEASES}/download/bible-by-tout-est-accompli.apk`;
+// The web app's own page: in a browser tab it is the install guide, for each browser.
+export const WEB_APP = '/app/';
 
 export type StepId = keyof typeof en.steps;
 export interface Step {

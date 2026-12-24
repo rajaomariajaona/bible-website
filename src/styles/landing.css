@@ -167,6 +167,33 @@ h2 {
   }
 }
 
+/* The outlined button; solid where it lies over a phone. */
+.try {
+  padding: 0.95rem 1.5rem;
+  border: 1.5px solid var(--wine);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wine);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.try:hover {
+  background: color-mix(in srgb, var(--wine) 10%, transparent);
+}
+
+.try.solid {
+  background: var(--paper);
+  box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--wine) 45%, transparent);
+}
+
+.try.solid:hover {
+  background: var(--peach-pale);
+}
+
 .more {
   color: var(--wine);
   text-underline-offset: 0.25em;

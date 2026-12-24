@@ -1,6 +1,6 @@
 ---
 import { copy, type Lang } from '../../i18n';
-import { APK } from './data';
+import { APK, WEB_APP } from './data';
 import DemoApp from '../DemoApp.astro';
 import DownloadButton from './DownloadButton.astro';
 import Shot from './Shot.astro';
@@ -20,7 +20,7 @@ const t = copy(lang);
     <p class="lead">{t.hero.lead}</p>
     <div class="flex flex-wrap items-center justify-center gap-3">
       <DownloadButton href={APK} label={t.hero.cta} />
-      <button class="try" type="button" data-try>{t.hero.try}</button>
+      <a class="try" href={WEB_APP}>{t.nav.webApp}</a>
     </div>
     <ul class="facts flex flex-wrap justify-center gap-x-5 gap-y-2" role="list">
       {t.hero.facts.map((f) => <li>{f}</li>)}
@@ -89,6 +89,11 @@ const t = copy(lang);
   </div>
 </section>
 
+<!-- Outside the hero: the 3D phone's canvas is drawn over the pages, and would cover it. -->
+<div class="try-app flex justify-center items-end">
+  <button class="try solid" type="button" data-try>{t.hero.try}</button>
+</div>
+
 <dialog class="try-dialog" data-try-dialog aria-labelledby="try-title">
   <div class="try-room grid px-6 sm:px-10" data-try-room>
     <div class="try-copy flex flex-col gap-5">
@@ -107,10 +112,12 @@ const t = copy(lang);
 <script>
   // The demo loads only on the first open: DemoApp's start button is clicked for the visitor.
   const dialog = document.querySelector<HTMLDialogElement>('[data-try-dialog]');
-  document.querySelector('[data-try]')?.addEventListener('click', () => {
-    dialog?.showModal();
-    dialog?.querySelector<HTMLButtonElement>('.start:not([disabled])')?.click();
-  });
+  document.querySelectorAll('[data-try]').forEach((button) =>
+    button.addEventListener('click', () => {
+      dialog?.showModal();
+      dialog?.querySelector<HTMLButtonElement>('.start:not([disabled])')?.click();
+    }),
+  );
   // The deck listens on window: nothing done inside the dialog may turn its pages.
   for (const type of ['wheel', 'keydown', 'touchstart', 'touchmove', 'touchend']) dialog?.addEventListener(type, (e) => e.stopPropagation());
   dialog?.querySelector('[data-try-close]')?.addEventListener('click', () => dialog.close());
@@ -120,20 +127,31 @@ const t = copy(lang);
 </script>
 
 <style>
-  .try {
-    padding: 0.95rem 1.5rem;
-    border: 1.5px solid var(--wine);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--wine);
-    font: inherit;
-    font-weight: 700;
-    font-size: 1.1rem;
-    cursor: pointer;
+  /* No height of its own: the button rises over the bottom of the hero's phone. */
+  .try-app {
+    position: relative;
+    z-index: 3;
+    height: 0;
   }
 
-  .try:hover {
-    background: color-mix(in srgb, var(--wine) 10%, transparent);
+  .try-app .try {
+    margin-bottom: 1.25rem;
+  }
+
+  :global(.deck-on) .try-app {
+    position: fixed;
+    inset: auto 0 0;
+  }
+
+  /* With the 3D phone it follows it from page to page (stage.ts sets the offsets). */
+  :global(.stage-on) .try-app {
+    translate: var(--phone-x, 0) var(--phone-y, 0);
+  }
+
+  /* Without it, the other pages' own phones carry the button (Step.astro). */
+  :global(.deck-on:not(.stage-on)) .hero:not(:global(.is-active)) ~ .try-app,
+  :global(.stage-on:not(.stage-ready)) .try-app {
+    visibility: hidden;
   }
 
   /* The demo opens as a dark room over the page: ink wash and blur push the page and the 3D phone back. */

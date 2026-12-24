@@ -8,7 +8,7 @@ const fr: typeof en = {
     description:
       'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage.',
   },
-  nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
+  nav: { download: 'Télécharger', webApp: 'Installer l’app web (iOS)', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
   verses: {
     coworkers: { before: 'Car nous sommes ', mark: 'ouvriers avec Dieu', after: '.', ref: '1 Corinthiens 3:9' },
   },

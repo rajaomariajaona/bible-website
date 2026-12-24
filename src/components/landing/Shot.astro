@@ -23,6 +23,7 @@ const flat = shot(lang, name);
       <Image class="skin" src={skin} alt="" widths={[360, 720]} sizes={sizes} loading={loading} />
       <Image class="screen" src={flat} alt={alt} widths={[360, 720]} sizes={sizes} loading={loading} />
       <span class="pill" aria-hidden="true" />
+      <slot />
     </figure>
   )
 }

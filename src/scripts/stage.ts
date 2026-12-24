@@ -288,6 +288,19 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
   });
   const tilt = { x: 0, y: 0 };
 
+  // The "try the app" button rides on the phone's bottom edge: kept on screen when that edge is below
+  // it (the hero), and leaving with the phone when it goes away. No bobbing, so it stays easy to click.
+  const tryApp = document.querySelector<HTMLElement>('.try-app');
+  function placeTry() {
+    const k = view.visH / view.h;
+    const y = view.h / 2 - (pose.y + pose.lift) / k;
+    const half = (PHONE_H * pose.scale) / 2 / k;
+    const rest = view.h - 20; // the button's own margin from the screen's bottom
+    const bottom = Math.max(Math.min(y + half + 30, rest), y - half + 120);
+    tryApp?.style.setProperty('--phone-x', `${(pose.x / k).toFixed(1)}px`);
+    tryApp?.style.setProperty('--phone-y', `${(bottom - rest).toFixed(1)}px`);
+  }
+
   let running = true;
   document.addEventListener('visibilitychange', () => {
     running = !document.hidden;
@@ -302,6 +315,7 @@ export async function startStage(canvas: HTMLCanvasElement, shots: Record<string
     phone.position.set(pose.x, pose.y + pose.lift + Math.sin(t * 0.9) * 0.035, 0);
     phone.rotation.set(pose.rx + tilt.x, pose.ry + pose.flip + tilt.y, Math.sin(t * 0.6) * 0.015);
     phone.scale.setScalar(pose.scale);
+    placeTry();
     shadow.position.x = pose.x + 0.15;
     shadow.position.y = pose.y + pose.lift * 0.6 - 0.15;
     // Switched off from the header: keep the loop, skip the GPU work.
