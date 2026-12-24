@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **App:** Bible (Android, package `mg.toutestaccompli.bible`, and the web app installed from the website, section 7), published by Tout est accompli.
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-24
 
 This policy explains what the Bible app does with your data. In short: the app has no account, no ads, no analytics and no tracking. Your data stays on your phone, unless you turn on Google Drive sync, which stores a copy in your own Google Drive.
 
@@ -49,13 +49,15 @@ The app's use of information received from Google APIs follows the [Google API S
 
 ## 4. Backup files
 
-**Export** writes a file with your study data to the place you choose. **Import** reads a file you pick. The app sends neither anywhere. Keep exported files safe: they contain your notes in plain text.
+**Export** writes a file with your study data to the place you choose. **Import** reads a file you pick. The app sends neither anywhere. While an import downloads its Bibles, the app keeps a copy of the file, or of the data restored from Google Drive, in its private storage, to continue if it is closed. The copy is deleted when the import ends or you discard it. Keep exported files safe: they contain your notes in plain text.
 
 ## 5. Android permissions
 
 - **Internet:** for the requests in section 2.
 - **Install packages:** to install an app update you accepted.
-- **Notifications:** for the daily verse and sync messages (for example "notes to resolve").
+- **Notifications:** for the daily verse, sync messages (for example "notes to resolve") and the progress of Bible downloads.
+- **Foreground service** (type "data sync"): to finish a Bible download or a rebuild of the search index after you leave the app, with a notification while it runs. It makes the same requests as with the app open (section 2).
+- **Prevent the phone from sleeping:** so that this work goes on with the screen off. It is used only while a download or a rebuild runs.
 - **Camera:** to scan a printed Bible reference, only while the scanner is open. The photo you take, or a picture you choose, is read on your phone and never sent. The app keeps only the last one, in its private storage, so you can open it again: until you scan another, delete it in the scanner, or Android clears the app's cache.
 - **Run at startup:** to schedule the daily verse again after the phone restarts.
 
@@ -65,7 +67,7 @@ The website also offers a demo of the app in your browser. It stores in your bro
 
 ## 7. The web app
 
-The website also offers the app itself, installed from your browser (Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad). Installed, it works like the Android app without updates, and with Google Drive sync as section 3 describes: the Bibles you download, their search index, your bookmarks, highlights, notes, tabs and settings are stored in your browser's private storage, on your device only (and in your own Google Drive if you turn on sync). It downloads Bibles from the same repositories as the Android app (section 2) and loads the app itself from the website; apart from Google Drive sync if you use it, it sends nothing about you anywhere else. This storage belongs to the website's address, shared with the demo above. Clearing the site's data in your browser deletes all of it. Uninstalling the app may not: on iPhone and iPad removing it from the Home Screen deletes its data, but Chrome and Edge (on Android and on computers) may keep it until you clear the site's data. Use **Export** to keep a backup.
+The website also offers the app itself, installed from your browser (Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad). Installed, it works like the Android app without updates, and with Google Drive sync as section 3 describes: the Bibles you download, their search index, your bookmarks, highlights, notes, tabs and settings are stored in your browser's private storage, on your device only (and in your own Google Drive if you turn on sync). It downloads Bibles from the same repositories as the Android app (section 2) and loads the app itself from the website; apart from Google Drive sync if you use it, it sends nothing about you anywhere else. If you scan a printed Bible reference, your browser asks before the app uses the camera. The photo you take, or a picture you choose, is read in your browser and never sent; the app keeps only the last one, in memory, until you scan another, delete it in the scanner or close the app. This storage belongs to the website's address, shared with the demo above. Clearing the site's data in your browser deletes all of it. Uninstalling the app may not: on iPhone and iPad removing it from the Home Screen deletes its data, but Chrome and Edge (on Android and on computers) may keep it until you clear the site's data. Use **Export** to keep a backup.
 
 ## 8. Children
 
