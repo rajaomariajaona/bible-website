@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **App:** Bible (Android, package `mg.toutestaccompli.bible`, and the web app installed from the website, section 7), published by Tout est accompli.
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 
 This policy explains what the Bible app does with your data. In short: the app has no account, no ads, no analytics and no tracking. Your data stays on your phone, unless you turn on Google Drive sync, which stores a copy in your own Google Drive.
 
@@ -25,7 +25,8 @@ The app connects to the internet only for these:
 | What | Where | Data sent |
 |------|-------|-----------|
 | Bible catalog and Bible downloads | GitHub (`raw.githubusercontent.com`), and any other repository you add yourself | Standard HTTP request (your IP address, the file asked for) |
-| Checking for and downloading app updates | Cloudflare, to check GitHub releases for a new version, and GitHub to download it | Standard HTTP request, including the app's name as user agent |
+| Checking for and downloading app updates (version from GitHub) | Cloudflare, to check GitHub releases for a new version, and GitHub to download it | Standard HTTP request, including the app's name as user agent |
+| Checking for and installing app updates (version from Google Play) | Google Play, through the Play Store app on your phone | What the Play Store sends for any app it updates |
 | Google Drive sync (optional, off by default) | Google (`www.googleapis.com`; `oauth2.googleapis.com` to give the access back; `accounts.google.com` to sign in from the web app) | See section 3 |
 | Links you tap (for example in About) | The site you open, in your browser | Whatever your browser sends |
 
@@ -54,7 +55,7 @@ The app's use of information received from Google APIs follows the [Google API S
 ## 5. Android permissions
 
 - **Internet:** for the requests in section 2.
-- **Install packages:** to install an app update you accepted.
+- **Install packages** (only in the version downloaded from GitHub): to install an app update you accepted.
 - **Notifications:** for the daily verse, sync messages (for example "notes to resolve") and the progress of Bible downloads.
 - **Foreground service** (type "data sync"): to finish a Bible download or a rebuild of the search index after you leave the app, with a notification while it runs. It makes the same requests as with the app open (section 2).
 - **Prevent the phone from sleeping:** so that this work goes on with the screen off. It is used only while a download or a rebuild runs.
