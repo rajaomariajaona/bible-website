@@ -112,8 +112,9 @@ const appShot = (name: string, lang: string) => {
   return existsSync(own) ? own : `${SHOTS}/${name}.png`;
 };
 
-rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT);
+// Not all of OUT: the video of `just play-video` is there too.
+rmSync(`${OUT}/screenshots`, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
 icon();
 for (const { lang, steps, hero } of [en, fr]) {
   featureGraphic(lang, `${hero.title.before.trim()}\\n${hero.title.mark}`, appShot('reader', lang));

@@ -15,6 +15,7 @@ pnpm build      # static build to dist/
 pnpm preview    # serve dist/
 pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 just play-store  # the images of the Google Play listing, with ImageMagick 7
+just play-video  # the foreground service video for Play Console, recorded on an emulator
 ```
 
 ## Landing page
@@ -35,6 +36,8 @@ just play-store  # the images of the Google Play listing, with ImageMagick 7
 ## Google Play listing
 
 `just play-store` draws every image of the listing into `play-store/`, which is not in git: the icon, the feature graphics and the phone screenshots, in English and French (`scripts/play-store.ts`). The texts come from `src/i18n`, the colours from `global.css`, the screens from `src/assets/screenshots/`; a screen without a `-fr.png` shows in English in the French set. The phone insets are those of `Shot.astro`. Run it again after new screenshots or a text change, then upload the images in Play Console.
+
+`just play-video` records the video Play Console asks for the `dataSync` foreground service (`scripts/play-video.sh`, which says how to prepare the emulator), into `play-store/` too. It taps at fixed places: check them when the app's Manage Bibles page changes. Upload it to YouTube as unlisted.
 
 ## Legal pages
 
