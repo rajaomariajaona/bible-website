@@ -9,7 +9,8 @@ const isolation = {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://bible-by-tout-est-accompli.pages.dev',
+  // The only place the site's address is written. SITE_URL (a build variable) overrides it.
+  site: process.env.SITE_URL || 'https://bible.tout-est-accompli.site',
   integrations: [UnoCSS()],
   i18n: { locales: ['en', 'fr'], defaultLocale: 'en' },
   // public/_headers only applies on Cloudflare Pages: give dev and preview the same
