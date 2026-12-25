@@ -14,7 +14,7 @@ The app keeps these on your phone, in its private storage:
 - **Display settings:** theme, font, text size and similar choices.
 - **Downloaded Bibles** and their search index.
 - **Your Bible repositories:** the list of repositories you added, with their order and on/off state.
-- **Sync settings**, if you use Google Drive sync: which categories sync, the interval, the last sync time and error, and a random device identifier.
+- **Sync settings**, if you use Google Drive sync: which categories sync, the interval, the last sync time and error, a random device identifier, and the email address of the connected Google account, to show it in Settings. Disconnecting deletes the address.
 
 The developer never receives this data. Uninstalling the app or clearing its data deletes it.
 
@@ -36,7 +36,7 @@ These services see your IP address like any website does, and handle it under th
 
 If you connect a Google account in **Settings › Data and backup › Google Drive sync**:
 
-- **Permission asked:** only `drive.appdata`. This gives the app access to a hidden folder in your Google Drive that only this app can see. The app cannot see, read or change any of your other Drive files.
+- **Permissions asked:** `drive.appdata` and `email`. The first gives the app access to a hidden folder in your Google Drive that only this app can see. The app cannot see, read or change any of your other Drive files. The second gives your email address, only to show in Settings which account is connected and to suggest it when you sign in again from the web app. It is never sent to the developer.
 - **What is stored there:** a file `sync.json` with the categories you chose to sync (bookmarks, highlights, notes, tabs and app preferences, and the addresses of your Bible repositories), the deletions needed to sync them, and the random device identifiers of your devices. While a sync runs, a short-lived lock file `lock-<device>.json` is also stored there.
 - **Why:** only to keep your study data the same on your devices. It is not used for anything else, not shown to anyone, and not sent to the developer. It is not encrypted by the app beyond Google's own storage protection.
 - **Sign-in:** on Android, Google Play Services handles the sign-in. The app gets a short-lived access token for each sync and doesn't save it.
@@ -72,7 +72,7 @@ The website also offers the app itself, installed from your browser (Chrome, Edg
 
 ## 8. Children
 
-The app collects no personal data, from children or anyone else.
+The developer receives no personal data, from children or anyone else. The only study data that leaves the device is what you choose to sync to your own Google Drive (section 3).
 
 ## 9. Changes to this policy
 
