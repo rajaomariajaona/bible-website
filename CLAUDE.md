@@ -14,6 +14,7 @@ pnpm dev        # dev server
 pnpm build      # static build to dist/
 pnpm preview    # serve dist/
 pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
+just play-store  # the images of the Google Play listing, with ImageMagick 7
 ```
 
 ## Landing page
@@ -30,6 +31,10 @@ pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 - `src/llms.txt` (served at `/llms.txt`) is the plain Markdown summary for AI agents: what the app does, and links to the pages, the APK and the legal docs. Update it whenever a feature ships, a page or route is added, moved or removed, or the download link changes. Same rule as the landing: shipped facts only.
 - `src/pages/404.astro` must stay: without it Cloudflare Pages serves the landing's HTML with a 200 for every unknown path (including `/.well-known/*`).
 - SEO lives in `Base.astro`: canonical URL, absolute `hreflang` links (the page itself, the other language, `x-default` English), and the landing's `MobileApplication` JSON-LD built in `Landing.astro` (facts only: never add a rating or review). `src/pages/sitemap.xml.ts` lists the same alternates.
+
+## Google Play listing
+
+`just play-store` draws every image of the listing into `play-store/`, which is not in git: the icon, the feature graphics and the phone screenshots, in English and French (`scripts/play-store.ts`). The texts come from `src/i18n`, the colours from `global.css`, the screens from `src/assets/screenshots/`; a screen without a `-fr.png` shows in English in the French set. The phone insets are those of `Shot.astro`. Run it again after new screenshots or a text change, then upload the images in Play Console.
 
 ## Legal pages
 

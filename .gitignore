@@ -1,5 +1,7 @@
 # build output
 dist/
+# Google Play listing images (just play-store)
+/play-store/
 # generated types
 .astro/
 
