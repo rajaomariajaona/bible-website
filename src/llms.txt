@@ -8,16 +8,16 @@ The Android app is installed from its APK, outside any app store. Updates then a
 
 ## Pages
 
-- [Home (English)](https://bible-by-tout-est-accompli.pages.dev/): what the app does, with real screenshots
-- [Accueil (français)](https://bible-by-tout-est-accompli.pages.dev/fr/): the same page in French
-- [Try the app](https://bible-by-tout-est-accompli.pages.dev/demo/): the real app running in the browser on the King James Version
+- [Home (English)]({site}/): what the app does, with real screenshots
+- [Accueil (français)]({site}/fr/): the same page in French
+- [Try the app]({site}/demo/): the real app running in the browser on the King James Version
 
 ## Download
 
 - [Android APK](https://github.com/rajaomariajaona/bible-db/releases/latest/download/bible-by-tout-est-accompli.apk): latest release, with a `.sha256` file next to it
-- [Web app](https://bible-by-tout-est-accompli.pages.dev/app/): install guide for your browser
+- [Web app]({site}/app/): install guide for your browser
 
 ## Legal
 
-- [Privacy policy](https://bible-by-tout-est-accompli.pages.dev/privacy-policy)
-- [Terms of service](https://bible-by-tout-est-accompli.pages.dev/terms-of-service)
+- [Privacy policy]({site}/privacy-policy)
+- [Terms of service]({site}/terms-of-service)

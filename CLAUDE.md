@@ -14,6 +14,8 @@ pnpm dev        # dev server
 pnpm build      # static build to dist/
 pnpm preview    # serve dist/
 pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
+just play-store  # the images of the Google Play listing, with ImageMagick 7
+just play-video  # the foreground service video for Play Console, recorded on an emulator
 ```
 
 ## Landing page
@@ -26,9 +28,16 @@ pnpm check:uno  # proves the UnoCSS blocklist keeps utilities to layout
 - The Quick go-to demo (`src/scripts/goto.ts`) types sample references until the visitor focuses it. Its suggestions come from the app's own go-to engine, the wasm build in `public/app/quick-go-to/` (part of the web demo submodule), linked in `package.json` as `bible-quick-go-to-wasm` and loaded only when the page runs.
 - The download links point at `releases/latest/download/bible-by-tout-est-accompli.apk` on the public `bible-db` repo, so they never go stale. No version number is shown.
 - `public/og.png` and `public/og-fr.png` are the 1200×630 link-preview cards (Open Graph tags in `Base.astro`). They are static renders of the site's type and palette with `reader.png` / `reader-fr.png`, so remake them if the hero copy or the reader shot changes.
-- `public/llms.txt` is the plain Markdown summary for AI agents: what the app does, and links to the pages, the APK and the legal docs. Update it whenever a feature ships, a page or route is added, moved or removed, or the download link changes. Same rule as the landing: shipped facts only.
+- The site's address is written once, as `site` in `astro.config.mjs`; the `SITE_URL` build variable overrides it. Never hardcode it elsewhere: use `Astro.site`, or `{site}` in `src/llms.txt`.
+- `src/llms.txt` (served at `/llms.txt`) is the plain Markdown summary for AI agents: what the app does, and links to the pages, the APK and the legal docs. Update it whenever a feature ships, a page or route is added, moved or removed, or the download link changes. Same rule as the landing: shipped facts only.
 - `src/pages/404.astro` must stay: without it Cloudflare Pages serves the landing's HTML with a 200 for every unknown path (including `/.well-known/*`).
 - SEO lives in `Base.astro`: canonical URL, absolute `hreflang` links (the page itself, the other language, `x-default` English), and the landing's `MobileApplication` JSON-LD built in `Landing.astro` (facts only: never add a rating or review). `src/pages/sitemap.xml.ts` lists the same alternates.
+
+## Google Play listing
+
+`just play-store` draws every image of the listing into `play-store/`, which is not in git: the icon, the feature graphics and the phone screenshots, in English and French (`scripts/play-store.ts`). The texts come from `src/i18n`, the colours from `global.css`, the screens from `src/assets/screenshots/`; a screen without a `-fr.png` shows in English in the French set. The phone insets are those of `Shot.astro`. Run it again after new screenshots or a text change, then upload the images in Play Console.
+
+`just play-video` records the video Play Console asks for the `dataSync` foreground service (`scripts/play-video.sh`, which says how to prepare the emulator), into `play-store/` too. It taps at fixed places: check them when the app's Manage Bibles page changes. Upload it to YouTube as unlisted.
 
 ## Legal pages
 

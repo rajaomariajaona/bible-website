@@ -1,7 +1,7 @@
 # Terms of Service
 
 **App:** Bible (Android, package `mg.toutestaccompli.bible`), published by Tout est accompli.
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-25
 
 By installing or using the Bible app, you agree to these terms. If you don't agree, don't use the app.
 
@@ -25,7 +25,7 @@ Sync is optional. When you use it, Google's own [Terms of Service](https://polic
 
 ## 5. Updates
 
-The app can check for new versions and install them when you accept. Updates come from the developer's GitHub releases.
+The app can check for new versions and install them when you accept. In the version downloaded from GitHub, updates come from the developer's GitHub releases. In the version installed from Google Play, they come from Google Play.
 
 ## 6. Acceptable use
 
