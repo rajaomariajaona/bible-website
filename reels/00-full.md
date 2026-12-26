@@ -11,7 +11,7 @@ The whole app in one reel. **No voiceover:** only music, sound effects and text 
 - One idea per card, 5 words or fewer. Each card holds still for at least 1.2 s after it lands.
 - One card on screen at a time, always in the same place above the phone. The chips, such as `1p57`, are the only exception.
 - The music drives the edit: cuts land on its beats. Every sound effect matches something that moves on screen.
-- The end card looks the same as in the other reels, but is shorter because nobody speaks, and it adds an early access line.
+- The end card has the look of the other reels, but is shorter because nobody speaks, and it has one call to action: join the early access on Google Play by sending a message. No download, site address or "Link in bio", on screen or in the post caption.
 
 ## Shots
 
@@ -67,8 +67,8 @@ About 33.5 s. The strongest features come first, for people who leave early.
 | 21.5–23.5 s | `daily` | `captions.daily` | `pop` |
 | 23.5–26 s | `styles`: light, then dark at 24 s and Crayon at 25 s | `captions.styles` | `tick` on each cut |
 | 26–28 s | `offline` | `captions.offline` | `tap` on airplane mode |
-| 28–31 s | End card: logo, name, the facts one by one, then the "Link in bio" line grows, with the address under it | `endCard` | `whoosh` as the phone leaves, `pop` on the logo and each fact |
-| 31–33.5 s | End card: the facts give way to the early access line, in big type. The "Link in bio" line stays | `endCard.earlyAccess` | `chime` |
+| 28–30 s | End card: logo, name, then the facts one by one | `endCard` | `whoosh` as the phone leaves, `pop` on the logo and each fact |
+| 30–33.5 s | End card: the facts give way to the early access line, in big type. At 31 s `endCard.action` lands under it as a button, and pulses on the beat | `endCard.earlyAccess`, `endCard.action` | `pop` on the line, `chime` on the button |
 
 ## Music
 

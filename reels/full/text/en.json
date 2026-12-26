@@ -18,8 +18,7 @@
     "by": "by Tout est accompli",
     "facts": ["Free", "No account", "No ads", "Reads offline"],
     "platform": "Android only for now (7.0+)",
-    "link": "Link in bio",
-    "url": "bible.tout-est-accompli.site",
-    "earlyAccess": ["Want early access?", "Contact us."]
+    "earlyAccess": ["Early access", "on Google Play"],
+    "action": "Send us a message to join"
   }
 }
