@@ -49,7 +49,7 @@ Every word on screen is in `full/text/<language>.json`, never in the build scrip
 - `build.sh fr` and `render.sh fr` read `fr.json` and make a separate `Full reel (fr)` comp. Timing, layout and sounds are shared.
 - Each entry of a caption's list is one line on screen, so each language chooses its own line breaks. French runs longer: keep a line under about 20 characters, 2 lines at most. The build shrinks a line that is still too wide.
 - `hook.underline` is the word the brush underlines. It must appear in `hook.lines`; its place is measured from the text, not fixed.
-- A `<name>-fr` recording in `full/shots/` replaces `<name>` for `cut.sh fr`. The French ones show the app in French with Louis Segond 1910: the tabs are Genèse 1, Psaumes 23 and Matthew 5 (KJV), the search is `sachez que je suis dieu` (Psaumes 46:11), and the scanned page is `scan-page-fr.jpg`.
+- A `<name>-fr` recording in `full/shots/` replaces `<name>` for `cut.sh fr`. The French ones show the app in French with Louis Segond 1910: the tabs are Genèse 1, Psaumes 23 and Matthew 5 (KJV), the search is `sachez que je suis Dieu` (Psaumes 46:11), run with Enter because the app's suggestion writes "dieu", and the scanned page is `scan-page-fr.jpg`.
 - `cut.sh` has one table of times for every language, so record a new language with the same pauses between taps as the English clips.
 
 ## Timeline
@@ -64,7 +64,7 @@ Every word on screen is in `full/text/<language>.json`, never in the build scrip
 | 7.5–11.5 s | `goto`: typing from 8.25 s, the verse at 10.25 s | `captions.goto` | `tick` on each key, `tap` on the suggestion, `pop` on landing |
 | 11.5–17 s | `scan`: tap the camera, the boxes appear at 13 s, tap one, the verse opens at 15.5 s | `captions.scan` | `tap` on each step, `pop` as the boxes appear |
 | 17–20.5 s | `brush`: highlighted at 19 s | `captions.brush` | `tap` on each step, `marker` on the highlight |
-| 20.5–24.5 s | `split`: open at 21 s, then both versions scroll | `captions.split` | `tap`, `page-flip` as the second version opens |
+| 20.5–24.5 s | `split`, the whole phone, a little to the right: open at 21 s, then both versions scroll. On the left, a label and an arrow for each version, and an outline around the compared one | `captions.split`, `split.main`, `split.compared` | `tap`, `page-flip` as the second version opens, `pop` on each label |
 | 24.5–29 s | `search`: the verse is found at 26.75 s | `captions.search` | `tick` on the keys, `tap` on the suggestion |
 | 29–32 s | `daily`, the whole phone | `captions.daily` | `whoosh` on the zoom out, `page-flip` |
 | 32–36 s | `styles`: light, dark at 33 s, Crayon at 34.5 s | `captions.styles` | `tick` on each cut |
@@ -91,7 +91,7 @@ Every word on screen is in `full/text/<language>.json`, never in the build scrip
 
 ## Edit notes
 
-- The phone's top edge stays in place from 3 s to 40.5 s. It is large, cropped by the bottom of the frame, so the app's text can be read; it zooms out to the whole phone for `daily` and `styles`.
+- The phone's top edge stays in place from 3 s to 40.5 s. It is large, cropped by the bottom of the frame, so the app's text can be read; it zooms out to the whole phone for `split`, `daily` and `styles`.
 - Check it twice on a phone: once on mute, where every card must be readable, and once with the screen out of sight, where no sound should feel random.
 - To make it shorter, drop `daily` first.
 

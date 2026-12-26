@@ -11,6 +11,7 @@
     "styles": ["Choose the style", "that suits you."],
     "offline": ["Read it offline."]
   },
+  "split": { "main": ["Main", "version"], "compared": ["Compared", "version"] },
   "endCard": {
     "name": "Bible",
     "by": "by Tout est accompli",

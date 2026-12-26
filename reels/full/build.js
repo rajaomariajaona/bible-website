@@ -97,15 +97,17 @@ model.outPoint = DUR; screen.outPoint = DUR;
 // captions: big for the shots whose action is in the upper part of the app, smaller to show whole screens.
 var TOP = 512, BIG = 190, WHOLE = 150, OUT = 40.5;
 function cy(s) { return TOP + 1222 * 0.377 * s / 100; }
-function scaleAt(t) { return t > 29.1 && t < 36 ? WHOLE : BIG; }
-function onScreen(t, sx, sy) { var k = 0.377 * scaleAt(t) / 100; return [540 + (sx - 540) * k, cy(scaleAt(t)) + (sy - 1222) * k]; }
+var SPLIT_X = 610;  // the phone moves right in the split shot: its labels are on the left
+function inSplit(t) { return t > 20.6 && t < 24.4; }
+function scaleAt(t) { return inSplit(t) || t > 29.1 && t < 36 ? WHOLE : BIG; }
+function onScreen(t, sx, sy) { var k = 0.377 * scaleAt(t) / 100; return [(inSplit(t) ? SPLIT_X : 540) + (sx - 540) * k, cy(scaleAt(t)) + (sy - 1222) * k]; }
 var mp = T(model).property('Position'), ms = T(model).property('Scale'),
   ry = T(model).property('Y Rotation'), rx = T(model).property('X Rotation');
-keys(mp, [2, 2.85, 28.85, 29.25, 35.8, 36.2, OUT - 0.1, OUT + 0.5],
-  [[540, 3000, 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [540, cy(WHOLE), 0], [540, cy(WHOLE), 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [540, 3300, 0]], 85);
-keys(ms, [2, 28.85, 29.25, 35.8, 36.2], [[BIG, BIG, BIG], [BIG, BIG, BIG], [WHOLE, WHOLE, WHOLE], [WHOLE, WHOLE, WHOLE], [BIG, BIG, BIG]], 85);
-keys(ry, [2, 2.85, 7.5, 11.5, 17, 20.5, 24.5, 28.85, 29.25, 32, 35.8, 36.2, OUT - 0.1, OUT + 0.5],
-  [-32, -3, 3, -3, 3, -3, 3, -3, -10, 9, -9, 3, -2, 14], 60);
+keys(mp, [2, 2.85, 20.3, 20.7, 24.3, 24.7, 28.85, 29.25, 35.8, 36.2, OUT - 0.1, OUT + 0.5],
+  [[540, 3000, 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [SPLIT_X, cy(WHOLE), 0], [SPLIT_X, cy(WHOLE), 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [540, cy(WHOLE), 0], [540, cy(WHOLE), 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [540, 3300, 0]], 85);
+keys(ms, [2, 20.3, 20.7, 24.3, 24.7, 28.85, 29.25, 35.8, 36.2], [[BIG, BIG, BIG], [BIG, BIG, BIG], [WHOLE, WHOLE, WHOLE], [WHOLE, WHOLE, WHOLE], [BIG, BIG, BIG], [BIG, BIG, BIG], [WHOLE, WHOLE, WHOLE], [WHOLE, WHOLE, WHOLE], [BIG, BIG, BIG]], 85);
+keys(ry, [2, 2.85, 7.5, 11.5, 17, 20.3, 20.7, 24.3, 24.7, 28.85, 29.25, 32, 35.8, 36.2, OUT - 0.1, OUT + 0.5],
+  [-32, -3, 3, -3, 3, -2, 0, 0, 3, -3, -10, 9, -9, 3, -2, 14], 60);
 keys(rx, [2, 2.85, OUT - 0.1, OUT + 0.5], [18, 1, 1, 24], 75);
 
 // ---- Layers, bottom to top
@@ -154,6 +156,7 @@ for (var ti = 0; ti < taps.length; ti++) {
   var ring = dot.property('Contents').property(1).property('Contents').addProperty('ADBE Vector Graphic - Stroke');
   ring.property('Color').setValue(WINE); ring.property('Stroke Width').setValue(4); ring.property('Opacity').setValue(70);
   var fill = dot.property('Contents').property(1).property('Contents').property('ADBE Vector Graphic - Fill').property('Color');
+  if (LANG == 'fr' && t == 26.75) { dot.enabled = shadow.enabled = false; continue; }  // Enter there: the app's suggestion has no capital on "Dieu"
   span(dot, t - lead, t + 0.26); span(shadow, t - lead, t + 0.26);
   keys(T(dot).property('Position'), [t - lead, t - 0.03, t + 0.26], [q, p, p], 80);
   keys(T(dot).property('Scale'), [t - 0.03, t + 0.03, t + 0.15], [[100, 100], [78, 78], [100, 100]], 70);
@@ -162,6 +165,38 @@ for (var ti = 0; ti < taps.length; ti++) {
   shadow.parent = dot; T(shadow).property('Position').setValue([0, 8]); shadow.moveAfter(dot);
   ripple(p, t + 0.01, shadow);
 }
+
+// ---- Split shot: a label and an arrow for each version, an outline around the compared one
+function strokePath(name, pts, tin, tout, color, w, t0, d) {
+  var l = comp.layers.addShape(); l.name = name;
+  var c = l.property('Contents').addProperty('ADBE Vector Group').property('Contents'), sh = new Shape();
+  sh.vertices = pts; sh.inTangents = tin; sh.outTangents = tout; sh.closed = false;
+  c.addProperty('ADBE Vector Shape - Group').property('Path').setValue(sh);
+  var tr = c.addProperty('ADBE Vector Filter - Trim'), st = c.addProperty('ADBE Vector Graphic - Stroke');
+  st.property('Color').setValue(color); st.property('Stroke Width').setValue(w);
+  st.property('Line Cap').setValue(2); st.property('Line Join').setValue(2);
+  T(l).property('Position').setValue([0, 0]); T(l).property('Anchor Point').setValue([0, 0]);
+  span(l, t0, SPLIT_END); keys(tr.property('End'), [t0, t0 + d], [0, 100], 70);
+  keys(T(l).property('Opacity'), [SPLIT_END - 0.25, SPLIT_END], [100, 0]);
+}
+function splitLabel(lines, y, color, t0) {
+  for (var i = 0; i < lines.length; i++) {
+    var l = fit(text(comp, lines[i], DISPLAY, 42, color, [140, y + i * 46]), 208);
+    span(l, t0 + i * 0.06, SPLIT_END); rise(l, t0 + i * 0.06, 24, 0.35); fadeOut(l, SPLIT_END - 0.25, 12);
+  }
+  var a = y + 72, tip = [334, y + 158];  // a curved arrow from under the label into its panel
+  strokePath('Arrow ' + y, [[142, a], tip], [[0, 0], [-90, 4]], [[4, 60], [0, 0]], color, 10, t0 + 0.2, 0.35);
+  strokePath('Arrow head ' + y, [[tip[0] - 30, tip[1] - 26], tip, [tip[0] - 28, tip[1] + 28]], [[0, 0], [0, 0], [0, 0]], [[0, 0], [0, 0], [0, 0]], color, 10, t0 + 0.48, 0.15);
+}
+var SPLIT_END = 24.3, p0 = onScreen(22, 6, 1436), p1 = onScreen(22, 1074, 2374), TERRA = hex('CC5B36');
+splitLabel(TEXT.split.main, 850, INK, 20.8);
+splitLabel(TEXT.split.compared, 1370, TERRA, 21.75);
+var box = comp.layers.addShape(); box.name = 'Compared outline';
+var bg2 = box.property('Contents').addProperty('ADBE Vector Group').property('Contents'), br2 = bg2.addProperty('ADBE Vector Shape - Rect');
+br2.property('Size').setValue([p1[0] - p0[0], p1[1] - p0[1]]); br2.property('Roundness').setValue(26);
+var bs2 = bg2.addProperty('ADBE Vector Graphic - Stroke'); bs2.property('Color').setValue(TERRA); bs2.property('Stroke Width').setValue(4);
+T(box).property('Position').setValue([(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]);
+span(box, 21.6, SPLIT_END); keys(T(box).property('Opacity'), [21.6, 21.75, SPLIT_END - 0.25, SPLIT_END], [0, 100, 100, 0]);
 
 // ---- End card
 var E = TEXT.endCard, r = logo.sourceRectAtTime(DUR - 1, false);
@@ -249,6 +284,7 @@ sfx('pop.wav', 10.25, -10);                         // 1 Peter 5:7
 sfx('pop.wav', 13, -8);                             // the boxes
 sfx('marker.wav', 19.05, -6);                       // highlight
 sfx('page-flip.wav', 21.15, -8);                    // the second version
+sfx('pop.wav', 20.8, -11); sfx('pop.wav', 21.75, -9); // its labels
 for (i = 0; i < 12; i++) sfx('tick.wav', 24.75 + i * 0.125, i % 2 ? -11 : -9);  // be still and know
 sfx('whoosh.wav', 28.85, -10);                      // zoom out
 sfx('page-flip.wav', 28.95, -9);                    // daily verse
