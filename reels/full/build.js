@@ -99,22 +99,26 @@ var TOP = 512, BIG = 190, WHOLE = 150, OUT = 40.5;
 function cy(s) { return TOP + 1222 * 0.377 * s / 100; }
 var SPLIT_X = 610;  // the phone moves right in the split shot: its labels are on the left
 function inSplit(t) { return t > 20.6 && t < 24.4; }
-function scaleAt(t) { return inSplit(t) || t > 29.1 && t < 36 ? WHOLE : BIG; }
-function onScreen(t, sx, sy) { var k = 0.377 * scaleAt(t) / 100; return [(inSplit(t) ? SPLIT_X : 540) + (sx - 540) * k, cy(scaleAt(t)) + (sy - 1222) * k]; }
+function scaleAt(t) { return inScan(t) ? SCAN : inSplit(t) || t > 29.1 && t < 36 ? WHOLE : BIG; }
+// In the scan shot the whole phone moves up, over the caption's place, to bring the reference found (source y 1836) to y 1310
+function inScan(t) { return t > 14.3 && t < 15.6; }
+var SCAN = 165, SCAN_Y = 170 + 1222 * 0.377 * SCAN / 100;
+// The capture is stretched 7% sideways to fill the 3D phone's screen.
+function onScreen(t, sx, sy) { var k = 0.377 * scaleAt(t) / 100; return [(inSplit(t) ? SPLIT_X : 540) + (sx - 540) * k * 1.07, (inScan(t) ? SCAN_Y : cy(scaleAt(t))) + (sy - 1222) * k]; }
 var mp = T(model).property('Position'), ms = T(model).property('Scale'),
   ry = T(model).property('Y Rotation'), rx = T(model).property('X Rotation');
-keys(mp, [2, 2.85, 20.3, 20.7, 24.3, 24.7, 28.85, 29.25, 35.8, 36.2, OUT - 0.1, OUT + 0.5],
-  [[540, 3000, 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [SPLIT_X, cy(WHOLE), 0], [SPLIT_X, cy(WHOLE), 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [540, cy(WHOLE), 0], [540, cy(WHOLE), 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [540, 3300, 0]], 85);
-keys(ms, [2, 20.3, 20.7, 24.3, 24.7, 28.85, 29.25, 35.8, 36.2], [[BIG, BIG, BIG], [BIG, BIG, BIG], [WHOLE, WHOLE, WHOLE], [WHOLE, WHOLE, WHOLE], [BIG, BIG, BIG], [BIG, BIG, BIG], [WHOLE, WHOLE, WHOLE], [WHOLE, WHOLE, WHOLE], [BIG, BIG, BIG]], 85);
-keys(ry, [2, 2.85, 7.5, 11.5, 17, 20.3, 20.7, 24.3, 24.7, 28.85, 29.25, 32, 35.8, 36.2, OUT - 0.1, OUT + 0.5],
-  [-32, -3, 3, -3, 3, -2, 0, 0, 3, -3, -10, 9, -9, 3, -2, 14], 60);
+keys(mp, [2, 2.85, 13.85, 14.3, 15.6, 16.05, 20.3, 20.7, 24.3, 24.7, 28.85, 29.25, 35.8, 36.2, OUT - 0.1, OUT + 0.5],
+  [[540, 3000, 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [540, SCAN_Y, 0], [540, SCAN_Y, 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [SPLIT_X, cy(WHOLE), 0], [SPLIT_X, cy(WHOLE), 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [540, cy(WHOLE), 0], [540, cy(WHOLE), 0], [540, cy(BIG), 0], [540, cy(BIG), 0], [540, 3300, 0]], 85);
+keys(ms, [2, 13.85, 14.3, 15.6, 16.05, 20.3, 20.7, 24.3, 24.7, 28.85, 29.25, 35.8, 36.2], [[BIG, BIG, BIG], [BIG, BIG, BIG], [SCAN, SCAN, SCAN], [SCAN, SCAN, SCAN], [BIG, BIG, BIG], [BIG, BIG, BIG], [WHOLE, WHOLE, WHOLE], [WHOLE, WHOLE, WHOLE], [BIG, BIG, BIG], [BIG, BIG, BIG], [WHOLE, WHOLE, WHOLE], [WHOLE, WHOLE, WHOLE], [BIG, BIG, BIG]], 85);
+keys(ry, [2, 2.85, 7.5, 11.5, 14.3, 15.6, 17, 20.3, 20.7, 24.3, 24.7, 28.85, 29.25, 32, 35.8, 36.2, OUT - 0.1, OUT + 0.5],
+  [-32, -3, 3, -3, 0, 0, 3, -2, 0, 0, 3, -3, -10, 9, -9, 3, -2, 14], 60);
 keys(rx, [2, 2.85, OUT - 0.1, OUT + 0.5], [18, 1, 1, 24], 75);
 
 // ---- Layers, bottom to top
 var phone = comp.layers.add(phoneComp); phone.name = 'Phone'; span(phone, 2, OUT + 0.6);
 
 // ---- One caption per shot, always in the same place above the phone
-var shots = [['switch', 2.6, 7.5], ['goto', 7.5, 11.5], ['scan', 11.5, 17], ['brush', 17, 20.5], ['split', 20.5, 24.5], ['search', 24.5, 29],
+var shots = [['switch', 2.6, 7.5], ['goto', 7.5, 11.5], ['scan', 11.5, 13.95], ['brush', 17, 20.5], ['split', 20.5, 24.5], ['search', 24.5, 29],
   ['daily', 29, 32], ['styles', 32, 36], ['offline', 36, OUT]];
 for (var i = 0; i < shots.length; i++) {
   var lines = TEXT.captions[shots[i][0]], y0 = lines.length > 1 ? 300 : 350;
@@ -188,15 +192,19 @@ function splitLabel(lines, y, color, t0) {
   strokePath('Arrow ' + y, [[142, a], tip], [[0, 0], [-90, 4]], [[4, 60], [0, 0]], color, 10, t0 + 0.2, 0.35);
   strokePath('Arrow head ' + y, [[tip[0] - 30, tip[1] - 26], tip, [tip[0] - 28, tip[1] + 28]], [[0, 0], [0, 0], [0, 0]], [[0, 0], [0, 0], [0, 0]], color, 10, t0 + 0.48, 0.15);
 }
-var SPLIT_END = 24.3, p0 = onScreen(22, 6, 1436), p1 = onScreen(22, 1074, 2374), TERRA = hex('CC5B36');
+var SPLIT_END = 24.3, p0 = onScreen(22, 10, 1436), p1 = onScreen(22, 1070, 2370), TERRA = hex('CC5B36');
 splitLabel(TEXT.split.main, 850, INK, 20.8);
 splitLabel(TEXT.split.compared, 1370, TERRA, 21.75);
-var box = comp.layers.addShape(); box.name = 'Compared outline';
-var bg2 = box.property('Contents').addProperty('ADBE Vector Group').property('Contents'), br2 = bg2.addProperty('ADBE Vector Shape - Rect');
-br2.property('Size').setValue([p1[0] - p0[0], p1[1] - p0[1]]); br2.property('Roundness').setValue(26);
-var bs2 = bg2.addProperty('ADBE Vector Graphic - Stroke'); bs2.property('Color').setValue(TERRA); bs2.property('Stroke Width').setValue(4);
-T(box).property('Position').setValue([(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]);
-span(box, 21.6, SPLIT_END); keys(T(box).property('Opacity'), [21.6, 21.75, SPLIT_END - 0.25, SPLIT_END], [0, 100, 100, 0]);
+function outline(name, a, b, t0, t1) {
+  var l = comp.layers.addShape(); l.name = name;
+  var c = l.property('Contents').addProperty('ADBE Vector Group').property('Contents'), q = c.addProperty('ADBE Vector Shape - Rect');
+  q.property('Size').setValue([b[0] - a[0], b[1] - a[1]]); q.property('Roundness').setValue(26);
+  var st = c.addProperty('ADBE Vector Graphic - Stroke'); st.property('Color').setValue(TERRA); st.property('Stroke Width').setValue(4);
+  T(l).property('Position').setValue([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+  span(l, t0, t1); keys(T(l).property('Opacity'), [t0, t0 + 0.15, t1 - 0.2, t1], [0, 100, 100, 0]);
+}
+outline('Compared outline', p0, p1, 21.6, SPLIT_END);
+outline('Reference found', onScreen(15, 14, 1784), onScreen(15, 1066, 1898), 14.65, 15.55);
 
 // ---- End card
 var E = TEXT.endCard, r = logo.sourceRectAtTime(DUR - 1, false);

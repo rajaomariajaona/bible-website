@@ -62,7 +62,7 @@ Every word on screen is in `full/text/<language>.json`, never in the build scrip
 | 2–3 s | Ink-wipe to paper, on the music's drop at 2 s, and the phone swings in | | `whoosh` |
 | 2.6–7.5 s | `tabs`: `Ps 23` at 4.5 s, `Gen 1` at 6 s | `captions.switch` | `tap` on each tab |
 | 7.5–11.5 s | `goto`: typing from 8.25 s, the verse at 10.25 s | `captions.goto` | `tick` on each key, `tap` on the suggestion, `pop` on landing |
-| 11.5–17 s | `scan`: tap the camera, the boxes appear at 13 s, tap one, the verse opens at 15.5 s | `captions.scan` | `tap` on each step, `pop` as the boxes appear |
+| 11.5–17 s | `scan`: tap the camera, the boxes appear at 13 s, tap one, the verse opens at 15.5 s. From 14 to 16 s the whole phone moves up, over the caption's place, to show the reference found at the bottom of the app, with an outline around it | `captions.scan` | `tap` on each step, `pop` as the boxes appear |
 | 17–20.5 s | `brush`: highlighted at 19 s | `captions.brush` | `tap` on each step, `marker` on the highlight |
 | 20.5–24.5 s | `split`, the whole phone, a little to the right: open at 21 s, then both versions scroll. On the left, a label and an arrow for each version, and an outline around the compared one | `captions.split`, `split.main`, `split.compared` | `tap`, `page-flip` as the second version opens, `pop` on each label |
 | 24.5–29 s | `search`: the verse is found at 26.75 s | `captions.search` | `tick` on the keys, `tap` on the suggestion |
@@ -91,7 +91,7 @@ Every word on screen is in `full/text/<language>.json`, never in the build scrip
 
 ## Edit notes
 
-- The phone's top edge stays in place from 3 s to 40.5 s. It is large, cropped by the bottom of the frame, so the app's text can be read; it zooms out to the whole phone for `split`, `daily` and `styles`.
+- The phone's top edge stays in place from 3 s to 40.5 s, except in `scan`. It is large, cropped by the bottom of the frame, so the app's text can be read; it zooms out to the whole phone for `split`, `daily` and `styles`.
 - Check it twice on a phone: once on mute, where every card must be readable, and once with the screen out of sight, where no sound should feel random.
 - To make it shorter, drop `daily` first.
 
