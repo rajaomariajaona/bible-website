@@ -118,7 +118,7 @@ Each file has the shots to record and the timeline. The end card below is shared
   - by Tout est accompli
   - Free · No account · No ads · Reads offline
   - Android only for now (7.0+) · Link in bio
-  - bible-by-tout-est-accompli.pages.dev (small, under the CTA, for people who watch without opening the profile)
+  - bible.tout-est-accompli.site (small, under the CTA, for people who watch without opening the profile)
 - Voice: "We built a Bible app with you in mind, to help you enjoy reading the Word. Free, no account, no ads. Available on Android for now: tap the link in our bio." (about 12 s, so the end card runs 19–31 s; the last 4 s are the call to action) The publisher's name is on screen only, never spoken.
 - Keep it identical across all reels. Build it once as a nested composition and reuse it.
 
@@ -135,7 +135,7 @@ Android 7.0+. Download: link in bio.
 #Bible #BibleApp #BibleStudy #ReadTheBible #Android
 ```
 
-- Link in bio: https://bible-by-tout-est-accompli.pages.dev/
+- Link in bio: https://bible.tout-est-accompli.site/
 - Downloads are a direct APK (outside the Play Store). Say so in a pinned comment: "Direct download from our site. Android asks once to allow installing apps."
 
 ## Production order

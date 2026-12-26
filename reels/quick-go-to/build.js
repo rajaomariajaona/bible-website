@@ -240,7 +240,7 @@ var ctaBg = rect(comp, 'CTA', [cr.width + 110, 112], WINE, [540, 1300], 56); cta
 span(cta, 20.72, DUR); span(ctaBg, 20.72, DUR); pop(ctaBg, 20.72); pop(cta, 20.77);  // "Available on Android for now" 20.72
 keys(T(ctaBg).property('Scale'), [20.72, 20.94, 21.08, 22.38, 22.68, 22.98, 23.28, 23.58],  // pulses on "tap the link in our bio" 22.38
   [[0, 0], [110, 110], [100, 100], [100, 100], [105, 105], [100, 100], [105, 105], [100, 100]], 70);
-var url = text(comp, 'bible-by-tout-est-accompli.pages.dev', BODY, 34, INK_MUTED, [540, 1420]);
+var url = text(comp, 'bible.tout-est-accompli.site', BODY, 34, INK_MUTED, [540, 1420]);
 span(url, 22.38, DUR); rise(url, 22.38, 20, 0.4);
 
 // ---- Hook on ink, then the ink wipe (everything on ink is parented to it and leaves with it)
