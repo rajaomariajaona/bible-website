@@ -1,14 +1,14 @@
 {
   "hook": { "lines": ["Votre Bible", "peut faire ça ?"], "underline": "ça" },
   "captions": {
-    "switch": ["Des onglets qui", "gardent votre place."],
+    "switch": ["Des onglets pour passer", "d’un livre à l’autre."],
     "goto": ["Tapez un verset.", "Vous y êtes."],
     "scan": ["Ou scannez", "une référence biblique."],
     "brush": ["Surlignez comme", "sur le papier."],
     "split": ["Deux versions qui", "défilent ensemble."],
     "search": ["Cherchez chaque mot."],
     "daily": ["Un verset", "pour chaque jour."],
-    "styles": ["Faites-la vôtre."],
+    "styles": ["Choisissez le style", "qui vous convient."],
     "offline": ["Lisez-la hors ligne."]
   },
   "endCard": {

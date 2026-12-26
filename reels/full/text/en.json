@@ -1,14 +1,14 @@
 {
   "hook": { "lines": ["Your Bible", "can do this?"], "underline": "this" },
   "captions": {
-    "switch": ["Tabs that keep", "your place."],
+    "switch": ["Tabs to move", "between books."],
     "goto": ["Type it.", "You’re there."],
     "scan": ["Or scan", "a verse reference."],
     "brush": ["Highlight", "like on paper."],
     "split": ["Two versions,", "scrolling together."],
     "search": ["Search every word."],
     "daily": ["A verse", "for every day."],
-    "styles": ["Make it yours."],
+    "styles": ["Choose the style", "that suits you."],
     "offline": ["Read it offline."]
   },
   "endCard": {
