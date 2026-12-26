@@ -99,6 +99,7 @@ scrcpy --no-audio --max-fps=60 --video-bit-rate=16M --record=tabs-01.mp4
 
 ## Reels
 
+- [Reel 0: Full tour](00-full.md) (no voiceover: music, sound effects and text)
 - [Reel 1: Tabs](01-tabs.md)
 - [Reel 2: Quick go-to](02-quick-go-to.md)
 - [Reel 3: Study deeper](03-study-deeper.md)
