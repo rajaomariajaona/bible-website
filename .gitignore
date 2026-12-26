@@ -1,5 +1,7 @@
 # build output
 dist/
+# Google Play listing images (just play-store)
+/play-store/
 # generated types
 .astro/
 
@@ -22,3 +24,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# social reels, kept on feat/reels
+/reels/
