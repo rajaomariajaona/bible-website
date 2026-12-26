@@ -1,0 +1,22 @@
+{
+  "hook": { "lines": ["Votre Bible", "peut faire ça ?"], "underline": "ça" },
+  "captions": {
+    "switch": ["Des onglets qui", "gardent votre place."],
+    "goto": ["Tapez un verset.", "Vous y êtes."],
+    "scan": ["Ou scannez", "une référence biblique."],
+    "brush": ["Surlignez comme", "sur le papier."],
+    "split": ["Deux versions qui", "défilent ensemble."],
+    "search": ["Cherchez chaque mot."],
+    "daily": ["Un verset", "pour chaque jour."],
+    "styles": ["Faites-la vôtre."],
+    "offline": ["Lisez-la hors ligne."]
+  },
+  "endCard": {
+    "name": "Bible",
+    "by": "par Tout est accompli",
+    "facts": ["Gratuite", "Sans compte", "Sans pub", "Lecture hors ligne"],
+    "platform": "Android uniquement pour l’instant",
+    "earlyAccess": ["Accès anticipé", "sur Google Play"],
+    "action": "Écrivez-nous pour participer"
+  }
+}

@@ -10,39 +10,36 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
 # reel start, reel end, file, source start, source end (the source is sped up or slowed to fit)
 shots='
-0     4     shots/tabs.mp4     1.0   2.5
-4     5     shots/tabs.mp4     2.58  3.58
-5     6     shots/tabs.mp4     3.78  4.78
-6     6.5   shots/goto.mp4     1.0   1.17
-6.5   7.5   shots/goto.mp4     1.17  2.28
-7.5   8     shots/goto.mp4     2.4   3.08
-8     9     shots/goto.mp4     3.08  3.95
-9     9.65  shots/scan.mp4     0.58  1.23
-9.65  10    shots/page.mp4     2.6   2.95
-10    10.5  shots/page.mp4     3.1   3.38
-10.5  11    shots/page.mp4     3.38  4.2
-11    12    shots/page.mp4     4.6   5.6
-12    12.25 shots/brush.mp4    1.0   1.15
-12.25 12.75 shots/brush.mp4    1.15  1.9
-12.75 13.25 shots/brush.mp4    2.17  3.0
-13.25 14.5  shots/brush.mp4    3.14  4.39
-14.5  14.75 shots/split.mp4    2.3   2.62
-14.75 15.25 shots/split.mp4    2.62  3.4
-15.25 17    shots/split.mp4    3.7   6.6
-17    18.25 shots/search.mp4   0.95  1.85
-18.25 18.5  shots/search.mp4   2.4   2.72
-18.5  19.5  shots/search.mp4   2.72  3.7
-19.5  19.75 shots/library.mp4  1.0   1.15
-19.75 20.5  shots/library.mp4  1.15  2.1
-20.5  21.5  shots/library.mp4  2.35  3.85
-21.5  23.5  shots/daily.png    0     2
-23.5  24    shots/light.png    0     0.5
-24    25    shots/dark.png     0     1
-25    26    shots/crayon.png   0     1
-26    26.5  shots/offline.mp4  1.45  2.36
-26.5  27    shots/offline.mp4  2.36  2.95
-27    27.5  shots/offline.mp4  3.5   4.1
-27.5  33.5  shots/offline.mp4  4.1   5.9
+0     4.5   shots/tabs.mp4     1.0   2.5
+4.5   6     shots/tabs.mp4     2.58  3.7
+6     7.5   shots/tabs.mp4     3.78  5.0
+7.5   8.25  shots/goto.mp4     0.9   1.17
+8.25  9.25  shots/goto.mp4     1.17  2.28
+9.25  10    shots/goto.mp4     2.4   3.08
+10    11.5  shots/goto.mp4     3.08  4.58
+11.5  12.4  shots/scan.mp4     0.33  1.23
+12.4  13    shots/page.mp4     2.35  2.95
+13    14.5  shots/page.mp4     3.1   3.38
+14.5  15.5  shots/page.mp4     3.38  4.38
+15.5  17    shots/page.mp4     4.6   6.1
+17    17.5  shots/brush.mp4    1.0   1.15
+17.5  18.25 shots/brush.mp4    1.15  1.9
+18.25 19    shots/brush.mp4    2.17  2.9
+19    20.5  shots/brush.mp4    3.14  4.64
+20.5  21    shots/split.mp4    2.2   2.62
+21    21.75 shots/split.mp4    2.62  3.4
+21.75 24.5  shots/split.mp4    3.7   6.6
+24.5  26.25 shots/search.mp4   0.9   1.85
+26.25 26.75 shots/search.mp4   2.4   2.72
+26.75 29    shots/search.mp4   2.72  4.97
+29    32    shots/daily.png    0     3
+32    33    shots/light.png    0     1
+33    34.5  shots/dark.png     0     1.5
+34.5  36    shots/crayon.png   0     1.5
+36    37    shots/offline.mp4  1.45  2.36
+37    38    shots/offline.mp4  2.36  3.3
+38    38.5  shots/offline.mp4  3.5   4.0
+38.5  48.5  shots/offline.mp4  4.0   14.0
 '
 n=0 list=
 while read -r a b file s e; do

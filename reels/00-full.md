@@ -2,7 +2,7 @@
 
 The whole app in one reel. **No voiceover:** only music, sound effects and text on screen.
 
-**Hook:** curiosity, not a problem: "Your Bible can do this?" **Payoff:** ten features, one after the other, are the answer.
+**Hook:** curiosity, not a problem: "Your Bible can do this?" **Payoff:** nine features, one after the other, are the answer.
 
 ## What changes from the other reels
 
@@ -19,7 +19,7 @@ With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --
 
 1. `full/build.sh` cuts the recordings to the beat (`full/cut.sh`, into `full/screen-en.mp4`) and builds the `Full reel` comp (`full/build.js`).
 2. Save the project.
-3. `full/render.sh` renders and masters `full/full-en-reel.mp4` (about 3 minutes).
+3. `full/render.sh` renders and masters `full/full-en-reel.mp4` (about 5 minutes).
 
 `cut.sh` holds the table of shots: when each one plays, and which part of which recording. `build.js` uses the same times for the captions, taps and sounds, so change both.
 
@@ -35,52 +35,51 @@ All in `full/shots/`, recorded on an emulator (1080 × 2444, status bar in demo 
 | `brush.mp4` | Select Romans 8:28, open the colours, tap yellow |
 | `split.mp4` | Open Louis Segond 1910 under John 1 (KJV), scroll both |
 | `search.mp4` | Type `be still and know`, tap the suggestion, Psalm 46:10 is found |
-| `library.mp4` | Library, Highlights tab, scroll |
 | `offline.mp4` | Turn airplane mode on, back to John 15, scroll |
 | `daily.png`, `light.png`, `dark.png`, `crayon.png` | Stills: the daily verse, and Psalm 23 in the three looks |
 
 An emulator's camera can't see a real page, so the scan reads `scan-page.jpg` through the scanner's "Choose a picture". The text on that page is our own, and the references are found by the app itself. The edit cuts from the camera button to the page.
 
-The highlights, bookmark and note in the Library are samples made for the recording.
+The highlights are samples made for the recording.
 
 ## Text and languages
 
-Every word on screen is in `full/text/<language>.json`, never in the build script or in this plan. The timeline names the keys. `en.json` exists; the French version is a `fr.json` with the same keys.
+Every word on screen is in `full/text/<language>.json`, never in the build script or in this plan. The timeline names the keys. English and French exist, with the same keys.
 
 - `build.sh fr` and `render.sh fr` read `fr.json` and make a separate `Full reel (fr)` comp. Timing, layout and sounds are shared.
 - Each entry of a caption's list is one line on screen, so each language chooses its own line breaks. French runs longer: keep a line under about 20 characters, 2 lines at most. The build shrinks a line that is still too wide.
 - `hook.underline` is the word the brush underlines. It must appear in `hook.lines`; its place is measured from the text, not fixed.
-- French needs its own captures, with the app in French and Louis Segond 1910. Name them `<name>-fr.mp4` (or `.png`), next to the English ones: `cut.sh fr` uses them, and falls back to the English one for a missing shot.
+- A `<name>-fr` recording in `full/shots/` replaces `<name>` for `cut.sh fr`. The French ones show the app in French with Louis Segond 1910: the tabs are Genèse 1, Psaumes 23 and Matthew 5 (KJV), the search is `sachez que je suis dieu` (Psaumes 46:11), and the scanned page is `scan-page-fr.jpg`.
+- `cut.sh` has one table of times for every language, so record a new language with the same pauses between taps as the English clips.
 
 ## Timeline
 
-About 33.5 s. The strongest features come first, for people who leave early.
+48.5 s. Each feature gets 3 to 5.5 s, so people can read the caption and then follow the phone. The strongest features come first, for people who leave early.
 
 | Time | Visual | Text key | Sound |
 | --- | --- | --- | --- |
-| 0–2 s | Ink. The words land in big type, the brush underlines `hook.underline` | `hook` | `tick` on the text, `marker` on the underline |
-| 2–3 s | Ink-wipe to paper, starting on the music's drop at 2 s, and the phone swings in | | `whoosh` |
-| 3–6 s | `switch`, zoomed onto the tab strip | `captions.switch` | `tap` on each tab |
-| 6–9 s | `goto` | `captions.goto` | `tick` on each key, `tap` on the suggestion, `pop` on landing |
-| 9–12 s | `scan`: tap the camera, the boxes appear on the page, tap one, the verse opens | `captions.scan` | `tap` on the camera button, `pop` as the boxes appear, `tap` on the box and on the verse |
-| 12–14.5 s | `brush` | `captions.brush` | `tap` on each step, `marker` on the highlight |
-| 14.5–17 s | `split`, both versions scrolling | `captions.split` | `page-flip` as the capture changes |
-| 17–19.5 s | `search` | `captions.search` | `tick` on the keys, `tap` on the suggestion |
-| 19.5–21.5 s | `library` | `captions.library` | `pop` |
-| 21.5–23.5 s | `daily` | `captions.daily` | `pop` |
-| 23.5–26 s | `styles`: light, then dark at 24 s, Crayon at 25 s | `captions.styles` | `tick` on each cut |
-| 26–28 s | `offline` | `captions.offline` | `tap` on airplane mode |
-| 28–30 s | End card: logo, name, then the facts one by one | `endCard` | `whoosh` as the phone leaves, `pop` on the logo and each fact |
-| 30–33.5 s | End card: the facts give way to the early access line, in big type. At 31 s `endCard.action` lands under it as a button, and pulses on the beat | `endCard.earlyAccess`, `endCard.action` | `pop` on the line, `chime` on the button |
+| 0–2 s | Ink. The words land in big type, the brush underlines `hook.underline` | `hook` | `tick` on each line, `marker` on the underline |
+| 2–3 s | Ink-wipe to paper, on the music's drop at 2 s, and the phone swings in | | `whoosh` |
+| 2.6–7.5 s | `tabs`: `Ps 23` at 4.5 s, `Gen 1` at 6 s | `captions.switch` | `tap` on each tab |
+| 7.5–11.5 s | `goto`: typing from 8.25 s, the verse at 10.25 s | `captions.goto` | `tick` on each key, `tap` on the suggestion, `pop` on landing |
+| 11.5–17 s | `scan`: tap the camera, the boxes appear at 13 s, tap one, the verse opens at 15.5 s | `captions.scan` | `tap` on each step, `pop` as the boxes appear |
+| 17–20.5 s | `brush`: highlighted at 19 s | `captions.brush` | `tap` on each step, `marker` on the highlight |
+| 20.5–24.5 s | `split`: open at 21 s, then both versions scroll | `captions.split` | `tap`, `page-flip` as the second version opens |
+| 24.5–29 s | `search`: the verse is found at 26.75 s | `captions.search` | `tick` on the keys, `tap` on the suggestion |
+| 29–32 s | `daily`, the whole phone | `captions.daily` | `whoosh` on the zoom out, `page-flip` |
+| 32–36 s | `styles`: light, dark at 33 s, Crayon at 34.5 s | `captions.styles` | `tick` on each cut |
+| 36–40.5 s | `offline`: airplane mode at 37 s, then reading | `captions.offline` | `whoosh` on the zoom in, `tap` on airplane mode |
+| 40.5–44 s | End card: logo, name, then the facts one by one | `endCard` | `whoosh` as the phone leaves, `pop` on the logo and each fact |
+| 44–48.5 s | End card: the facts give way to the early access line, in big type. At 45 s `endCard.action` lands under it as a button, and pulses on the beat | `endCard.earlyAccess`, `endCard.action`, `endCard.platform` | `pop` on the line, `chime` on the button |
 
 ## Music
 
 - Track: `assets/music/jonasblakewood-positive-positive-music-300530.mp3`, "Positive" by jonasblakewood ([Pixabay](https://pixabay.com/music/upbeat-positive-positive-music-300530/), 2 min 29 s, 120 BPM). Check on its page whether it is registered for Content ID before publishing.
-- **Start it at 14.15 s.** Its soft intro ends at 16.15 s, where the full band comes in: that hit lands at 2 s in the reel, on the ink wipe. It then stays full until the end of the reel.
+- **Start it at 78.15 s.** A soft part ends at 80.15 s, where the full band comes back: that hit lands at 2 s in the reel, on the ink wipe. It then stays full for 64 s. (The same hit at 16.15 s is followed by only 32 s of full music, too short for this reel.)
 - From that start, a beat falls on every half second (0, 0.5, 1 s…), and a bar lasts 2 s. Keep every cut on a half second.
 - The track is quiet, then loud, by itself: no filter or volume change on the hook.
 - It is mastered very loud (−8.2 LUFS, with peaks above 0 dBFS). Start at −10 dB for the whole reel, to leave room for the sound effects.
-- Fade out from 32 s to 33.5 s. Don't make the reel any longer: the track drops to a quiet part there.
+- Fade out from 47 s to 48.5 s.
 
 ## Sound effects
 
@@ -92,8 +91,8 @@ About 33.5 s. The strongest features come first, for people who leave early.
 
 ## Edit notes
 
-- The phone's top edge stays in place from 3 s to 28 s. It is large, cropped by the bottom of the frame, so the app's text can be read; it zooms out to the whole phone for `library`, `daily` and `styles`.
+- The phone's top edge stays in place from 3 s to 40.5 s. It is large, cropped by the bottom of the frame, so the app's text can be read; it zooms out to the whole phone for `daily` and `styles`.
 - Check it twice on a phone: once on mute, where every card must be readable, and once with the screen out of sight, where no sound should feel random.
-- To make it shorter, drop `library` and `daily` first.
+- To make it shorter, drop `daily` first.
 
 Shared parts (format, brand kit, capture setup, end card, checklist): see [README.md](README.md). Its voiceover section, with the voice levels, doesn't apply here.
