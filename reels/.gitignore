@@ -3,3 +3,6 @@
 
 # Sound and music previews to pick from, not used by the build
 candidates/
+
+# Cut from full/shots by full/cut.sh
+full/screen-*.mp4

@@ -9,45 +9,48 @@ The whole app in one reel. **No voiceover:** only music, sound effects and text 
 - No pain part: one short hook, and the app is on screen by 3 s.
 - The text carries the story, so the reel must make sense on mute.
 - One idea per card, 5 words or fewer. Each card holds still for at least 1.2 s after it lands.
-- One card on screen at a time, always in the same place above the phone. The chips, such as `1p57`, are the only exception.
+- One card on screen at a time, always in the same place above the phone.
 - The music drives the edit: cuts land on its beats. Every sound effect matches something that moves on screen.
 - The end card has the look of the other reels, but is shorter because nobody speaks, and it has one call to action: join the early access on Google Play by sending a message. No download, site address or "Link in bio", on screen or in the post caption.
 
+## Build it
+
+With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --control 9877 reels/reels.ecproj`):
+
+1. `full/build.sh` cuts the recordings to the beat (`full/cut.sh`, into `full/screen-en.mp4`) and builds the `Full reel` comp (`full/build.js`).
+2. Save the project.
+3. `full/render.sh` renders and masters `full/full-en-reel.mp4` (about 3 minutes).
+
+`cut.sh` holds the table of shots: when each one plays, and which part of which recording. `build.js` uses the same times for the captions, taps and sounds, so change both.
+
 ## Shots
 
-Already recorded:
+All in `full/shots/`, recorded on an emulator (1080 × 2444, status bar in demo mode) with `adb shell screenrecord`, then converted to a steady 60 fps.
 
-| Cut | Source | Use |
-| --- | --- | --- |
-| `switch` | `tabs/tabs.mp4`, 59–62 s | Tap `Ps 23`, then `Gen 1`: each tab is where it was left |
-| `goto` | `quick-go-to/goto.mp4`, 3–9 s | Type `1p57`, tap the suggestion, land on 1 Peter 5:7 |
+| File | What happens |
+| --- | --- |
+| `tabs.mp4` | The end of `tabs/tabs.mp4`: tap `Ps 23`, then `Gen 1` |
+| `goto.mp4` | Type `1p57`, tap 1 Peter 5:7 |
+| `scan.mp4`, `page.mp4` | Tap the camera button; then the page is read, tap `Romans 8:28`, open it |
+| `brush.mp4` | Select Romans 8:28, open the colours, tap yellow |
+| `split.mp4` | Open Louis Segond 1910 under John 1 (KJV), scroll both |
+| `search.mp4` | Type `be still and know`, tap the suggestion, Psalm 46:10 is found |
+| `library.mp4` | Library, Highlights tab, scroll |
+| `offline.mp4` | Turn airplane mode on, back to John 15, scroll |
+| `daily.png`, `light.png`, `dark.png`, `crayon.png` | Stills: the daily verse, and Psalm 23 in the three looks |
 
-To record, with the setup in [README.md](README.md). The takes for reels 3, 4 and 5 can be used here too, so record those first:
+An emulator's camera can't see a real page, so the scan reads `scan-page.jpg` through the scanner's "Choose a picture". The text on that page is our own, and the references are found by the app itself. The edit cuts from the camera button to the page.
 
-| Cut | Source | What to do on the phone |
-| --- | --- | --- |
-| `scroll` | Reel 3, `study.mp4` | Two versions side by side, scrolling together |
-| `search` | Reel 3, `study.mp4` | Type `be still`, results appear, tap Psalm 46:10 |
-| `brush` | Reel 4, `highlights-01.mp4` | Highlight a verse: the stroke paints across it |
-| `library` | Reel 4, `highlights-03.mp4` | The Library with bookmarks, notes and highlights |
-| `offline` | Reel 5, `offline-02.mp4`, then `offline-03.mp4` | Airplane mode on, then read and scroll a chapter |
-| `scan` | New: `full/scan.mp4` | In Quick go-to, tap the camera button and photograph the printed page. Each reference gets a box (hold 2 s). Tap the `John 3:16` box, then the verse: it opens (hold 2 s) |
-| `daily` | New: `full/daily.mp4` | Open the daily verse page (hold 2 s) |
-| `styles` | New: `full/styles.mp4` | The same chapter in Classic light, Classic dark, then Crayon (hold 2 s on each) |
-
-`scan` needs a printed page: print one yourself, with a few lines of your own text and 3 or 4 references in large type (`John 3:16`, `Psalm 23`, `Romans 8:28`). Never film a published book. Record it on a real phone, in good light, and check that every reference gets its box.
-
-`library` needs a few sample bookmarks, notes and highlights. Make them for the recording: never show personal ones.
+The highlights, bookmark and note in the Library are samples made for the recording.
 
 ## Text and languages
 
 Every word on screen is in `full/text/<language>.json`, never in the build script or in this plan. The timeline names the keys. `en.json` exists; the French version is a `fr.json` with the same keys.
 
-- The build script takes the language and reads its file. Timing, layout and sounds are shared.
-- Each entry of a caption's list is one line on screen, so each language chooses its own line breaks. French runs longer: keep a line under about 20 characters, 2 lines at most, and shrink a line that is still too wide.
+- `build.sh fr` and `render.sh fr` read `fr.json` and make a separate `Full reel (fr)` comp. Timing, layout and sounds are shared.
+- Each entry of a caption's list is one line on screen, so each language chooses its own line breaks. French runs longer: keep a line under about 20 characters, 2 lines at most. The build shrinks a line that is still too wide.
 - `hook.underline` is the word the brush underlines. It must appear in `hook.lines`; its place is measured from the text, not fixed.
-- `chips` must match what is typed in the capture.
-- French needs its own captures, with the app in French and Louis Segond 1910. Name them `<name>-fr.mp4`, next to the English ones.
+- French needs its own captures, with the app in French and Louis Segond 1910. Name them `<name>-fr.mp4` (or `.png`), next to the English ones: `cut.sh fr` uses them, and falls back to the English one for a missing shot.
 
 ## Timeline
 
@@ -58,14 +61,14 @@ About 33.5 s. The strongest features come first, for people who leave early.
 | 0–2 s | Ink. The words land in big type, the brush underlines `hook.underline` | `hook` | `tick` on the text, `marker` on the underline |
 | 2–3 s | Ink-wipe to paper, starting on the music's drop at 2 s, and the phone swings in | | `whoosh` |
 | 3–6 s | `switch`, zoomed onto the tab strip | `captions.switch` | `tap` on each tab |
-| 6–9 s | `goto`, with its chip | `captions.goto` | `tick` on each key, `tap` on the suggestion, `pop` on landing |
-| 9–12 s | `scan`: the boxes appear on the page, one tap, the verse opens. Cut the wait after the photo | `captions.scan` | `tap` on the shutter, `pop` as the boxes appear, `tap` on the box and on the verse |
-| 12–14.5 s | `brush`, the stroke slowed down a little | `captions.brush` | `marker`, along the stroke |
-| 14.5–17 s | `scroll` | `captions.scroll` | `page-flip` as the capture changes |
-| 17–19.5 s | `search`, with its chip | `captions.search` | `tick` on each key, `tap` on the result |
+| 6–9 s | `goto` | `captions.goto` | `tick` on each key, `tap` on the suggestion, `pop` on landing |
+| 9–12 s | `scan`: tap the camera, the boxes appear on the page, tap one, the verse opens | `captions.scan` | `tap` on the camera button, `pop` as the boxes appear, `tap` on the box and on the verse |
+| 12–14.5 s | `brush` | `captions.brush` | `tap` on each step, `marker` on the highlight |
+| 14.5–17 s | `split`, both versions scrolling | `captions.split` | `page-flip` as the capture changes |
+| 17–19.5 s | `search` | `captions.search` | `tick` on the keys, `tap` on the suggestion |
 | 19.5–21.5 s | `library` | `captions.library` | `pop` |
 | 21.5–23.5 s | `daily` | `captions.daily` | `pop` |
-| 23.5–26 s | `styles`: light, then dark at 24 s and Crayon at 25 s | `captions.styles` | `tick` on each cut |
+| 23.5–26 s | `styles`: light, then dark at 24 s, Crayon at 25 s | `captions.styles` | `tick` on each cut |
 | 26–28 s | `offline` | `captions.offline` | `tap` on airplane mode |
 | 28–30 s | End card: logo, name, then the facts one by one | `endCard` | `whoosh` as the phone leaves, `pop` on the logo and each fact |
 | 30–33.5 s | End card: the facts give way to the early access line, in big type. At 31 s `endCard.action` lands under it as a button, and pulses on the beat | `endCard.earlyAccess`, `endCard.action` | `pop` on the line, `chime` on the button |
@@ -89,8 +92,7 @@ About 33.5 s. The strongest features come first, for people who leave early.
 
 ## Edit notes
 
-- Reuse the wipe, tap dots, chips and end card from `tabs/build.js` and `quick-go-to/build.js`.
-- Keep the phone in place from 3 s to 28 s. Only the capture changes, plus one zoom each for `switch`, `goto` and `scan`.
+- The phone's top edge stays in place from 3 s to 28 s. It is large, cropped by the bottom of the frame, so the app's text can be read; it zooms out to the whole phone for `library`, `daily` and `styles`.
 - Check it twice on a phone: once on mute, where every card must be readable, and once with the screen out of sight, where no sound should feel random.
 - To make it shorter, drop `library` and `daily` first.
 

@@ -3,21 +3,20 @@
   "captions": {
     "switch": ["Tabs that keep", "your place."],
     "goto": ["Type it.", "You’re there."],
-    "scan": ["Or scan a page."],
+    "scan": ["Or scan", "a verse reference."],
     "brush": ["Highlight", "like on paper."],
-    "scroll": ["Two versions,", "side by side."],
+    "split": ["Two versions,", "scrolling together."],
     "search": ["Search every word."],
     "library": ["All in your Library."],
     "daily": ["A verse", "for every day."],
     "styles": ["Make it yours."],
     "offline": ["Read it offline."]
   },
-  "chips": { "goto": "1p57", "search": "be still" },
   "endCard": {
     "name": "Bible",
     "by": "by Tout est accompli",
     "facts": ["Free", "No account", "No ads", "Reads offline"],
-    "platform": "Android only for now (7.0+)",
+    "platform": "Android only for now",
     "earlyAccess": ["Early access", "on Google Play"],
     "action": "Send us a message to join"
   }
