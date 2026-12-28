@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **App:** Bible (Android, package `mg.toutestaccompli.bible`, and the web app installed from the website, section 7), published by Tout est accompli.
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-28
 
 This policy explains what the Bible app does with your data. In short: the app has no account, no ads, no analytics and no tracking. Your data stays on your phone, unless you turn on Google Drive sync, which stores a copy in your own Google Drive.
 
@@ -11,7 +11,7 @@ The app keeps these on your phone, in its private storage:
 
 - **Your study data:** bookmarks, highlights, notes, open tabs and app preferences.
 - **The last image you scanned** for a Bible reference (section 5).
-- **Display settings:** theme, font, text size and similar choices.
+- **Display settings:** theme, font, text size, the look of the daily verse pictures you share, and similar choices.
 - **Downloaded Bibles** and their search index.
 - **Your Bible repositories:** the list of repositories you added, with their order and on/off state.
 - **Sync settings**, if you use Google Drive sync: which categories sync, the interval, the last sync time and error, a random device identifier, and the email address of the connected Google account, to show it in Settings. Disconnecting deletes the address.
@@ -31,6 +31,8 @@ The app connects to the internet only for these:
 | Links you tap (for example in About) | The site you open, in your browser | Whatever your browser sends |
 
 These services see your IP address like any website does, and handle it under their own privacy policies: [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Cloudflare](https://www.cloudflare.com/privacypolicy/), [Google](https://policies.google.com/privacy). The app sends no identifier, account or study data in these requests.
+
+When you tap **Share** on selected verses or on the daily verse, your device's share sheet gives their text, or a picture of the daily verse, to the app you pick, which handles it under its own privacy policy. **Download image** saves that picture where you choose. The app itself sends them nowhere.
 
 ## 3. Google Drive sync (optional)
 
