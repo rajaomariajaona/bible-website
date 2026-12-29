@@ -10,7 +10,7 @@ Built in EffectCraft from manual screen captures of the real app, with an AI-gen
 - No testimonials, ratings, download counts, "#1", "best", "most popular".
 - Never show, name or imitate another Bible app. The "pain" part is built from kinetic type and a generic, blurred page, never a recording of a competitor.
 - Never name or show the app's source repo.
-- Captures show only public-domain text (KJV, Louis Segond 1910) and a clean profile: no personal notes, highlights or account.
+- Captures show only public-domain text (KJV, Louis Segond 1910, Berean Standard Bible) and a clean profile: no personal notes, highlights or account.
 
 ## Format
 
@@ -101,6 +101,7 @@ scrcpy --no-audio --max-fps=60 --video-bit-rate=16M --record=tabs-01.mp4
 
 - [Reel 0: Full tour](00-full.md) (no voiceover: music, sound effects and text)
 - [Reel 1: Tabs](01-tabs.md)
+- [Reel 1, music version](01-tabs-music.md) (no voiceover, English and French)
 - [Reel 2: Quick go-to](02-quick-go-to.md)
 - [Reel 3: Study deeper](03-study-deeper.md)
 - [Reel 4: Highlights](04-highlights.md)

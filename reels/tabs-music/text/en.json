@@ -1,0 +1,10 @@
+{
+  "hook": { "first": ["Reading several", "books at once?"], "second": ["Hard to find", "your place again?"], "books": ["Genesis", "Psalms", "John", "Isaiah", "Romans", "Ruth"] },
+  "turn": ["What if your Bible", "had tabs?"],
+  "captions": {
+    "genesis": ["Genesis in one."],
+    "psalm": ["A Psalm", "in another."],
+    "third": ["Your French Bible", "in a third."],
+    "keep": ["Each tab has", "its own version."]
+  }
+}

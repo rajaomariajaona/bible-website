@@ -1,0 +1,11 @@
+{
+  "hook": { "first": ["Tu lis plusieurs livres", "en même temps ?"], "second": ["Et c’est difficile", "de s’y retrouver ?"], "books": ["Genèse", "Psaumes", "Jean", "Ésaïe", "Romains", "Ruth"] },
+  "turn": ["Et si ta Bible", "avait des onglets ?"],
+  "captions": {
+    "genesis": ["La Genèse", "dans un onglet."],
+    "psalm": ["Un psaume", "dans un autre."],
+    "third": ["Ta Bible anglaise", "dans un troisième."],
+    "keep": ["Chaque onglet a", "sa propre version."]
+  },
+  "endCard": { "action": "Écris-nous pour participer" }
+}
