@@ -1,7 +1,7 @@
 ---
-import QRCode from 'qrcode';
+import qr from '../../assets/play-store-qr.svg?url';
 import { copy, type Lang } from '../../i18n';
-import { APK, RELEASES } from './data';
+import { PLAY_STORE, RELEASES } from './data';
 import DownloadButton from './DownloadButton.astro';
 import Footer from './Footer.astro';
 import { shot } from './shots';
@@ -12,7 +12,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = copy(lang);
-const qr = await QRCode.toString(APK, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
 ---
 
 <section class="page download flex flex-col px-4 sm:px-8" id="download" data-page data-chapter="download" data-pose="download" data-ground="dark" data-shots={shot(lang, 'reader') ? 'reader' : undefined}>
@@ -21,8 +20,7 @@ const qr = await QRCode.toString(APK, { type: 'svg', margin: 0, errorCorrectionL
       <h2>{t.download.title}</h2>
       <p>{t.download.body}</p>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-        <DownloadButton href={APK} label={t.download.cta} />
-        <a class="more" href={`${APK}.sha256`}>{t.download.checksum}</a>
+        <DownloadButton href={PLAY_STORE} label={t.download.cta} />
         <a class="more" href={RELEASES}>{t.download.notes}</a>
       </div>
       <p class="requires">{t.download.requires}</p>
@@ -32,7 +30,7 @@ const qr = await QRCode.toString(APK, { type: 'svg', margin: 0, errorCorrectionL
       <ol class="flex flex-col gap-3">
         {t.download.how.map((h) => <li>{h}</li>)}
       </ol>
-      <div class="qr" set:html={qr} />
+      <img class="qr" src={qr} alt={t.download.qrAlt} width="168" height="168" loading="lazy" />
     </div>
   </div>
 
@@ -100,28 +98,15 @@ const qr = await QRCode.toString(APK, { type: 'svg', margin: 0, errorCorrectionL
     font-size: 1.1rem;
   }
 
-  /* Desktop visitors scan this to download on their phone. */
+  /* Desktop visitors scan this to open the Play Store on their phone. */
   .qr {
     display: none;
-    width: 132px;
-    padding: 12px;
+    width: 168px;
+    height: 168px;
+    padding: 6px;
     border-radius: 16px;
     background: var(--paper);
     border: 1px solid var(--hairline);
-  }
-
-  .qr :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .qr :global(path[fill='#ffffff']) {
-    fill: var(--paper);
-  }
-
-  .qr :global(path[stroke]) {
-    stroke: var(--ink);
   }
 
   .download {
@@ -169,7 +154,7 @@ const qr = await QRCode.toString(APK, { type: 'svg', margin: 0, errorCorrectionL
 
   :global(.deck-on) .download {
     background: var(--ink);
-    gap: 0;
+    gap: 2rem;
     justify-content: space-between;
   }
 

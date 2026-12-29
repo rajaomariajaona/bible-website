@@ -1,7 +1,8 @@
 import type en from '../../i18n/en';
 
 export const RELEASES = 'https://github.com/rajaomariajaona/bible-db/releases/latest';
-export const APK = `${RELEASES}/download/bible-by-tout-est-accompli.apk`;
+// Also encoded in src/assets/play-store-qr.svg: remake that image if this changes.
+export const PLAY_STORE = 'https://play.google.com/store/apps/details?id=mg.toutestaccompli.bible';
 
 export type StepId = keyof typeof en.steps;
 export interface Step {

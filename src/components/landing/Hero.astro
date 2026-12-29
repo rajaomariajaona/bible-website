@@ -1,6 +1,6 @@
 ---
 import { copy, type Lang } from '../../i18n';
-import { APK } from './data';
+import { PLAY_STORE } from './data';
 import DemoApp from '../DemoApp.astro';
 import DownloadButton from './DownloadButton.astro';
 import Shot from './Shot.astro';
@@ -18,7 +18,7 @@ const t = copy(lang);
     <p class="eyebrow">Bible · {t.hero.by}</p>
     <h1>{t.hero.title.before}<span class="ink">{t.hero.title.mark}</span></h1>
     <p class="lead">{t.hero.lead}</p>
-    <DownloadButton href={APK} label={t.hero.cta} />
+    <DownloadButton href={PLAY_STORE} label={t.hero.cta} />
     <ul class="facts flex flex-wrap justify-center gap-x-5 gap-y-2" role="list">
       {t.hero.facts.map((f) => <li>{f}</li>)}
     </ul>
@@ -96,7 +96,7 @@ const t = copy(lang);
     <div class="try-copy flex flex-col gap-5">
       <h2 id="try-title">{t.demo.title}</h2>
       <p class="try-lead">{t.demo.lead}</p>
-      <div><DownloadButton href={APK} label={t.hero.cta} /></div>
+      <div><DownloadButton href={PLAY_STORE} label={t.hero.cta} /></div>
     </div>
     <DemoApp lang={lang} />
   </div>

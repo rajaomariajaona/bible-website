@@ -4,7 +4,7 @@
 
 Features: tabs for several passages and versions at once, Quick go-to (type a short reference such as `jn 3 16`), parallel reading of two versions, full-text search, highlights painted with a brush, bookmarks, notes, a daily verse with a home-screen widget, sharing verses as text and the daily verse as a customizable picture, optional Google Drive sync, backup export and import, Classic and Crayon styles in light and dark.
 
-The Android app is installed from its APK, outside any app store. Updates then arrive inside the app. It can also be installed from the browser as a web app: Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad.
+The Android app is installed from Google Play, which also delivers its updates. It can also be installed from the browser as a web app: Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad.
 
 ## Pages
 
@@ -14,7 +14,7 @@ The Android app is installed from its APK, outside any app store. Updates then a
 
 ## Download
 
-- [Android APK](https://github.com/rajaomariajaona/bible-db/releases/latest/download/bible-by-tout-est-accompli.apk): latest release, with a `.sha256` file next to it
+- [Google Play](https://play.google.com/store/apps/details?id=mg.toutestaccompli.bible): the Android app
 - [Web app]({site}/app/): install guide for your browser
 
 ## Legal
