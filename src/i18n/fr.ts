@@ -15,7 +15,7 @@ const fr: typeof en = {
   about: {
     title: 'Tout est accompli',
     body: 'Tout est accompli est un groupe de collaborateurs de Christ, appelés à annoncer l’Évangile, à manifester la puissance du Royaume de Dieu et à équiper les saints pour l’œuvre du ministère, jusqu’à ce qu’ils parviennent à la maturité en Christ.',
-    more: { label: 'Nous rencontrer', href: 'https://linktr.ee/_tout_est_accompli' },
+    more: { label: 'Visiter notre site', href: 'https://tout-est-accompli.site/' },
   },
   hero: {
     by: 'par Tout est accompli',

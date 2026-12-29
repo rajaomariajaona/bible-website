@@ -15,7 +15,7 @@ export default {
   about: {
     title: 'Tout est accompli',
     body: 'Tout est accompli is a group of co-labourers with Christ, called to proclaim the Gospel, to manifest the power of the Kingdom of God, and to equip the saints for the work of the ministry, until they reach maturity in Christ.',
-    more: { label: 'Meet us', href: 'https://linktr.ee/_tout_est_accompli' },
+    more: { label: 'Visit our website', href: 'https://tout-est-accompli.site/en/' },
   },
   hero: {
     by: 'by Tout est accompli',
