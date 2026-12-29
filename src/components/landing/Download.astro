@@ -1,9 +1,9 @@
 ---
 import qr from '../../assets/play-store-qr.svg?url';
 import { copy, type Lang } from '../../i18n';
-import { PLAY_STORE, RELEASES } from './data';
-import DownloadButton from './DownloadButton.astro';
+import { RELEASES } from './data';
 import Footer from './Footer.astro';
+import GetApp from './GetApp.astro';
 import { shot } from './shots';
 
 interface Props {
@@ -18,21 +18,25 @@ const t = copy(lang);
   <div class="download-card grid gap-10">
     <div class="flex flex-col gap-5">
       <h2>{t.download.title}</h2>
-      <p>{t.download.body}</p>
+      <p data-early>{t.download.early.body}</p>
+      <p data-store>{t.download.body}</p>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-        <DownloadButton href={PLAY_STORE} label={t.download.cta} />
+        <GetApp lang={lang} dark />
         <a class="more" href={RELEASES}>{t.download.notes}</a>
       </div>
       <p class="requires">{t.download.requires}</p>
     </div>
     <div class="how flex flex-col gap-4">
       <h3>{t.download.howTitle}</h3>
-      <ol class="flex flex-col gap-3">
+      <ol class="flex flex-col gap-3" data-early>
+        {t.download.early.how.map((h) => <li>{h}</li>)}
+      </ol>
+      <ol class="flex flex-col gap-3" data-store>
         <li class="tap">{t.download.how[0]}</li>
         <li class="scan">{t.download.scan}</li>
         {t.download.how.slice(1).map((h) => <li>{h}</li>)}
       </ol>
-      <img class="qr" src={qr} alt={t.download.qrAlt} width="168" height="168" loading="lazy" />
+      <img class="qr" data-store src={qr} alt={t.download.qrAlt} width="168" height="168" loading="lazy" />
     </div>
   </div>
 
@@ -48,7 +52,7 @@ const t = copy(lang);
   }
 
   .download h2 {
-    font-size: clamp(2.75rem, 7vw, 5rem);
+    font-size: clamp(2.75rem, min(7vw, 8.5svh), 5rem);
     font-weight: 800;
     letter-spacing: -0.04em;
   }
@@ -63,6 +67,11 @@ const t = copy(lang);
   .download .requires {
     font-size: 0.95rem;
     color: var(--ink-faint);
+  }
+
+  /* The buttons and the release notes link wrap as one row. */
+  .download-card :global(.get) {
+    display: contents;
   }
 
   .download-card {
@@ -168,6 +177,10 @@ const t = copy(lang);
       column-gap: 2rem;
     }
 
+    .how ol {
+      grid-column: 1;
+    }
+
     .qr {
       display: block;
       grid-area: 1 / 2 / 3 / 3;
@@ -188,5 +201,12 @@ const t = copy(lang);
 
   :global(.deck-on) .download-card {
     margin-block: auto;
+  }
+
+  /* Laptop screens: the steps stay in view. */
+  @media (max-height: 800px) {
+    :global(.deck-on) .download-card {
+      gap: 1.5rem;
+    }
   }
 </style>

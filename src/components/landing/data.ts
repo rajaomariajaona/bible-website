@@ -3,6 +3,9 @@ import type en from '../../i18n/en';
 export const RELEASES = 'https://github.com/rajaomariajaona/bible-db/releases/latest';
 // Also encoded in src/assets/play-store-qr.svg: remake that image if this changes.
 export const PLAY_STORE = 'https://play.google.com/store/apps/details?id=mg.toutestaccompli.bible';
+export const APK = `${RELEASES}/download/bible-by-tout-est-accompli.apk`;
+// EARLY_ACCESS is a build variable: only 'false' opens the Google Play listing to everyone.
+export const EARLY_ACCESS = process.env.EARLY_ACCESS?.trim().toLowerCase() !== 'false';
 
 export type StepId = keyof typeof en.steps;
 export interface Step {

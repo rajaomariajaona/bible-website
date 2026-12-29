@@ -1,0 +1,32 @@
+---
+import { copy, type Lang } from '../../i18n';
+import { APK, PLAY_STORE } from './data';
+import DownloadButton from './DownloadButton.astro';
+
+interface Props {
+  lang: Lang;
+  /** On ink or wine: the outlined button turns pale. */
+  dark?: boolean;
+}
+
+const { lang, dark = false } = Astro.props;
+const t = copy(lang);
+---
+
+{/* Both Google Play buttons are in the page; `early-access` on <html> picks one (Base.astro). */}
+<div class:list={['get flex flex-wrap items-center gap-3', { dark }]}>
+  <span data-early><DownloadButton href={t.steps.offline.more.href} label={t.download.early.cta} /></span>
+  <span data-store><DownloadButton href={PLAY_STORE} label={t.download.cta} /></span>
+  <a class="try" href={APK}>{t.download.github}</a>
+</div>
+
+<style>
+  .dark .try {
+    border-color: var(--peach);
+    color: var(--peach);
+  }
+
+  .dark .try:hover {
+    background: color-mix(in srgb, var(--peach) 14%, transparent);
+  }
+</style>

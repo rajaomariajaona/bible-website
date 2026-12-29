@@ -7,10 +7,10 @@
 web
 
 ## Users
-Anyone, worldwide, who reads the Bible on an Android phone (Android 7.0 or later). English and French speakers are served equally. They arrive on this site to learn what the app does and to install it from Google Play.
+Anyone, worldwide, who reads the Bible on an Android phone (Android 7.0 or later). English and French speakers are served equally. They arrive on this site to learn what the app does and to install it from Google Play or GitHub.
 
 ## Product Purpose
-Bible is a free Android Bible reader published by Tout est accompli. This site presents what the app really does and sends visitors to Google Play to install it. Success is a visitor who understands the app's distinct features and installs it.
+Bible is a free Android Bible reader published by Tout est accompli. This site presents what the app really does and sends visitors to Google Play or GitHub to install it. Success is a visitor who understands the app's distinct features and installs it.
 
 ## Positioning
 - **Tabs:** several passages and versions are open at once, like browser tabs.
@@ -21,7 +21,7 @@ Bible is a free Android Bible reader published by Tout est accompli. This site p
 - **Semi-offline:** Bibles are downloaded once from apt-like repositories, then read fully offline.
 
 ## Operating Context
-- The app is installed and updated from Google Play (package `mg.toutestaccompli.bible`). Release notes are on the public `rajaomariajaona/bible-db` GitHub releases.
+- The app is on Google Play (package `mg.toutestaccompli.bible`), in early access until `EARLY_ACCESS=false` is set: people contact the publisher to join. The APK is also on GitHub. Release notes are on the public `rajaomariajaona/bible-db` GitHub releases.
 - The site is static Astro on Cloudflare Pages and makes no third-party requests.
 
 ## Capabilities and Constraints

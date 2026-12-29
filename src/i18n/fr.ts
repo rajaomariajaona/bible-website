@@ -22,7 +22,6 @@ const fr: typeof en = {
     title: { before: 'La Bible que vous ', mark: 'aurez envie de lire' },
     lead: 'Chaque fonctionnalité est pensée pour rendre la lecture et l’étude de la Bible fluides et agréables.',
     cards: { gotoLabel: 'Accès rapide', goto: 'jh116', gotoHits: ['Jean 11:6', 'Jean 1:16'], data: { title: 'Gardez vos données', local: 'Sur ce téléphone', drive: 'Google Drive' }, study: { highlight: 'Surlignages', note: 'Notes', bookmark: 'Signets' }, tabs: ['Plusieurs', 'onglets'], offline: 'Hors ligne · Sans compte' },
-    cta: 'Disponible sur Google Play',
     try: "Essayer l'application ici",
     close: 'Fermer',
     facts: ['Gratuite', 'Sans compte', 'Sans pub', 'Lecture hors ligne', 'Android 7.0+'],
@@ -112,8 +111,18 @@ const fr: typeof en = {
   },
   download: {
     title: 'Installez Bible.',
-    body: 'Gratuite sur Google Play, qui la garde aussi à jour.',
+    body: 'Gratuite sur Google Play, qui la garde aussi à jour. Vous pouvez aussi télécharger l’APK depuis GitHub.',
     cta: 'Disponible sur Google Play',
+    github: 'Télécharger depuis GitHub',
+    early: {
+      body: 'Gratuite. En accès anticipé sur Google Play : contactez-nous, ou téléchargez l’APK depuis GitHub.',
+      cta: 'Accès anticipé Google Play (nous contacter)',
+      how: [
+        'Sur Android, touchez « Télécharger depuis GitHub ».',
+        'Autorisez l’installation d’apps si Android le demande.',
+        'Ouvrez le fichier et touchez Installer.',
+      ],
+    },
     notes: 'Notes de version',
     qrAlt: 'Code QR vers Bible sur Google Play',
     scan: 'Scannez le code QR avec votre téléphone Android.',

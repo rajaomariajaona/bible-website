@@ -22,7 +22,6 @@ export default {
     title: { before: 'The Bible you ', mark: 'want to read' },
     lead: 'Every feature is designed to make reading and studying the Bible smooth and enjoyable.',
     cards: { gotoLabel: 'Quick go-to', goto: 'jh116', gotoHits: ['John 11:6', 'John 1:16'], data: { title: 'Save your data', local: 'On this phone', drive: 'Google Drive' }, study: { highlight: 'Highlights', note: 'Notes', bookmark: 'Bookmarks' }, tabs: ['Multiple', 'tabs'], offline: 'Reads offline · No account' },
-    cta: 'Get it on Google Play',
     try: 'Try the app here',
     close: 'Close',
     facts: ['Free', 'No account', 'No ads', 'Reads offline', 'Android 7.0+'],
@@ -112,8 +111,19 @@ export default {
   },
   download: {
     title: 'Get Bible.',
-    body: 'Free on Google Play, which also keeps it up to date.',
+    body: 'Free on Google Play, which also keeps it up to date. You can also download the APK from GitHub.',
     cta: 'Get it on Google Play',
+    github: 'Download from GitHub',
+    // Shown instead while the Google Play listing is in early access (EARLY_ACCESS).
+    early: {
+      body: 'Free. The app is in early access on Google Play: contact us to join, or download the APK from GitHub.',
+      cta: 'Google Play early access (contact us)',
+      how: [
+        'On your Android phone, tap “Download from GitHub”.',
+        'When Android asks, allow your browser to install apps.',
+        'Open the file and tap Install.',
+      ],
+    },
     notes: 'Release notes',
     qrAlt: 'QR code to Bible on Google Play',
     // Replaces the first step on wide screens, where the QR code shows.

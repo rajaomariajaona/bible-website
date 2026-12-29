@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { copy } from '../i18n';
-import { PLAY_STORE, chapters } from './landing/data';
+import { APK, EARLY_ACCESS, PLAY_STORE, chapters } from './landing/data';
 import { textures } from './landing/shots';
 import Download from './landing/Download.astro';
 import Header from './landing/Header.astro';
@@ -30,7 +30,7 @@ const jsonLd = {
   inLanguage: lang,
   operatingSystem: 'Android 7.0+',
   applicationCategory: 'ReferenceApplication',
-  installUrl: PLAY_STORE,
+  installUrl: EARLY_ACCESS ? APK : PLAY_STORE,
   image: new URL('/logo.svg', Astro.site).href,
   screenshot: new URL(lang === 'fr' ? '/og-fr.png' : '/og.png', Astro.site).href,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -46,6 +46,7 @@ const jsonLd = {
   image={lang === 'fr' ? '/og-fr.png' : '/og.png'}
   jsonLd={jsonLd}
   stage
+  earlyAccess={EARLY_ACCESS}
 >
   <canvas class="stage" aria-hidden="true" data-textures={JSON.stringify(await textures(lang))}></canvas>
 

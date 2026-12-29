@@ -9,19 +9,21 @@ interface Props {
   alternates?: Record<string, string>;
   /** Landing only: decides before first paint whether the 3D phone runs. */
   stage?: boolean;
+  /** Landing only: the Google Play listing is in early access. `?is-early-access=true|false` overrides it. */
+  earlyAccess?: boolean;
   /** Social preview card in public/, 1200×630. */
   image?: string;
   /** Structured data (schema.org) for search engines. */
   jsonLd?: object;
 }
 
-const { title, lang = 'en', description, alternates = {}, stage = false, image = '/og.png', jsonLd } = Astro.props;
+const { title, lang = 'en', description, alternates = {}, stage = false, earlyAccess = false, image = '/og.png', jsonLd } = Astro.props;
 const abs = (path: string) => new URL(path, Astro.site).href;
 // Search engines want hreflang links absolute, listing the page itself, plus an x-default (English).
 const langs = Object.keys(alternates).length ? { [lang]: Astro.url.pathname, ...alternates } : {};
 ---
 
-<html lang={lang}>
+<html lang={lang} class:list={{ 'early-access': earlyAccess }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,6 +53,11 @@ const langs = Object.keys(alternates).length ? { [lang]: Astro.url.pathname, ...
     {
       stage && (
         <script is:inline>
+          // Before paint too: the address can preview the other Google Play state.
+          (() => {
+            const early = new URLSearchParams(location.search).get('is-early-access');
+            if (early === 'true' || early === 'false') document.documentElement.classList.toggle('early-access', early === 'true');
+          })();
           // Set before paint so the layout never flashes: `deck-on` pages the landing one screen
           // at a time, `gl-ok` offers the 3D phone switch, `stage-on` shows the 3D phone. Both are
           // for screens from 960px only: phones scroll one plain page with 2D screenshots. The phone

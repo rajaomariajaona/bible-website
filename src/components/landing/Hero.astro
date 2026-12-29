@@ -1,8 +1,7 @@
 ---
 import { copy, type Lang } from '../../i18n';
-import { PLAY_STORE } from './data';
 import DemoApp from '../DemoApp.astro';
-import DownloadButton from './DownloadButton.astro';
+import GetApp from './GetApp.astro';
 import Shot from './Shot.astro';
 
 interface Props {
@@ -18,7 +17,7 @@ const t = copy(lang);
     <p class="eyebrow">Bible · {t.hero.by}</p>
     <h1>{t.hero.title.before}<span class="ink">{t.hero.title.mark}</span></h1>
     <p class="lead">{t.hero.lead}</p>
-    <DownloadButton href={PLAY_STORE} label={t.hero.cta} />
+    <div class="get-app"><GetApp lang={lang} /></div>
     <ul class="facts flex flex-wrap justify-center gap-x-5 gap-y-2" role="list">
       {t.hero.facts.map((f) => <li>{f}</li>)}
     </ul>
@@ -96,7 +95,7 @@ const t = copy(lang);
     <div class="try-copy flex flex-col gap-5">
       <h2 id="try-title">{t.demo.title}</h2>
       <p class="try-lead">{t.demo.lead}</p>
-      <div><DownloadButton href={PLAY_STORE} label={t.hero.cta} /></div>
+      <GetApp lang={lang} dark />
     </div>
     <DemoApp lang={lang} />
   </div>
@@ -329,6 +328,10 @@ const t = copy(lang);
 
   .hero-copy {
     max-width: 46rem;
+  }
+
+  .get-app :global(.get) {
+    justify-content: center;
   }
 
   .eyebrow {

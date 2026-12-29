@@ -195,7 +195,8 @@ Soft, phone-like geometry. Fully round pills for the nav download link and the g
 ## Components
 
 ### Buttons
-- **Primary (Download):** wine fill, paper text, 700 weight, 1.1rem, pill corners, a stroked down-arrow SVG icon (2.2 stroke, round caps) before the label. Hover lifts 2px with a stronger wine shadow over 0.25s `cubic-bezier(0.16, 1, 0.3, 1)`. Pressed, it settles and shrinks to 98% over 0.1s.
+- **Primary (Google Play):** wine fill, paper text, 700 weight, 1.1rem, pill corners, the one-colour Google Play logo, in the label's colour, before the label. Hover lifts 2px with a stronger wine shadow over 0.25s `cubic-bezier(0.16, 1, 0.3, 1)`. Pressed, it settles and shrinks to 98% over 0.1s.
+- **Outlined (Download from GitHub):** the primary's size, transparent, 1.5px wine border and wine text; peach on dark grounds. Always second to the Google Play button.
 - **Pill (header Download):** 2.75rem (44px) tall, transparent, 1px wine border, wine text, 600 weight, 0.95rem; hover fills blush, pressed fills peach-pale.
 - **Focus:** 2px wine outline, 3px offset, on every link and input.
 
@@ -232,7 +233,7 @@ The field types sample references on its own (a verse, a chapter, a book, a chap
 Each real screenshot laid in the screen of the 3D phone captured empty and straight on (`phone-skin.webp`, from `pnpm mockups`), with the camera pill drawn over it, shown inside its tinted panel with a wine drop shadow (`drop-shadow(0 24px 28px)`, wine 28%) on the phone's outline. Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
 
 ### Install Steps and QR
-Numbered list with wine Bricolage numerals in a 2rem column. A 168px QR code to the Google Play listing (ink dashes, wine and terracotta corners, the logo in the middle) on a paper plate shows only from 960px, beside the steps; the first step then says to scan it, and below 960px to tap the button.
+Numbered list with wine Bricolage numerals in a 2rem column. A 168px QR code to the Google Play listing (ink dashes, wine and terracotta corners, the logo in the middle) on a paper plate shows only from 960px, beside the steps; the first step then says to scan it, and below 960px to tap the button. In early access there is no QR code, and the steps install the APK from GitHub.
 
 ## Do's and Don'ts
 

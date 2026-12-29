@@ -167,6 +167,12 @@ h2 {
   }
 }
 
+/* The Google Play listing's state (EARLY_ACCESS) shows one of each pair. */
+html:not(.early-access) [data-early],
+html.early-access [data-store] {
+  display: none !important;
+}
+
 /* The outlined button; solid where it lies over a phone. */
 .try {
   padding: 0.95rem 1.5rem;
