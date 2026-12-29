@@ -79,7 +79,7 @@ const fr: typeof en = {
       kicker: 'Bibles hors ligne',
       title: 'Téléchargez une fois. Lisez partout.',
       body: 'Choisissez les Bibles que vous voulez et téléchargez-les une fois : elles se lisent ensuite sans connexion, où que vous soyez. Vous publiez une version de la Bible et souhaitez la voir dans l’application ? Écrivez-nous.',
-      more: { label: 'Nous contacter', href: 'https://tout-est-accompli.site/#meet' },
+      more: { label: 'Nous contacter', href: 'https://tout-est-accompli.site/#contact' },
     },
     styles: {
       kicker: 'Styles',

@@ -79,7 +79,7 @@ export default {
       kicker: 'Offline Bibles',
       title: 'Download once. Read anywhere.',
       body: 'Pick the Bibles you want and download them once: from then on they read without any connection, wherever you are. Publish a Bible version and want it in the app? Get in touch with us.',
-      more: { label: 'Contact us', href: 'https://tout-est-accompli.site/en/#meet' },
+      more: { label: 'Contact us', href: 'https://tout-est-accompli.site/en/#contact' },
     },
     styles: {
       kicker: 'Styles',
