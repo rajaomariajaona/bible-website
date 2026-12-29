@@ -103,7 +103,7 @@ function readable(lines, from, to) {
 
 // The screen is 0.377 reel px per source px at scale 100, centred on source y 1222. Its top stays at TOP, under the captions.
 var DROP = 5.76, IN = 8.64, ZOOM = 16.8, OUT = 20.64, CTA = 24.48;
-var TOP = 540, BIG = 190, CLOSE = 240;
+var TOP = 610, BIG = 165, CLOSE = 200;  // leaves a margin on both sides, even zoomed
 function cy(s) { return TOP + 1222 * 0.377 * s / 100; }
 function scaleAt(t) { return t > ZOOM ? CLOSE : BIG; }
 // The capture is stretched 7% sideways to fill the 3D phone's screen.
@@ -121,7 +121,7 @@ var phone = comp.layers.add(phoneComp); phone.name = 'Phone'; span(phone, IN - 0
 
 // ---- The turn, on paper: already in place when the wipe uncovers it
 var turn = TEXT.turn, ty = [900, 1030], tl = [], i, j;
-for (i = 0; i < turn.length; i++) tl.push(fit(text(comp, turn[i], DISPLAY, i ? 118 : 100, i ? WINE : INK, [540, ty[i]]), 880));
+for (i = 0; i < turn.length; i++) tl.push(fit(text(comp, turn[i], DISPLAY, i ? 118 : 100, i ? WINE : INK, [540, ty[i]]), 820));
 var tw = tl[1].sourceRectAtTime(DUR / 2, false).width + 40;
 var hl = rect(comp, 'Turn highlight', [tw, 60], PEACH, [540 - tw / 2, 1016], 30); hl.moveAfter(tl[0]);
 hl.property('Contents').property(1).property('Contents').property(1).property('Position').setValue([tw / 2, 0]);
@@ -133,9 +133,9 @@ readable(turn, 5.95, IN - 0.3);
 // ---- One caption per shot, always in the same place above the phone
 var shots = [['genesis', IN, 11.52], ['psalm', 11.52, 13.92], ['third', 13.92, ZOOM], ['keep', ZOOM, OUT]];
 for (i = 0; i < shots.length; i++) {
-  var lines = TEXT.captions[shots[i][0]], y0 = lines.length > 1 ? 320 : 380, a = shots[i][1], b = shots[i][2];
+  var lines = TEXT.captions[shots[i][0]], y0 = lines.length > 1 ? 400 : 460, a = shots[i][1], b = shots[i][2];
   for (j = 0; j < lines.length; j++) {
-    var cl = fit(text(comp, lines[j], DISPLAY, 88, j == lines.length - 1 ? WINE : INK, [540, y0 + j * 98]), 880), c0 = a + j * 0.08;
+    var cl = fit(text(comp, lines[j], DISPLAY, 88, j == lines.length - 1 ? WINE : INK, [540, y0 + j * 98]), 820), c0 = a + j * 0.08;
     span(cl, c0, b); rise(cl, c0, 36, 0.32); fadeOut(cl, b - 0.2, 16);
   }
   readable(lines, a + (lines.length - 1) * 0.08 + 0.32, b - 0.2);
@@ -220,13 +220,13 @@ for (i = 0; i < E.earlyAccess.length; i++) {
   span(ea, CTA + i * 0.1, DUR); rise(ea, CTA + i * 0.1, 60, 0.45);
 }
 var cta = fit(text(comp, E.action, BODY, 48, PAPER, [0, 0]), 700), cr = cta.sourceRectAtTime(DUR / 2, false);
-T(cta).property('Anchor Point').setValue([cr.left + cr.width / 2, cr.top + cr.height / 2]); T(cta).property('Position').setValue([540, 1400]);
-var ctaBg = rect(comp, 'CTA', [cr.width + 120, 124], WINE, [540, 1400], 62); ctaBg.moveAfter(cta);
+T(cta).property('Anchor Point').setValue([cr.left + cr.width / 2, cr.top + cr.height / 2]); T(cta).property('Position').setValue([540, 1380]);
+var ctaBg = rect(comp, 'CTA', [cr.width + 120, 124], WINE, [540, 1380], 62); ctaBg.moveAfter(cta);
 span(cta, BTN, DUR); span(ctaBg, BTN, DUR); pop(ctaBg, BTN); pop(cta, BTN + 0.04);
 var pt = [BTN, BTN + 0.22, BTN + 0.36], pv = [[0, 0], [110, 110], [100, 100]];
 for (b = BTN + 0.96; b < DUR - 0.3; b += 0.48) { pt.push(b - 0.12, b, b + 0.25); pv.push([100, 100], [106, 106], [100, 100]); }  // pulses on the beat
 keys(T(ctaBg).property('Scale'), pt, pv, 70);
-var plat = fit(text(comp, E.platform, BODY, 44, INK_MUTED, [540, 1540]), 880); span(plat, BTN + 0.24, DUR); rise(plat, BTN + 0.24, 20, 0.4);
+var plat = fit(text(comp, E.platform, BODY, 44, INK_MUTED, [540, 1505]), 820); span(plat, BTN + 0.24, DUR); rise(plat, BTN + 0.24, 20, 0.4);
 readable(E.earlyAccess.concat(E.action, E.platform), CTA + 0.4, DUR);
 readable([E.action, E.platform], BTN + 0.54, DUR);
 
@@ -242,7 +242,7 @@ var H = TEXT.hook, SECOND = 2.4;
 for (i = 0; i < 2; i++) {
   var q2 = i ? H.second : H.first;
   for (j = 0; j < q2.length; j++) {
-    var h = fit(text(comp, q2[j], DISPLAY, 88, i ? PEACH : PAPER, [540, 330 + i * 230 + j * 98]), 880), h0 = i ? SECOND + j * 0.08 : 0;
+    var h = fit(text(comp, q2[j], DISPLAY, 88, i ? PEACH : PAPER, [540, 400 + i * 230 + j * 98]), 820), h0 = i ? SECOND + j * 0.08 : 0;
     span(h, h0, HOOK_END); if (i) rise(h, h0, 44, 0.32); h.parent = ink;  // the first question is there from the first frame
   }
 }
@@ -251,7 +251,7 @@ readable(H.second, SECOND + 0.4, WIPE);
 
 // The book (book.py): its pages turn at 0.96 and 1.92 s, then riffle back and forth under the second question
 var book = comp.layers.add(item('tabs-music-book-' + LANG + '.mov')); book.name = 'Book';
-T(book).property('Position').setValue([540, 1240]); span(book, 0, HOOK_END); book.parent = ink;
+T(book).property('Position').setValue([540, 1200]); T(book).property('Scale').setValue([82, 82]); span(book, 0, HOOK_END); book.parent = ink;
 // The wipe is keyed last: parenting to the ink compensates for the ink's position at the app's current time,
 // so the ink must still be at rest when the hook layers are parented to it.
 keys(T(ink).property('Position'), [WIPE, WIPE + 0.75], [[0, 0], [0, -2500]], 75);
