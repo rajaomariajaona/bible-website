@@ -116,10 +116,12 @@ export default {
     cta: 'Get it on Google Play',
     notes: 'Release notes',
     qrAlt: 'QR code to Bible on Google Play',
+    // Replaces the first step on wide screens, where the QR code shows.
+    scan: 'Scan the QR code with your Android phone.',
     howTitle: 'Installing it',
     how: [
-      'Open Bible on Google Play from your Android phone.',
-      'Tap Install, then Open.',
+      'Tap “Get it on Google Play”.',
+      'On the Google Play page, tap Install, then Open.',
     ],
     requires: 'Requires Android 7.0 or later.',
   },

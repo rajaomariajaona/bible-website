@@ -116,10 +116,11 @@ const fr: typeof en = {
     cta: 'Disponible sur Google Play',
     notes: 'Notes de version',
     qrAlt: 'Code QR vers Bible sur Google Play',
+    scan: 'Scannez le code QR avec votre téléphone Android.',
     howTitle: 'L’installer',
     how: [
-      'Ouvrez Bible sur Google Play depuis votre téléphone Android.',
-      'Touchez Installer, puis Ouvrir.',
+      'Touchez « Disponible sur Google Play ».',
+      'Sur la page Google Play, touchez Installer, puis Ouvrir.',
     ],
     requires: 'Nécessite Android 7.0 ou plus récent.',
   },

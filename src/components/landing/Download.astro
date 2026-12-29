@@ -28,7 +28,9 @@ const t = copy(lang);
     <div class="how flex flex-col gap-4">
       <h3>{t.download.howTitle}</h3>
       <ol class="flex flex-col gap-3">
-        {t.download.how.map((h) => <li>{h}</li>)}
+        <li class="tap">{t.download.how[0]}</li>
+        <li class="scan">{t.download.scan}</li>
+        {t.download.how.slice(1).map((h) => <li>{h}</li>)}
       </ol>
       <img class="qr" src={qr} alt={t.download.qrAlt} width="168" height="168" loading="lazy" />
     </div>
@@ -98,6 +100,10 @@ const t = copy(lang);
     font-size: 1.1rem;
   }
 
+  .how .scan {
+    display: none;
+  }
+
   /* Desktop visitors scan this to open the Play Store on their phone. */
   .qr {
     display: none;
@@ -147,8 +153,24 @@ const t = copy(lang);
       max-width: 41.6%;
     }
 
+    .how .tap {
+      display: none;
+    }
+
+    .how .scan {
+      display: grid;
+    }
+
+    /* The QR sits beside the steps, so it stays in view on short screens. */
+    .how {
+      display: grid;
+      grid-template: auto 1fr / 1fr auto;
+      column-gap: 2rem;
+    }
+
     .qr {
       display: block;
+      grid-area: 1 / 2 / 3 / 3;
     }
   }
 

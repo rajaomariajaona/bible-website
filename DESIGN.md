@@ -232,7 +232,7 @@ The field types sample references on its own (a verse, a chapter, a book, a chap
 Each real screenshot laid in the screen of the 3D phone captured empty and straight on (`phone-skin.webp`, from `pnpm mockups`), with the camera pill drawn over it, shown inside its tinted panel with a wine drop shadow (`drop-shadow(0 24px 28px)`, wine 28%) on the phone's outline. Where scroll-driven animations exist and motion is allowed, it tilts up into place as it enters view.
 
 ### Install Steps and QR
-Numbered list with wine Bricolage numerals in a 2rem column. A 168px QR code to the Google Play listing (ink dashes, wine and terracotta corners, the logo in the middle) on a paper plate with a hairline border shows only from 960px.
+Numbered list with wine Bricolage numerals in a 2rem column. A 168px QR code to the Google Play listing (ink dashes, wine and terracotta corners, the logo in the middle) on a paper plate shows only from 960px, beside the steps; the first step then says to scan it, and below 960px to tap the button.
 
 ## Do's and Don'ts
 
