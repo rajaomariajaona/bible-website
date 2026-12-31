@@ -3,8 +3,8 @@
   Cross-Origin-Embedder-Policy: require-corp
 
 # The pages that embed the demo: its storage worker shares the wasm memory, which needs
-# cross-origin isolation. Nothing on them loads from another origin (a future third-party
-# embed needs CORP/CORS).
+# cross-origin isolation. No script or file on them loads from another origin; PostHog's
+# data requests use CORS (a future third-party embed needs CORP/CORS).
 /
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp

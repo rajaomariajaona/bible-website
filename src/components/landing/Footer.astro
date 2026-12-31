@@ -18,6 +18,7 @@ const other = lang === 'fr' ? 'en' : 'fr';
   <nav class="flex flex-wrap gap-x-6" aria-label={t.footer.label}>
     <a href="/privacy-policy" hreflang="en">{t.footer.privacy}</a>
     <a href="/terms-of-service" hreflang="en">{t.footer.terms}</a>
+    <button type="button" data-cookies hidden>Cookies</button>
     <a href={RELEASES.replace('/latest', '')}>{t.footer.releases}</a>
     <a href={t.nav.switchHref} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
   </nav>
@@ -28,9 +29,18 @@ const other = lang === 'fr' ? 'en' : 'fr';
     position: relative;
   }
 
-  footer a {
+  footer a,
+  footer button:not([hidden]) {
     display: inline-block;
     padding-block: 0.6rem;
+  }
+
+  footer button {
+    padding-inline: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
   }
 
   /* The footer closes the ink download page. */
@@ -41,12 +51,14 @@ const other = lang === 'fr' ? 'en' : 'fr';
     font-size: 0.95rem;
   }
 
-  footer a {
+  footer a,
+  footer button {
     color: var(--blush);
     text-decoration: none;
   }
 
-  footer a:hover {
+  footer a:hover,
+  footer button:hover {
     color: var(--paper);
   }
 </style>

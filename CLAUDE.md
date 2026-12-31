@@ -56,4 +56,4 @@ Cloudflare Pages builds from GitHub on every push to `main` (build `pnpm build`,
 ## Rules
 
 - Never name or link the app's source repo anywhere (code, docs, commits). It is private. Links to the public `bible-db` repo inside the legal docs are fine.
-- No third-party requests from the site: no CDNs, no Google Fonts, no analytics. The privacy policy promises no tracking.
+- No third-party requests from the site except PostHog's data (EU): no CDNs, no Google Fonts. PostHog's code is bundled (`src/scripts/analytics.ts`), because the pages with the demo are cross-origin isolated. It runs without cookies or recordings until the visitor accepts them (`CookieBanner.astro`), and never sees inside the demo (`ph-no-capture`) or `/app/`. The privacy policy describes this: change them together.

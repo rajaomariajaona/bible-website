@@ -1,0 +1,94 @@
+---
+import { copy, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { cookies: t, footer } = copy(lang);
+---
+
+<section id="cookies" class="fixed p-5" aria-label="Cookies" tabindex="-1" hidden>
+  <p>{t.text} <a href="/privacy-policy" hreflang="en">{footer.privacy}</a></p>
+  <div class="flex flex-wrap gap-3">
+    <button class="flex-1" type="button" data-choice="yes">{t.yes}</button>
+    <button class="flex-1" type="button" data-choice="no">{t.no}</button>
+  </div>
+</section>
+
+<script>
+  import { acceptCookies, declineCookies, start } from '../scripts/analytics';
+
+  const banner = document.querySelector<HTMLElement>('#cookies')!;
+  let opener: HTMLButtonElement | undefined;
+  const failed = (error: Error) => console.error('Analytics failed:', error.message);
+  const answer = (choice: string, apply: () => void | Promise<void>) =>
+    banner.querySelector(`[data-choice=${choice}]`)!.addEventListener('click', () => {
+      banner.hidden = true;
+      opener?.focus();
+      Promise.resolve(apply()).catch(failed);
+    });
+
+  // The deck turns pages on wheel, keys and swipes: not over the banner.
+  for (const type of ['wheel', 'keydown', 'touchstart', 'touchend']) banner.addEventListener(type, (e) => e.stopPropagation());
+
+  // Not in dev: the numbers are for real visits.
+  if (import.meta.env.PROD) start().then((consent) => {
+    banner.hidden = consent !== 'pending';
+    answer('yes', acceptCookies);
+    answer('no', declineCookies);
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-cookies]')) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        opener = button;
+        banner.hidden = false;
+        banner.focus();
+      });
+    }
+  }).catch(failed);
+</script>
+
+<style>
+  /* Over the 3D phone, the header and the rail. */
+  section {
+    inset: auto 1rem 1rem;
+    z-index: 10;
+    max-width: 28rem;
+    border: 1px solid var(--outline-variant);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--on-surface);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    box-shadow: 0 16px 40px -10px color-mix(in srgb, var(--wine) 35%, transparent);
+  }
+
+  section[hidden] {
+    display: none;
+  }
+
+  a {
+    color: var(--primary);
+  }
+
+  button {
+    padding: 0.6rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--surface);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:hover {
+    filter: brightness(1.08);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+</style>

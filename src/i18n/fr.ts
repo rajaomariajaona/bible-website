@@ -6,7 +6,7 @@ const fr: typeof en = {
   meta: {
     title: 'Bible par Tout est accompli · Bible gratuite pour Android',
     description:
-      'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage.',
+      'Une Bible gratuite pour Android, par Tout est accompli : des passages en onglets, tapez un verset pour y aller, un surlignage au pinceau, des Bibles hors ligne. Sans compte, sans pub, sans pistage dans l’app.',
   },
   nav: { download: 'Télécharger', switchLabel: 'English', switchHref: '/', phone3d: 'Téléphone 3D' },
   verses: {
@@ -30,10 +30,10 @@ const fr: typeof en = {
   demo: {
     meta: {
       title: "Essayer l'application Bible · dans votre navigateur",
-      description: "La vraie application Bible dans votre navigateur, sur la version King James : onglets, accès rapide, recherche et surlignages. Rien n'est envoyé nulle part.",
+      description: "La vraie application Bible dans votre navigateur, sur la version King James : onglets, accès rapide, recherche et surlignages. Ce que vous y faites reste dans votre navigateur.",
     },
     title: "Essayer l'application",
-    lead: "La vraie application, dans cette page, sur la version King James. Vos onglets, votre place, vos signets, surlignages et notes sont gardés dans ce navigateur. Rien n'est envoyé nulle part.",
+    lead: "La vraie application, dans cette page, sur la version King James. Vos onglets, votre place, vos signets, surlignages et notes sont gardés dans ce navigateur et ne sont envoyés nulle part.",
     start: 'Lancer la démo',
     loading: 'Démarrage de la démo…',
     back: 'Retour',
@@ -138,6 +138,11 @@ const fr: typeof en = {
     terms: 'Conditions d’utilisation',
     releases: 'Toutes les versions',
     label: 'Liens du site',
+  },
+  cookies: {
+    text: 'Acceptez-vous des cookies pour nous aider à comprendre comment ce site est utilisé ? Sans eux, nous comptons les visites sans vous reconnaître. L’app, elle, ne suit rien.',
+    yes: 'Accepter',
+    no: 'Refuser',
   },
   alt: {
     tabs: 'Le lecteur avec trois onglets ouverts',

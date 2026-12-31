@@ -4,7 +4,7 @@ export default {
   meta: {
     title: 'Bible by Tout est accompli · Free Bible app for Android',
     description:
-      'A free Android Bible reader by Tout est accompli: passages in tabs, type a verse to jump there, brush highlights, offline Bibles. No account, no ads, no tracking.',
+      'A free Android Bible reader by Tout est accompli: passages in tabs, type a verse to jump there, brush highlights, offline Bibles. No account, no ads, no tracking in the app.',
   },
   nav: { download: 'Download', switchLabel: 'Français', switchHref: '/fr/', phone3d: '3D phone' },
   // Scripture set as display type. KJV and Louis Segond 1910, both public domain and both in the app.
@@ -30,10 +30,10 @@ export default {
   demo: {
     meta: {
       title: 'Try the Bible app · in your browser',
-      description: 'The real Bible app running in your browser on the King James Version: tabs, quick go-to, search and highlights. Nothing is sent anywhere.',
+      description: 'The real Bible app running in your browser on the King James Version: tabs, quick go-to, search and highlights. What you do in it stays in your browser.',
     },
     title: 'Try the app',
-    lead: 'The real app, running in this page on the King James Version. Your tabs, place, bookmarks, highlights and notes are kept in this browser. Nothing is sent anywhere.',
+    lead: 'The real app, running in this page on the King James Version. Your tabs, place, bookmarks, highlights and notes are kept in this browser and sent nowhere.',
     start: 'Start the demo',
     loading: 'Starting the demo…',
     back: 'Back',
@@ -140,6 +140,11 @@ export default {
     terms: 'Terms of service',
     releases: 'All releases',
     label: 'Site links',
+  },
+  cookies: {
+    text: 'Do you accept cookies, to help us see how this website is used? Without them, we count visits without recognising you. The app itself tracks nothing.',
+    yes: 'Accept',
+    no: 'Decline',
   },
   alt: {
     tabs: 'The reader with three tabs open',

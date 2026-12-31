@@ -22,6 +22,7 @@ const title = headings[0]?.text ?? doc.id;
     <article>
       <Content />
     </article>
+    <p><button class="cookies" type="button" data-cookies hidden>Cookies</button></p>
   </main>
 </Base>
 
@@ -35,5 +36,16 @@ const title = headings[0]?.text ?? doc.id;
 
   .back:hover {
     color: var(--primary);
+  }
+
+  .cookies {
+    margin-top: 2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--on-surface);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
   }
 </style>

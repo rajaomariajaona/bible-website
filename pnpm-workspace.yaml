@@ -1,0 +1,3 @@
+# PostHog's core-js only prints a message when installed.
+allowBuilds:
+  core-js: false

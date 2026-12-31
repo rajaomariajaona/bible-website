@@ -16,6 +16,7 @@ const t = copy(lang).demo;
     <h1>{t.title}</h1>
     <p class="lead">{t.lead}</p>
     <DemoApp lang={lang} />
+    <p><button class="cookies" type="button" data-cookies hidden>Cookies</button></p>
   </main>
 </Base>
 
@@ -33,5 +34,16 @@ const t = copy(lang).demo;
   .lead {
     max-width: 60ch;
     margin-bottom: 2rem;
+  }
+
+  .cookies {
+    margin-top: 2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--on-surface);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
   }
 </style>

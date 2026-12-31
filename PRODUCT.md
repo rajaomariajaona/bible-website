@@ -16,7 +16,7 @@ Bible is a free Android Bible reader published by Tout est accompli. This site p
 - **Tabs:** several passages and versions are open at once, like browser tabs.
 - **Quick go-to:** type a short reference (`jn 3 16`) and jump straight to the verse, with fuzzy suggestions. Few Bible apps work this way.
 - **Highlight brush:** highlights are painted with ink-like strokes, not flat boxes.
-- **Free and private:** no account, no ads, no analytics, no tracking.
+- **Free and private:** no account, no ads, no analytics, no tracking in the app. The website measures its visits (PostHog).
 - **Configurable:** styles (Classic, Crayon), light and dark, type settings, copy formatting.
 - **Semi-offline:** Bibles are downloaded once from apt-like repositories, then read fully offline.
 
@@ -50,11 +50,11 @@ Constraints:
 
 ## Evidence on Hand
 - Real app screenshots, captured by a Patrol test against real Bible text (KJV, French), in `src/assets/screenshots/`.
-- Legal docs back these claims: free, no account, no ads, no analytics, no tracking.
+- Legal docs back these claims about the app: free, no account, no ads, no analytics, no tracking.
 - There are no testimonials, reviews, ratings, download counts, press or partners. Never fabricate any of these.
 
 ## Product Principles
 - Show the real app; claim only what has shipped.
-- Privacy is a feature: nothing on the site tracks anyone either.
+- Privacy is a feature of the app: never claim that the website does not track.
 - Reading comes first: the Bible text is the hero, the tools serve it.
 - Equal care for English and French.

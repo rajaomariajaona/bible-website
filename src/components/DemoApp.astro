@@ -16,7 +16,8 @@ const available = existsSync('public/app/flutter_bootstrap.js');
 
 <div class="demo" data-demo-available={available ? '' : undefined}>
   <div class="frame" role="region" aria-label={t.frame}>
-    <div class="host" id="bible-demo-host">
+    {/* ph-no-capture: analytics never sees inside the app, which shows people's own notes. */}
+    <div class="host ph-no-capture" id="bible-demo-host">
       {
         available ? (
           <button class="start" type="button" data-loading={t.loading}>
