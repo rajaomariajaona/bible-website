@@ -1,12 +1,14 @@
 // Builds the "Go-to music reel" composition in EffectCraft (After Effects-style scripting).
 // Run with reels/quick-go-to/build.sh [lang]: it cuts the recordings, creates or clears the comp, pastes the logo,
 // then runs this file after TEXT (text/<lang>.json with the end card), LANG and COMP (the comp's name).
-// Times follow the music: 125 BPM from 59.58 s, a beat every 0.48 s, the drop at 5.76 s. cut.sh uses the same times.
+// Times follow the music: 105 BPM from 70.637 s, a beat every 0.571 s, the full band back on beat 10. B(n) is the time
+// of beat n; cut.sh counts in the same beats.
 
 var PAPER = hex('FFF9FA'), BLUSH = hex('FFE5D8'), PEACH = hex('FFC4AD'), WINE = hex('7F0032'),
   INK = hex('230008'), INK_MUTED = hex('524D4E'), LINE = hex('EADCDF');
 var DISPLAY = 'Bricolage Grotesque 96pt ExtraBold', BODY = 'DM Sans 9pt';
-var W = 1080, H = 1920, DUR = 34.56;
+var W = 1080, H = 1920, DUR = B(64);
+function B(n) { return n * 60 / 105; }
 
 function hex(h) { return [parseInt(h.substr(0, 2), 16) / 255, parseInt(h.substr(2, 2), 16) / 255, parseInt(h.substr(4, 2), 16) / 255]; }
 function item(n) { for (var i = 1; i <= app.project.numItems; i++) if (app.project.item(i).name == n) return app.project.item(i); return null; }
@@ -103,7 +105,7 @@ function readable(lines, from, to) {
 
 // The screen is 0.377 reel px per source px at scale S, centred on source y 1222. Its top is at LOW, under the captions,
 // then at HIGH for the end of the scan: the reference it finds is at the bottom of the app.
-var DROP = 5.76, IN = 8.64, LANGS = 14.4, SCAN = 19.2, UP = 22.08, OUT = 24.96, CTA = 28.8;
+var DROP = B(10), IN = B(16), LANGS = B(28), SCAN = B(36), UP = B(41), OUT = B(46), CTA = B(54);
 var S = 165, LOW = 690, HIGH = 230;
 function cy(top) { return top + 1222 * 0.377 * S / 100; }
 // The capture is stretched 7% sideways to fill the 3D phone's screen.
@@ -126,9 +128,9 @@ var tw = tl[1].sourceRectAtTime(DUR / 2, false).width + 40;
 var hl = rect(comp, 'Turn highlight', [tw, 60], PEACH, [540 - tw / 2, 1016], 30); hl.moveAfter(tl[0]);
 hl.property('Contents').property(1).property('Contents').property(1).property('Position').setValue([tw / 2, 0]);
 T(hl).property('Anchor Point').setValue([0, 0]);
-keys(T(hl).property('Scale'), [6.24, 6.7], [[0, 100], [100, 100]], 85);
+keys(T(hl).property('Scale'), [B(11), B(11) + 0.46], [[0, 100], [100, 100]], 85);
 for (i = 0, tl.push(hl); i < tl.length; i++) { span(tl[i], 5, IN); fadeOut(tl[i], IN - 0.3, 40); }
-readable(turn, 5.95, IN - 0.3);
+readable(turn, DROP + 0.2, IN - 0.3);
 
 // ---- One caption per shot, always in the same place above the phone
 var shots = [['letters', IN, LANGS], ['languages', LANGS, SCAN], ['scan', SCAN, UP + 0.1]];
@@ -163,7 +165,7 @@ function pills(list, times, y0, gap, end) {
   for (f = 0; f < list.length; f++) readable([list[f]], times[f] + 0.22, end - 0.28);
 }
 // What the app types, kept in view once typed, so all the ways to write the verse end up side by side
-var typedAt = { letters: [9.6, 10.56, 11.52, 12.48], languages: [14.88, 15.84, 16.8] };
+var typedAt = { letters: [B(18), B(20), B(22), B(24)], languages: [B(29), B(30.5), B(32)] };
 pills(TEXT.typed.letters, typedAt.letters, 490, 96, LANGS + 0.1);
 pills(TEXT.typed.languages, typedAt.languages, 490, 96, SCAN);
 
@@ -188,7 +190,7 @@ function ripple(p, t, above) {
   r.moveAfter(above);
 }
 // reel time, then where it lands in the recording (1080 x 2444): the suggestion, the camera, the reference on the page, its result
-var taps = [[12.96, 400, 880], [20.16, 836, 748], [22.56, 420, 1186], [23.52, 400, 1836]];
+var taps = [[B(25), 400, 880], [B(38), 836, 748], [B(42), 420, 1186], [B(43.5), 400, 1836]];
 for (i = 0; i < taps.length; i++) {
   var t = taps[i][0], p = onScreen(t, taps[i][1], taps[i][2]), q = [p[0] + (i == 1 ? -160 : 200), p[1] + 260], lead = 0.4;
   var shadow = disc('Tap shadow ' + t, 80, INK, 12);
@@ -219,12 +221,12 @@ var name = text(comp, E.name, DISPLAY, 150, WINE, [540, 865]); span(name, OUT + 
 var by = text(comp, E.by, BODY, 44, INK_MUTED, [540, 945]); span(by, OUT + 0.45, DUR); rise(by, OUT + 0.45, 30, 0.4);
 
 // The facts pop one per beat, then leave for the call to action.
-var FACTS_END = CTA + 0.1, ft = [25.44, 25.92, 26.4, 26.88];
+var FACTS_END = CTA + 0.1, ft = [B(47), B(48), B(49), B(50)];
 pills(E.facts, ft, 1130, 110, FACTS_END);
 readable(E.facts, ft[0] + 0.22, FACTS_END - 0.28);
 
 // One call to action: the early access, then the button that says how
-var BTN = CTA + 0.96;
+var BTN = B(56);
 for (i = 0; i < E.earlyAccess.length; i++) {
   var ea = fit(text(comp, E.earlyAccess[i], DISPLAY, 108, i ? WINE : INK, [540, 1140 + i * 118]), 860);
   span(ea, CTA + i * 0.1, DUR); rise(ea, CTA + i * 0.1, 60, 0.45);
@@ -234,7 +236,7 @@ T(cta).property('Anchor Point').setValue([cr.left + cr.width / 2, cr.top + cr.he
 var ctaBg = rect(comp, 'CTA', [cr.width + 120, 124], WINE, [540, 1380], 62); ctaBg.moveAfter(cta);
 span(cta, BTN, DUR); span(ctaBg, BTN, DUR); pop(ctaBg, BTN); pop(cta, BTN + 0.04);
 var pt = [BTN, BTN + 0.22, BTN + 0.36], pv = [[0, 0], [110, 110], [100, 100]];
-for (b = BTN + 0.96; b < DUR - 0.3; b += 0.48) { pt.push(b - 0.12, b, b + 0.25); pv.push([100, 100], [106, 106], [100, 100]); }  // pulses on the beat
+for (b = BTN + B(2); b < DUR - 0.3; b += B(1)) { pt.push(b - 0.12, b, b + 0.25); pv.push([100, 100], [106, 106], [100, 100]); }  // pulses on the beat
 keys(T(ctaBg).property('Scale'), pt, pv, 70);
 var plat = fit(text(comp, E.platform, BODY, 44, INK_MUTED, [540, 1505]), 820); span(plat, BTN + 0.24, DUR); rise(plat, BTN + 0.24, 20, 0.4);
 readable(E.earlyAccess.concat(E.action, E.platform), CTA + 0.4, DUR);
@@ -256,7 +258,7 @@ readable(H.ask, 0, WIPE);
 
 // Three pickers pile up, Book, then Chapter, then Verse, each picking its part of Hebrews 11:1.
 // Each panel is built in place, parented to a static null, and only then keyed (parenting compensates).
-var PW = 460, PH = 560, LAND = [0.48, 1.44, 2.4], PICK = [0.96, 1.92, 2.88], BADGE = 3.36;
+var PW = 460, PH = 560, LAND = [B(1), B(2.5), B(4)], PICK = [B(2), B(3.5), B(5)], BADGE = B(6);
 function panel(n, cx, cy, rot, fill) {
   var nul = comp.layers.addNull(), title = H.panels[n], top = cy - PH / 2, left = cx - PW / 2, t = LAND[n]; nul.name = 'Panel ' + title;
   T(nul).property('Anchor Point').setValue([0, 0]); T(nul).property('Position').setValue([cx, cy]);
@@ -312,13 +314,13 @@ function sfx(file, t, db) {
 for (i = 0; i < 3; i++) { sfx('page-flip.wav', LAND[i] - 0.1, -9); sfx('tick.wav', PICK[i], -9); }  // the pickers land, then pick
 sfx('pop.wav', BADGE, -8);
 sfx('whoosh.wav', WIPE, -3);                        // ink wipe, on the drop
-sfx('marker.wav', 6.24, -8);                        // the brush under the question
+sfx('marker.wav', B(11), -8);                        // the brush under the question
 sfx('whoosh.wav', IN - 0.25, -7);                   // the phone swings in
-var typing = [9.12, 10.08, 11.04, 12, 14.4, 15.36, 16.32];  // each spelling takes one beat to type
-for (i = 0; i < typing.length; i++) for (j = 0; j < 4; j++) sfx('tick.wav', typing[i] + j * 0.12, -13 - j % 2 * 2);
+var typing = [B(17), B(19), B(21), B(23), B(28), B(29.5), B(31)];  // each spelling takes one beat to type
+for (i = 0; i < typing.length; i++) for (j = 0; j < 4; j++) sfx('tick.wav', typing[i] + B(j / 4), -13 - j % 2 * 2);
 for (i = 0, both = typedAt.letters.concat(typedAt.languages); i < both.length; i++) sfx('pop.wav', both[i], -11);
 for (i = 0; i < taps.length; i++) sfx('tap.wav', taps[i][0], i % 2 ? -7 : -6);
-sfx('pop.wav', 21.12, -8);                          // the references light up
+sfx('pop.wav', B(39.5), -8);                          // the references light up
 sfx('whoosh.wav', UP, -11);                         // the phone moves up
 sfx('whoosh.wav', OUT - 0.1, -7);                   // the phone drops away
 sfx('pop.wav', OUT + 0.25, -6);                     // logo
@@ -326,9 +328,9 @@ for (i = 0; i < E.facts.length; i++) sfx('pop.wav', ft[i], i % 2 ? -11 : -9);
 sfx('pop.wav', CTA, -7);                            // early access
 sfx('chime.wav', BTN, -6);                          // the button
 
-// ---- Music (assets/music): from 59.58 s the full band comes back at 5.76 s. It is mastered at -9.9 LUFS.
-var music = comp.layers.add(item('hitslab-upbeat-upbeat-music-300654.mp3'));
-music.name = 'Music'; music.startTime = -59.58; music.inPoint = 0; music.outPoint = DUR;
+// ---- Music (assets/music): from 70.637 s it goes quiet, then the full band comes back on beat 10. It is mastered at -12.6 LUFS.
+var music = comp.layers.add(item('nastelbom-cinematic-cinematic-theme-617072.mp3'));
+music.name = 'Music'; music.startTime = -70.637; music.inPoint = 0; music.outPoint = DUR;
 var lv = music.property('Audio').property('Audio Levels');
-lv.setValueAtTime(0, [-9, -9]); lv.setValueAtTime(DUR - 1.5, [-9, -9]); lv.setValueAtTime(DUR, [-50, -50]);
+lv.setValueAtTime(0, [-6, -6]); lv.setValueAtTime(DUR - 1.5, [-6, -6]); lv.setValueAtTime(DUR, [-50, -50]);
 'built: ' + comp.numLayers + ' layers';

@@ -22,18 +22,18 @@ Redo the Quick go-to reel with only music, sound effects and text, in English an
 - **Three different verses, as in the voiced reel:** shows speed more than flexibility.
 - **One verse written many ways, then languages, then the scan (proposed):** each shot adds one kind of flexibility.
 
-## Timeline: 34.56 s
+## Timeline: 36.57 s
 
-Same track and start as the tabs music reel (`hitslab-upbeat-upbeat-music-300654.mp3` from 59.58 s, 125 BPM, a beat every 0.48 s, the drop at 5.76 s). It stays full until 36 s. Fade out over the last 1.5 s.
+The publisher changed the track on 2026-12-31: `nastelbom-cinematic-cinematic-theme-617072.mp3` from 70.637 s, 105 BPM, a beat every 0.571 s. It goes quiet before beat 10, where the full band comes back: that is the ink wipe. It stays full to the end. Fade out over the last 1.5 s.
 
 | Time | Visual | English | French |
 | --- | --- | --- | --- |
-| 0-5.76 s | Ink. The Book, Chapter and Verse pickers pile up | Looking for a verse? / Book. Chapter. Verse. Every time. | Tu cherches un verset ? / Livre. Chapitre. Verset. À chaque fois. |
-| 5.76-8.64 s | Wipe to paper | What if you could just type it? | Et si tu pouvais juste l'écrire ? |
-| 8.64-14.40 s | One verse, four spellings, shorter each time: Hebrews 11:1 stays on top. Each one stays above the phone as a pill, once typed. Tap, land on it | Two letters of the book are enough. | Deux lettres du livre suffisent. |
-| 14.40-19.20 s | `john 3 16`, `jean 3 16`, `jaona 3 16`: John 3:16 stays on top | Every language you install works. | Ça marche dans toutes les langues installées. |
-| 19.20-24.96 s | Tap the camera in the field, the page's references light up, tap one, land | Or just scan it. | Ou scanne-le. |
-| 24.96-34.56 s | End card | as in the tabs music reel | as in the tabs music reel |
+| 0-5.71 s | Ink. The Book, Chapter and Verse pickers pile up | Looking for a verse? / Book. Chapter. Verse. Every time. | Tu cherches un verset ? / Livre. Chapitre. Verset. À chaque fois. |
+| 5.71-9.14 s | Wipe to paper | What if you could just type it? | Et si tu pouvais juste l'écrire ? |
+| 9.14-16 s | One verse, four spellings, shorter each time: Hebrews 11:1 stays on top. Each one stays above the phone as a pill, once typed. Tap, land on it | Two letters of the book are enough. | Deux lettres du livre suffisent. |
+| 16-20.57 s | `john 3 16`, `jean 3 16`, `jaona 3 16`: John 3:16 stays on top | Every language you install works. | Ça marche dans toutes les langues installées. |
+| 20.57-26.29 s | Tap the camera in the field, the page's references light up, tap one, land | Or just scan it. | Ou scanne-le. |
+| 26.29-36.57 s | End card | as in the tabs music reel | as in the tabs music reel |
 
 Spellings: `hebrews 11:1`, `he 11 1`, `hw 11 1`, `hw111` in English; `hebreux 11:1` (no accent needed), `he 11 1`, `hx 11 1`, `hx111` in French, whose name has no "w". The two letters don't have to be the first two.
 

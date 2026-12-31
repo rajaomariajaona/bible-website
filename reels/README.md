@@ -17,7 +17,7 @@ Built in EffectCraft from screen captures of the real app, with music, sound eff
 | Item | Value |
 | --- | --- |
 | Composition | 1080 × 1920, 9:16, 30 fps (60 fps if the captures are 60) |
-| Length | 25–35 s each |
+| Length | 25–37 s each |
 | Export | H.264 MP4, high bitrate (~16 Mbit/s), AAC audio |
 | Safe zone | Keep text out of the top ~250 px, bottom ~380 px and right ~120 px (platform UI covers them) |
 | Captions | Burned in, they carry the story. Each stays fully visible 1 s per 3 words, and 1.5 s at least |

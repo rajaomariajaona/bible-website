@@ -1,12 +1,12 @@
 # Reel 2: Quick go-to
 
-However you write a reference, you land on the verse, and you can scan one too. No voiceover: music, sound effects and text, in English and French. 34.6 s. The timeline and the reasons behind it are in [the design](../docs/superpowers/specs/2026-12-30-quick-go-to-reel-music-design.md).
+However you write a reference, you land on the verse, and you can scan one too. No voiceover: music, sound effects and text, in English and French. 36.6 s. The timeline and the reasons behind it are in [the design](../docs/superpowers/specs/2026-12-30-quick-go-to-reel-music-design.md).
 
 ## Build it
 
 With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --control 9877 reels/reels.ecproj`):
 
-1. `quick-go-to/build.sh [fr]` cuts the recordings to the beat (`cut.sh`) and builds the `Go-to music reel` comp, or `Go-to music reel (fr)` (`build.js`). `cut.sh` and `build.js` use the same times, so change both.
+1. `quick-go-to/build.sh [fr]` cuts the recordings to the beat (`cut.sh`) and builds the `Go-to music reel` comp, or `Go-to music reel (fr)` (`build.js`). Both count in beats of the music and use the same ones, so change both.
 2. Save the project.
 3. `quick-go-to/render.sh [fr]` renders and masters `quick-go-to/quick-go-to-<lang>-reel.mp4`.
 
@@ -26,7 +26,7 @@ Check a new spelling in the app before recording it.
 
 ## Recordings
 
-`quick-go-to/goto-en.mp4` and `goto-fr.mp4`, 12 s each (1080 × 2444, 60 fps), made on an emulator with the status bar in demo mode, a clean profile, and an English, a French and a Malagasy Bible installed. They hold one capture of the app per key, laid out so that each spelling takes one beat (0.48 s) to type, then the live recording of the landing. Both have the same times.
+`quick-go-to/goto-en.mp4` and `goto-fr.mp4`, 12 s each (1080 × 2444, 60 fps), made on an emulator with the status bar in demo mode, a clean profile, and an English, a French and a Malagasy Bible installed. They hold one capture of the app per key, laid out so that each spelling takes 0.48 s to type (`cut.sh` stretches that to one beat), then the live recording of the landing. Both have the same times.
 
 | | Hebrews 11:1 | John 3:16 |
 | --- | --- | --- |
@@ -37,4 +37,6 @@ The French uses `hx` because "Hébreux" has no "w". The scanned page is the full
 
 ## Music
 
-The track of the music version of [Reel 1](01-tabs-music.md), from the same place: its full band comes back at 5.76 s, on the ink wipe. The same credits go in the post caption.
+`assets/music/nastelbom-cinematic-cinematic-theme-617072.mp3`, "Cinematic Theme" by nastelbom (Pixabay), 105 BPM. It starts at 70.637 s: it goes quiet just before the ink wipe, and its full band comes back on it, at 5.71 s in the reel. Check on its page whether it is registered for Content ID before publishing.
+
+`page-flip`, `pop` and `chime` are CC BY: put their credits (`assets/sfx/CREDITS.md`) in the post caption.

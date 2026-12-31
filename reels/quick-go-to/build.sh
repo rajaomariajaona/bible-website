@@ -9,7 +9,7 @@ cmd() { effectcraft-cli --bridge 9877 --json exec "$@"; }
 js() { cmd script.run --params "$(python3 -c 'import json,sys;print(json.dumps({"code":sys.stdin.read()}))')"; }
 json() { python3 -c 'import json,sys;print(json.dumps(sys.argv[1]))' "$1"; }
 find='function f(n){for(var i=1;i<=app.project.numItems;i++)if(app.project.item(i).name==n)return app.project.item(i);return null;}'
-screen=quick-go-to-$lang.mp4 music=hitslab-upbeat-upbeat-music-300654.mp3
+screen=quick-go-to-$lang.mp4 music=nastelbom-cinematic-cinematic-theme-617072.mp3
 
 [ "$here/$screen" -nt "$here/cut.sh" ] || "$here/cut.sh" "$lang"
 # Import what the project does not have yet
@@ -23,7 +23,7 @@ js <<<"$find var d=f('Footage'),m=f('Music');f('$screen').parentFolder=d;if(m)f(
 # A new cut keeps its file name: without this the project keeps the old one's length
 cmd file.reloadFootage --params "{\"item\":\"$screen\"}" >/dev/null
 has=$(js <<<"$find f($(json "$comp"))?1:0" | python3 -c 'import json,sys;print(json.load(sys.stdin)["result"])')
-[ "$has" != 0 ] || cmd comp.new --params "{\"name\":$(json "$comp"),\"width\":1080,\"height\":1920,\"frameRate\":30,\"duration\":34.56,\"background\":\"#FFF9FA\"}" >/dev/null
+[ "$has" != 0 ] || cmd comp.new --params "{\"name\":$(json "$comp"),\"width\":1080,\"height\":1920,\"frameRate\":30,\"duration\":36.57,\"background\":\"#FFF9FA\"}" >/dev/null
 js <<<"$find var c=f($(json "$comp"));for(var j=c.numLayers;j>=1;j--)c.layer(j).remove();c.numLayers" >/dev/null
 cmd comp.open --params "{\"comp\":$(json "$comp")}" >/dev/null
 cmd edit.pasteSvg --params "$(python3 -c 'import json,sys;print(json.dumps({"svg":open(sys.argv[1]).read(),"name":"Logo","comp":sys.argv[2]}))' "$here/../../public/logo.svg" "$comp")" >/dev/null
