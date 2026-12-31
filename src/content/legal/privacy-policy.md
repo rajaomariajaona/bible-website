@@ -11,10 +11,10 @@ The app keeps these on your phone, in its private storage:
 
 - **Your study data:** bookmarks, highlights, notes, open tabs and app preferences.
 - **The last image you scanned** for a Bible reference (section 5).
-- **Display settings:** theme, font, text size, the look of the daily verse pictures you share, and similar choices.
+- **Display settings:** theme, font, text size, the look of the daily verse pictures you share, whether you have seen the reader tour, and similar choices.
 - **Downloaded Bibles** and their search index.
 - **Your Bible repositories:** the list of repositories you added, with their order and on/off state.
-- **Sync settings**, if you use Google Drive sync: which categories sync, the interval, the last sync time and error, a random device identifier, and the email address of the connected Google account, to show it in Settings. Disconnecting deletes the address.
+- **Sync settings**, if you use Google Drive sync: which categories sync, the interval, the last sync time and error, a random device identifier, and the email address of the connected Google account, to show it in Settings. Disconnecting deletes the address. The phone keeps a fingerprint of it, from which the address can't be read, only to recognise whether you connect the same account next time.
 
 The developer never receives this data. Uninstalling the app or clearing its data deletes it.
 
@@ -38,7 +38,7 @@ When you tap **Share** on selected verses or on the daily verse, your device's s
 
 If you connect a Google account in **Settings › Data and backup › Google Drive sync**:
 
-- **Permissions asked:** `drive.appdata` and `email`. The first gives the app access to a hidden folder in your Google Drive that only this app can see. The app cannot see, read or change any of your other Drive files. The second gives your email address, only to show in Settings which account is connected and to suggest it when you sign in again from the web app. It is never sent to the developer.
+- **Permissions asked:** `drive.appdata` and `email`. The first gives the app access to a hidden folder in your Google Drive that only this app can see. The app cannot see, read or change any of your other Drive files. The second gives your email address, only to show in Settings which account is connected, to recognise it when you connect again, and to suggest it when you sign in again from the web app. It is never sent to the developer.
 - **What is stored there:** a file `sync.json` with the categories you chose to sync (bookmarks, highlights, notes, tabs and app preferences, and the addresses of your Bible repositories), the deletions needed to sync them, and the random device identifiers of your devices. While a sync runs, a short-lived lock file `lock-<device>.json` is also stored there.
 - **Why:** only to keep your study data the same on your devices. It is not used for anything else, not shown to anyone, and not sent to the developer. It is not encrypted by the app beyond Google's own storage protection.
 - **Sign-in:** on Android, Google Play Services handles the sign-in. The app gets a short-lived access token for each sync and doesn't save it.
@@ -58,7 +58,7 @@ The app's use of information received from Google APIs follows the [Google API S
 
 - **Internet:** for the requests in section 2.
 - **Install packages** (only in the version downloaded from GitHub): to install an app update you accepted.
-- **Notifications:** for the daily verse, sync messages (for example "notes to resolve") and the progress of Bible downloads.
+- **Notifications:** for the daily verse, sync messages (for example "notes to resolve" or Bibles to download) and the progress of Bible downloads.
 - **Foreground service** (type "data sync"): to finish a Bible download or a rebuild of the search index after you leave the app, with a notification while it runs. It makes the same requests as with the app open (section 2).
 - **Prevent the phone from sleeping:** so that this work goes on with the screen off. It is used only while a download or a rebuild runs.
 - **Camera:** to scan a printed Bible reference, only while the scanner is open. The photo you take, or a picture you choose, is read on your phone and never sent. The app keeps only the last one, in its private storage, so you can open it again: until you scan another, delete it in the scanner, or Android clears the app's cache.
