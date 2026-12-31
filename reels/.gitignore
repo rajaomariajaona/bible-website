@@ -10,3 +10,6 @@ full/screen-*.mp4
 # Made by tabs-music/cut.sh and book.sh
 tabs-music/tabs-music-*.mp4
 tabs-music/tabs-music-*.mov
+
+# Made by quick-go-to/cut.sh
+quick-go-to/quick-go-to-*.mp4

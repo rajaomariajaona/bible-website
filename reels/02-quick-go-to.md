@@ -1,39 +1,40 @@
 # Reel 2: Quick go-to
 
-**Pain:** digging through book, then chapter, then verse menus. **Payoff:** type `1p57`, land on the verse.
+However you write a reference, you land on the verse, and you can scan one too. No voiceover: music, sound effects and text, in English and French. 34.6 s. The timeline and the reasons behind it are in [the design](../docs/superpowers/specs/2026-12-30-quick-go-to-reel-music-design.md).
 
-Check every reference you type in the app before recording; keep only those whose suggestions look right.
+## Build it
 
-## Shots to record
+With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --control 9877 reels/reels.ecproj`):
 
-| File | What to do on the phone |
-| --- | --- |
-| `goto-01.mp4` | Open Quick go-to, type `1p57` slowly, suggestions appear, tap 1 Peter 5:7 |
-| `goto-02.mp4` | Lands on 1 Peter 5:7 (hold 2 s) |
-| `goto-03.mp4` | Type `ps 23`, tap, land on Psalm 23 |
-| `goto-04.mp4` | Type `gn 1`, tap, land on Genesis 1 |
+1. `quick-go-to/build.sh [fr]` cuts the recordings to the beat (`cut.sh`) and builds the `Go-to music reel` comp, or `Go-to music reel (fr)` (`build.js`). `cut.sh` and `build.js` use the same times, so change both.
+2. Save the project.
+3. `quick-go-to/render.sh [fr]` renders and masters `quick-go-to/quick-go-to-<lang>-reel.mp4`.
 
-## Timeline
+## Text
 
-| Time | Visual | On-screen text | Voice |
-| --- | --- | --- | --- |
-| 0–4 s | Ink. Three stacked menus: Book → Chapter → Verse, cursor hunting | Book. Chapter. Verse. Every time. | "Do you struggle to navigate to a specific verse? Book, then chapter, then verse… every single time." |
-| 4–6 s | Ink-wipe to paper | What if you could just type it? | "What if you could just type it?" |
-| 6–10 s | `goto-01`, then `goto-02` | 1p57 | "One P, five, seven. You're there." |
-| 10–15 s | `goto-03` and `goto-04`, quick | ps 23 · gn 1 | "The right verse, as fast as you type. Short book names work too." |
-| 15–27 s | End card | | "We built a Bible app with you in mind, to help you enjoy reading the Word. Free, no account, no ads." |
-| 27–30 s | End card: the "Link in bio" line grows, with the site address under it | Free · Android only for now · Link in bio | "Available on Android for now: tap the link in our bio." |
+- Every word is in `quick-go-to/text/<lang>.json`. The end card's words come from `full/text/<lang>.json`, unless the reel's own file changes one. The French says "tu".
+- `typed` repeats what the recording types, as pills above the phone: change both together.
+- Each text must stay fully visible for 1 s per 3 words, and 1.5 s at least. The build stops with the text's name when it doesn't.
 
-## Voiceover script
+## What it may claim
 
-Paste this into the AI voice as is, and generate it as one file, `goto-vo.wav`. Cut it in the edit at the gaps between sentences to fit the timeline.
+- "Two letters of the book are enough": the book is then in the first 5 suggestions, for all 66 books in English and French. It is not always first (`jo` lists Joshua before John), and it is not true of any two letters: `jh` does not find Joshua.
+- "Every language you install works": the app knows the book names in the language of every installed Bible, for typing and for the scanner.
+- Never promise typos: `romnas 8 28` finds nothing.
 
-```
-Do you struggle to navigate to a specific verse? Book, then chapter, then verse… every single time. What if you could just type it? One P, five, seven. You're there. The right verse, as fast as you type. Short book names work too. We built a Bible app with you in mind, to help you enjoy reading the Word. Free, no account, no ads. Available on Android for now: tap the link in our bio.
-```
+Check a new spelling in the app before recording it.
 
-About 75 words, so about 30 s at 2.5 words per second.
+## Recordings
 
-The publisher's name is not spoken; it shows on the end card.
+`quick-go-to/goto-en.mp4` and `goto-fr.mp4`, 12 s each (1080 × 2444, 60 fps), made on an emulator with the status bar in demo mode, a clean profile, and an English, a French and a Malagasy Bible installed. They hold one capture of the app per key, laid out so that each spelling takes one beat (0.48 s) to type, then the live recording of the landing. Both have the same times.
 
-Shared parts (format, brand kit, capture setup, voice, end card, checklist): see [README.md](README.md).
+| | Hebrews 11:1 | John 3:16 |
+| --- | --- | --- |
+| English | `hebrews 11:1`, `he 11 1`, `hw 11 1`, `hw111` | `john 3 16`, `jean 3 16`, `jaona 3 16` |
+| French | `hebreux 11:1`, `he 11 1`, `hx 11 1`, `hx111` | the same |
+
+The French uses `hx` because "Hébreux" has no "w". The scanned page is the full tour's (`full/shots/page.mp4` and `page-fr.mp4`).
+
+## Music
+
+The track of the music version of [Reel 1](01-tabs-music.md), from the same place: its full band comes back at 5.76 s, on the ink wipe. The same credits go in the post caption.

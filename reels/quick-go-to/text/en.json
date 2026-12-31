@@ -1,0 +1,13 @@
+{
+  "hook": { "ask": ["Looking for a verse?"], "badge": "Every time.", "panels": ["Book", "Chapter", "Verse"], "books": ["Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John"], "pick": 1 },
+  "turn": ["What if you could", "just type it?"],
+  "captions": {
+    "letters": ["Two letters of", "the book are enough."],
+    "languages": ["Every language", "you install works."],
+    "scan": ["Or just scan it."]
+  },
+  "typed": {
+    "letters": ["hebrews 11:1", "he 11 1", "hw 11 1", "hw111"],
+    "languages": ["john 3 16", "jean 3 16", "jaona 3 16"]
+  }
+}

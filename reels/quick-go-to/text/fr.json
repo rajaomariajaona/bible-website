@@ -1,0 +1,14 @@
+{
+  "hook": { "ask": ["Tu cherches un verset ?"], "badge": "À chaque fois.", "panels": ["Livre", "Chapitre", "Verset"], "books": ["Philémon", "Hébreux", "Jacques", "1 Pierre", "2 Pierre", "1 Jean", "2 Jean"], "pick": 1 },
+  "turn": ["Et si tu pouvais", "juste l’écrire ?"],
+  "captions": {
+    "letters": ["Deux lettres du", "livre suffisent."],
+    "languages": ["Ça marche dans toutes", "les langues installées."],
+    "scan": ["Ou scanne-le."]
+  },
+  "typed": {
+    "letters": ["hebreux 11:1", "he 11 1", "hx 11 1", "hx111"],
+    "languages": ["john 3 16", "jean 3 16", "jaona 3 16"]
+  },
+  "endCard": { "action": "Écris-nous pour participer" }
+}

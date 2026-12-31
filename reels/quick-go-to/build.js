@@ -1,11 +1,12 @@
-// Builds the "Go-to reel" composition in EffectCraft (After Effects-style scripting).
-// Run with reels/quick-go-to/build.sh: it creates or clears the comp, pastes the logo, then runs this file.
-// Times follow the voiceover (assets/quick-go-to.flac); source times follow quick-go-to/goto.mp4.
+// Builds the "Go-to music reel" composition in EffectCraft (After Effects-style scripting).
+// Run with reels/quick-go-to/build.sh [lang]: it cuts the recordings, creates or clears the comp, pastes the logo,
+// then runs this file after TEXT (text/<lang>.json with the end card), LANG and COMP (the comp's name).
+// Times follow the music: 125 BPM from 59.58 s, a beat every 0.48 s, the drop at 5.76 s. cut.sh uses the same times.
 
 var PAPER = hex('FFF9FA'), BLUSH = hex('FFE5D8'), PEACH = hex('FFC4AD'), WINE = hex('7F0032'),
   INK = hex('230008'), INK_MUTED = hex('524D4E'), LINE = hex('EADCDF');
 var DISPLAY = 'Bricolage Grotesque 96pt ExtraBold', BODY = 'DM Sans 9pt';
-var W = 1080, H = 1920, DUR = 25;
+var W = 1080, H = 1920, DUR = 34.56;
 
 function hex(h) { return [parseInt(h.substr(0, 2), 16) / 255, parseInt(h.substr(2, 2), 16) / 255, parseInt(h.substr(4, 2), 16) / 255]; }
 function item(n) { for (var i = 1; i <= app.project.numItems; i++) if (app.project.item(i).name == n) return app.project.item(i); return null; }
@@ -66,108 +67,107 @@ function pop(l, t) {
   keys(T(l).property('Opacity'), [t, t + 0.12], [0, 100]);
 }
 
-var comp = item('Go-to reel');
+// Shrinks a text to a width, whatever the language.
+function fit(l, max) {
+  var w = l.sourceRectAtTime(DUR / 2, false).width; if (w <= max) return l;
+  var p = l.property('Source Text'), d = p.value; d.fontSize = Math.floor(d.fontSize * max / w); p.setValue(d); return l;
+}
+function widthOf(s, font, size) {
+  var l = text(comp, s, font, size, INK, [0, 0]), w = l.sourceRectAtTime(DUR / 2, false).width; l.remove(); return w;
+}
+
+var comp = item(COMP);
 comp.duration = DUR;
 comp.bgColor = PAPER;
 var logo = comp.layer('Logo');
 
-// ---- Voice: quiet (-26 LUFS) but peaky: compress it with makeup gain and limit it,
-// render.sh then masters the export to -14 LUFS, -1.5 dBTP.
-var audio = comp.layers.add(item('quick-go-to.flac')); audio.name = 'Voice'; audio.startTime = 0;
-audio.property('Audio').property('Audio Levels').setValue([0, 0]);
-var cmp = audio.property('Effects').addProperty('ec.audio.compressor');
-cmp.property('Threshold (dB)').setValue(-28); cmp.property('Ratio (x:1)').setValue(4); cmp.property('Knee (dB)').setValue(8);
-cmp.property('Attack (ms)').setValue(3); cmp.property('Makeup Gain (dB)').setValue(10); cmp.property('Output Limit (dB)').setValue(-2);
-
-// ---- Screen and phone: reel-only copies of Screen 3D and Phone 3D, playing goto.mp4
-var oldP = item('Phone 3D · Go-to'); if (oldP) oldP.remove();
-var oldS = item('Screen 3D · Go-to'); if (oldS) oldS.remove();
-var SRC_END = 29.5;  // goto.mp4 is 29.62 s: never map past its last frame
-var screenComp = item('Screen 3D').duplicate(); screenComp.name = 'Screen 3D · Go-to';
+// ---- Screen and phone: this reel's copies of Screen 3D and Phone 3D, playing quick-go-to-<lang>.mp4 at the reel's own times
+var oldP = item('Phone 3D · ' + COMP); if (oldP) oldP.remove();
+var oldS = item('Screen 3D · ' + COMP); if (oldS) oldS.remove();
+var screenComp = item('Screen 3D').duplicate(); screenComp.name = 'Screen 3D · ' + COMP;
 screenComp.parentFolder = item('Screen 3D').parentFolder;
-screenComp.layer('tabs.mp4').replaceSource(item('goto.mp4'), false);
-var phoneComp = item('Phone 3D').duplicate(); phoneComp.name = 'Phone 3D · Go-to'; phoneComp.duration = DUR;
+screenComp.layer('tabs.mp4').replaceSource(item('quick-go-to-' + LANG + '.mp4'), false);
+var phoneComp = item('Phone 3D').duplicate(); phoneComp.name = 'Phone 3D · ' + COMP; phoneComp.duration = DUR;
 phoneComp.parentFolder = item('Phone 3D').parentFolder;
 var model = phoneComp.layer('Phone model'), screen = phoneComp.layer('Screen');
 screen.replaceSource(screenComp, false);
 model.outPoint = DUR; screen.outPoint = DUR;
 
-// Reel time -> goto.mp4 time. Keys: "1" 3.0, "p" 3.5, "5" 4.5, "7" 4.75, tap 6.3, 1 Peter 5 at 6.75;
-// ps11911 typed 13.2-15.5, tap 17.3, Psalm 119 at 17.5; he111 typed 23.7-25.75, tap 27.55, Hebrews 11 at 27.75.
-// The empty go-to and the long holds are cut, the typing of ps and he runs about 1.6x.
-screen.timeRemapEnabled = true;
-var tr = screen.property('Time Remap');
-while (tr.numKeys) tr.removeKey(1);
-var remap = [[0, 2.75], [8.4, 2.95], [8.8, 3.45], [9.2, 4.45], [9.65, 4.75], [10.1, 6.3], [10.45, 6.75], [11.3, 7.6],
-  [11.334, 13.2], [12.8, 15.5], [12.834, 16.95], [13.2, 17.55], [13.44, 17.8],
-  [13.474, 23.7], [14.7, 25.75], [14.734, 27.3], [15.15, 27.75], [18.5, SRC_END], [DUR, SRC_END]];
-for (var i = 0; i < remap.length; i++) tr.setValueAtTime(remap[i][0], remap[i][1]);
-for (var k = 1; k <= tr.numKeys; k++) tr.setInterpolationTypeAtKey(k, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+// ---- Reading time: a text stays fully visible 1 s per 3 words, and 1.5 s at least. The build stops when one doesn't.
+function readable(lines, from, to) {
+  var words = 0, parts = lines.join(' ').split(/\s+/), need;
+  for (var i = 0; i < parts.length; i++) if (/[^?!:…·]/.test(parts[i])) words++;  // French puts a space before "?"
+  need = Math.max(1.5, words / 3);
+  if (to - from < need - 0.001) throw new Error('"' + lines.join(' ') + '" shows for ' + (to - from).toFixed(2) + ' s, it needs ' + need.toFixed(2) + ' s');
+}
 
-// Model moves. The screen is 0.377 reel px per source px at scale 100, centred on source y 1222.
-// Zoomed, the go-to field and its suggestions (source y ~860) sit just above the reel's middle.
-var ZS = 175, ZY = 960 + (1222 - 860) * 0.377 * ZS / 100;
-function onScreen(sx, sy) { return [540 + (sx - 540) * 0.377 * ZS / 100, ZY + (sy - 1222) * 0.377 * ZS / 100]; }
+// The screen is 0.377 reel px per source px at scale S, centred on source y 1222. Its top is at LOW, under the captions,
+// then at HIGH for the end of the scan: the reference it finds is at the bottom of the app.
+var DROP = 5.76, IN = 8.64, LANGS = 14.4, SCAN = 19.2, UP = 22.08, OUT = 24.96, CTA = 28.8;
+var S = 165, LOW = 690, HIGH = 230;
+function cy(top) { return top + 1222 * 0.377 * S / 100; }
+// The capture is stretched 7% sideways to fill the 3D phone's screen.
+function onScreen(t, sx, sy) { var k = 0.377 * S / 100; return [540 + (sx - 540) * k * 1.07, cy(t > UP ? HIGH : LOW) + (sy - 1222) * k]; }
 var mp = T(model).property('Position'), ms = T(model).property('Scale'),
   ry = T(model).property('Y Rotation'), rx = T(model).property('X Rotation');
-keys(mp, [7.7, 8.4, 15.1, 15.75, 17.85, 18.45],
-  [[540, 3000, 0], [540, ZY, 0], [540, ZY, 0], [540, 1150, 0], [540, 1150, 0], [540, 3100, 0]], 85);
-keys(ms, [7.7, 8.4, 15.1, 15.75], [[ZS, ZS, ZS], [ZS, ZS, ZS], [ZS, ZS, ZS], [100, 100, 100]], 85);
-keys(ry, [7.7, 8.4, 15.1, 15.75, 17.85], [-30, -3, 3, -14, 10], 75);
-keys(rx, [7.7, 8.4, 15.1, 15.75, 17.85, 18.45], [16, 2, 1, 4, 2, 24], 75);
+ms.setValue([S, S, S]);
+keys(mp, [IN - 0.3, IN + 0.45, UP, UP + 0.42, OUT - 0.1, OUT + 0.5],
+  [[540, 3000, 0], [540, cy(LOW), 0], [540, cy(LOW), 0], [540, cy(HIGH), 0], [540, cy(HIGH), 0], [540, 3700, 0]], 85);
+keys(ry, [IN - 0.3, IN + 0.45, LANGS, SCAN, UP + 0.42, OUT - 0.1, OUT + 0.5], [-32, -3, 3, -3, 0, 0, 14], 60);
+keys(rx, [IN - 0.3, IN + 0.45, OUT - 0.1, OUT + 0.5], [18, 1, 0, 24], 75);
 
 // ---- Layers, bottom to top
-var phone = comp.layers.add(phoneComp); phone.name = 'Phone'; span(phone, 7.6, DUR);
+var phone = comp.layers.add(phoneComp); phone.name = 'Phone'; span(phone, IN - 0.3, OUT + 0.6);
 
-// Turn: "What if you could just type it?" on paper, revealed by the wipe
-var turn1 = text(comp, 'What if you could', DISPLAY, 96, INK, [540, 900]);
-var turn2 = centred(comp, 'just type it?', DISPLAY, 112, WINE, 540, 985);
-var t2r = turn2.sourceRectAtTime(DUR / 2, false);
-var hl = rect(comp, 'Type highlight', [t2r.width + 40, 64], PEACH, [540 - (t2r.width + 40) / 2, 1012], 32);
-hl.property('Contents').property(1).property('Contents').property(1).property('Position').setValue([(t2r.width + 40) / 2, 0]);
+// ---- The turn, on paper: already in place when the wipe uncovers it
+var turn = TEXT.turn, ty = [900, 1030], tl = [], i, j;
+for (i = 0; i < turn.length; i++) tl.push(fit(text(comp, turn[i], DISPLAY, i ? 118 : 100, i ? WINE : INK, [540, ty[i]]), 820));
+var tw = tl[1].sourceRectAtTime(DUR / 2, false).width + 40;
+var hl = rect(comp, 'Turn highlight', [tw, 60], PEACH, [540 - tw / 2, 1016], 30); hl.moveAfter(tl[0]);
+hl.property('Contents').property(1).property('Contents').property(1).property('Position').setValue([tw / 2, 0]);
 T(hl).property('Anchor Point').setValue([0, 0]);
-hl.moveAfter(turn2);
-span(hl, 6.4, 8.3); span(turn1, 6.4, 8.3); span(turn2, 6.4, 8.3);
-rise(turn1, 6.85, 40); pop(turn2, 7.2);
-keys(T(hl).property('Scale'), [7.5, 7.95], [[0, 100], [100, 100]], 85);
-for (var tl = 0, ls = [turn1, turn2, hl]; tl < ls.length; tl++) fadeOut(ls[tl], 7.85, 260);
+keys(T(hl).property('Scale'), [6.24, 6.7], [[0, 100], [100, 100]], 85);
+for (i = 0, tl.push(hl); i < tl.length; i++) { span(tl[i], 5, IN); fadeOut(tl[i], IN - 0.3, 40); }
+readable(turn, 5.95, IN - 0.3);
 
-// Payoff captions
-function chip(label, version, t0, t1, y) {
-  var tx = text(comp, label, BODY, 42, INK, [0, 0]), vb = text(comp, version, BODY, 28, PAPER, [0, 0]);
-  var a = tx.sourceRectAtTime(t0, false), b = vb.sourceRectAtTime(t0, false);
-  var pad = 34, gap = 18, badgeW = b.width + 26, w = pad + a.width + gap + badgeW + pad, x0 = 540 - w / 2;
-  var bg = rect(comp, 'Chip ' + label, [w, 84], BLUSH, [540, y], 42);
-  var badge = rect(comp, 'Badge ' + label, [badgeW, 44], WINE, [x0 + pad + a.width + gap + badgeW / 2, y], 12);
-  bg.moveAfter(tx); badge.moveBefore(bg); vb.moveBefore(badge); tx.moveBefore(vb);
-  T(tx).property('Position').setValue([x0 + pad + a.width / 2 - (a.left + a.width / 2), y - (a.top + a.height / 2)]);
-  T(vb).property('Position').setValue([x0 + pad + a.width + gap + badgeW / 2 - (b.left + b.width / 2), y - (b.top + b.height / 2)]);
-  var all = [bg, badge, tx, vb];
-  for (var i = 0; i < all.length; i++) { span(all[i], t0, t1); rise(all[i], t0, 30, 0.4); fadeOut(all[i], t1 - 0.3, 20); }
-}
-function caption(lines, y, t0, t1, color) {
-  for (var i = 0; i < lines.length; i++) {
-    var l = text(comp, lines[i], DISPLAY, 76, color || INK, [540, y + i * 86]);
-    span(l, t0 + i * 0.12, t1); rise(l, t0 + i * 0.12, 36, 0.45); fadeOut(l, t1 - 0.3, 20);
+// ---- One caption per shot, always in the same place above the phone
+var shots = [['letters', IN, LANGS], ['languages', LANGS, SCAN], ['scan', SCAN, UP + 0.1]];
+for (i = 0; i < shots.length; i++) {
+  var lines = TEXT.captions[shots[i][0]], y0 = lines.length > 1 ? 315 : 480, a = shots[i][1], b = shots[i][2];
+  for (j = 0; j < lines.length; j++) {
+    var cl = fit(text(comp, lines[j], DISPLAY, 88, j == lines.length - 1 ? WINE : INK, [540, y0 + j * 94]), 820), c0 = a + j * 0.08;
+    span(cl, c0, b); rise(cl, c0, 36, 0.32); fadeOut(cl, b - 0.2, 16);
   }
+  readable(lines, a + (lines.length - 1) * 0.08 + 0.32, b - 0.2);
 }
 
-// "One P, five, seven": each key pops as it is said
-var typed = ['1', 'p', '5', '7'], kt = [8.49, 8.81, 9.22, 9.65], KW = 128, KG = 22;
-for (var ki = 0; ki < typed.length; ki++) {
-  var kx = 540 - (typed.length * KW + (typed.length - 1) * KG) / 2 + KW / 2 + ki * (KW + KG), ky = 230;
-  var cap = rect(comp, 'Key ' + typed[ki], [KW, 144], BLUSH, [kx, ky], 30);
-  var kl = centred(comp, typed[ki], DISPLAY, 96, WINE, kx, ky - 4);
-  span(cap, kt[ki], 10.4); span(kl, kt[ki], 10.4); pop(cap, kt[ki]); pop(kl, kt[ki]);
-  fadeOut(cap, 10.1, 20); fadeOut(kl, 10.1, 20);
+// ---- Pills that pop one by one at their times, on as many centred rows as they need, then leave together
+function pills(list, times, y0, gap, end) {
+  var rows = [[]], rw = [0], n = 0, MAXW = 800;
+  for (var f = 0; f < list.length; f++) {
+    var w = widthOf(list[f], BODY, 46) + 72;
+    if (rw[n] && rw[n] + 20 + w > MAXW) { rows.push([]); rw.push(0); n++; }
+    rows[n].push([f, w]); rw[n] += (rw[n] ? 20 : 0) + w;
+  }
+  for (n = 0; n < rows.length; n++) {
+    var x = 540 - rw[n] / 2, y = y0 + n * gap;
+    for (f = 0; f < rows[n].length; f++) {
+      var fi = rows[n][f][0], fw = rows[n][f][1], ftx = centred(comp, list[fi], BODY, 46, WINE, x + fw / 2, y);
+      var pill = rect(comp, 'Pill ' + list[fi], [fw, 86], BLUSH, [x + fw / 2, y], 43); pill.moveAfter(ftx);
+      for (var pi = 0, both = [pill, ftx]; pi < 2; pi++) {
+        span(both[pi], times[fi], end); pop(both[pi], times[fi]); fadeOut(both[pi], end - 0.28, 40);
+      }
+      x += fw + 20;
+    }
+  }
+  for (f = 0; f < list.length; f++) readable([list[f]], times[f] + 0.22, end - 0.28);
 }
-chip('1 Pet 5', 'KJV', 10.45, 11.35, 130); caption(['You’re there.'], 255, 10.5, 11.35);  // voice 10.50-10.93
-caption(['The right verse,', 'as fast as you type.'], 200, 11.42, 13.35);                     // voice 11.42-13.04
-caption(['Short book names', 'work too.'], 200, 13.49, 15.05);                                 // voice 13.49-14.73
-caption(['We built a Bible app', 'with you in mind,'], 260, 15.1, 16.75);                      // voice 15.10-16.65
-caption(['to help you enjoy', 'reading the Word.'], 260, 16.76, 18.2, WINE);                    // voice 16.76-18.10
+// What the app types, kept in view once typed, so all the ways to write the verse end up side by side
+var typedAt = { letters: [9.6, 10.56, 11.52, 12.48], languages: [14.88, 15.84, 16.8] };
+pills(TEXT.typed.letters, typedAt.letters, 490, 96, LANGS + 0.1);
+pills(TEXT.typed.languages, typedAt.languages, 490, 96, SCAN);
 
-// ---- Finger dot on each suggestion it taps (source x 400; rows at source y 925, 838, 750)
+// ---- Finger dot on each tap
 function disc(name, size, fill, opacity) {
   var l = comp.layers.addShape(); l.name = name;
   var g = l.property('Contents').addProperty('ADBE Vector Group');
@@ -187,61 +187,58 @@ function ripple(p, t, above) {
   keys(T(r).property('Opacity'), [t, t + 0.45], [90, 0], 60);
   r.moveAfter(above);
 }
-var taps = [[10.08, 925], [13.12, 838], [14.95, 750]];
-for (var ti = 0; ti < taps.length; ti++) {
-  var t = taps[ti][0], p = onScreen(400, taps[ti][1]), from = [p[0] + 260, p[1] + 300];
+// reel time, then where it lands in the recording (1080 x 2444): the suggestion, the camera, the reference on the page, its result
+var taps = [[12.96, 400, 880], [20.16, 836, 748], [22.56, 420, 1186], [23.52, 400, 1836]];
+for (i = 0; i < taps.length; i++) {
+  var t = taps[i][0], p = onScreen(t, taps[i][1], taps[i][2]), q = [p[0] + (i == 1 ? -160 : 200), p[1] + 260], lead = 0.4;
   var shadow = disc('Tap shadow ' + t, 80, INK, 12);
   try { var bl = shadow.property('Effects').addProperty('ADBE Gaussian Blur 2'); bl.property('Blurriness').setValue(18); } catch (x) {}
-  var dot = disc('Tap dot ' + t, 72, PAPER, 45);  // translucent: the suggestion stays readable under it
+  var dot = disc('Tap dot ' + t, 72, PAPER, 45);  // translucent: what it taps stays readable under it
   var ring = dot.property('Contents').property(1).property('Contents').addProperty('ADBE Vector Graphic - Stroke');
   ring.property('Color').setValue(WINE); ring.property('Stroke Width').setValue(4); ring.property('Opacity').setValue(70);
   var fill = dot.property('Contents').property(1).property('Contents').property('ADBE Vector Graphic - Fill').property('Color');
-  span(dot, t - 0.4, t + 0.35); span(shadow, t - 0.4, t + 0.35);
-  keys(T(dot).property('Position'), [t - 0.4, t - 0.05, t + 0.35], [from, p, p], 80);
-  keys(T(dot).property('Scale'), [t - 0.02, t + 0.04, t + 0.18], [[100, 100], [78, 78], [100, 100]], 70);
-  keys(T(dot).property('Opacity'), [t - 0.4, t - 0.28, t + 0.2, t + 0.35], [0, 100, 100, 0]);
-  keys(fill, [t - 0.02, t + 0.04, t + 0.18], [PAPER, PEACH, PAPER], 70);
+  span(dot, t - lead, t + 0.26); span(shadow, t - lead, t + 0.26);
+  keys(T(dot).property('Position'), [t - lead, t - 0.03, t + 0.26], [q, p, p], 80);
+  keys(T(dot).property('Scale'), [t - 0.03, t + 0.03, t + 0.15], [[100, 100], [78, 78], [100, 100]], 70);
+  keys(T(dot).property('Opacity'), [t - lead, t - lead + 0.1, t + 0.14, t + 0.26], [0, 100, 100, 0]);
+  keys(T(shadow).property('Opacity'), [t - lead, t - lead + 0.1, t + 0.14, t + 0.26], [0, 100, 100, 0]);  // it does not follow the dot's opacity
+  keys(fill, [t - 0.03, t + 0.03, t + 0.15], [PAPER, PEACH, PAPER], 70);
   shadow.parent = dot; T(shadow).property('Position').setValue([0, 8]); shadow.moveAfter(dot);
-  ripple(p, t + 0.02, shadow);
+  ripple(p, t + 0.01, shadow);
 }
 
-// ---- End card
-if (logo) {
-  var r = logo.sourceRectAtTime(22, false);
-  T(logo).property('Anchor Point').setValue([r.left + r.width / 2, r.top + r.height / 2]);
-  T(logo).property('Position').setValue([540, 600]);
-  span(logo, 18.15, DUR);
-  keys(T(logo).property('Scale'), [18.2, 18.5, 18.7], [[0, 0], [158, 158], [145, 145]], 70);
-  keys(T(logo).property('Rotation'), [18.2, 18.7], [-12, 0], 80);
-  keys(T(logo).property('Opacity'), [18.2, 18.35], [0, 100]);
-}
-var name = text(comp, 'Bible', DISPLAY, 150, WINE, [540, 905]); span(name, 18.3, DUR); rise(name, 18.3, 50, 0.5);
-var by = text(comp, 'by Tout est accompli', BODY, 44, INK_MUTED, [540, 985]); span(by, 18.4, DUR); rise(by, 18.4, 30, 0.45);
+// ---- End card, as in the full tour
+var E = TEXT.endCard, r = logo.sourceRectAtTime(DUR - 1, false);
+T(logo).property('Anchor Point').setValue([r.left + r.width / 2, r.top + r.height / 2]);
+T(logo).property('Position').setValue([540, 560]);
+span(logo, OUT + 0.2, DUR);
+keys(T(logo).property('Scale'), [OUT + 0.25, OUT + 0.5, OUT + 0.65], [[0, 0], [158, 158], [145, 145]], 70);
+keys(T(logo).property('Rotation'), [OUT + 0.25, OUT + 0.65], [-12, 0], 80);
+keys(T(logo).property('Opacity'), [OUT + 0.25, OUT + 0.35], [0, 100]);
+var name = text(comp, E.name, DISPLAY, 150, WINE, [540, 865]); span(name, OUT + 0.35, DUR); rise(name, OUT + 0.35, 50, 0.4);
+var by = text(comp, E.by, BODY, 44, INK_MUTED, [540, 945]); span(by, OUT + 0.45, DUR); rise(by, OUT + 0.45, 30, 0.4);
 
-// Each fact pops on its spoken word.
-var facts = ['Free', 'No account', 'No ads'], ft = [18.48, 18.92, 19.73], widths = [], fl = [];
-for (var f = 0; f < facts.length; f++) {
-  var l = text(comp, facts[f], BODY, 40, WINE, [0, 0]); var rr = l.sourceRectAtTime(23, false);
-  fl.push([l, rr]); widths.push(rr.width + 64);
-}
-var total = widths[0] + widths[1] + widths[2] + 2 * 20, x = 540 - total / 2;
-for (f = 0; f < facts.length; f++) {
-  var cx = x + widths[f] / 2, y = 1130, tl2 = fl[f][0], rr2 = fl[f][1];
-  var pill = rect(comp, 'Fact ' + facts[f], [widths[f], 76], BLUSH, [cx, y], 38); pill.moveAfter(tl2);
-  span(pill, ft[f], DUR); span(tl2, ft[f], DUR); pop(pill, ft[f]); pop(tl2, ft[f]);
-  T(tl2).property('Anchor Point').setValue([rr2.left + rr2.width / 2, rr2.top + rr2.height / 2]);
-  T(tl2).property('Position').setValue([cx, y]);
-  x += widths[f] + 20;
-}
+// The facts pop one per beat, then leave for the call to action.
+var FACTS_END = CTA + 0.1, ft = [25.44, 25.92, 26.4, 26.88];
+pills(E.facts, ft, 1130, 110, FACTS_END);
+readable(E.facts, ft[0] + 0.22, FACTS_END - 0.28);
 
-var cta = centred(comp, 'Android only for now  ·  Link in bio', BODY, 42, PAPER, 540, 1300);
-var cr = cta.sourceRectAtTime(DUR / 2, false);
-var ctaBg = rect(comp, 'CTA', [cr.width + 110, 112], WINE, [540, 1300], 56); ctaBg.moveAfter(cta);
-span(cta, 20.72, DUR); span(ctaBg, 20.72, DUR); pop(ctaBg, 20.72); pop(cta, 20.77);  // "Available on Android for now" 20.72
-keys(T(ctaBg).property('Scale'), [20.72, 20.94, 21.08, 22.38, 22.68, 22.98, 23.28, 23.58],  // pulses on "tap the link in our bio" 22.38
-  [[0, 0], [110, 110], [100, 100], [100, 100], [105, 105], [100, 100], [105, 105], [100, 100]], 70);
-var url = text(comp, 'bible.tout-est-accompli.site', BODY, 34, INK_MUTED, [540, 1420]);
-span(url, 22.38, DUR); rise(url, 22.38, 20, 0.4);
+// One call to action: the early access, then the button that says how
+var BTN = CTA + 0.96;
+for (i = 0; i < E.earlyAccess.length; i++) {
+  var ea = fit(text(comp, E.earlyAccess[i], DISPLAY, 108, i ? WINE : INK, [540, 1140 + i * 118]), 860);
+  span(ea, CTA + i * 0.1, DUR); rise(ea, CTA + i * 0.1, 60, 0.45);
+}
+var cta = fit(text(comp, E.action, BODY, 48, PAPER, [0, 0]), 700), cr = cta.sourceRectAtTime(DUR / 2, false);
+T(cta).property('Anchor Point').setValue([cr.left + cr.width / 2, cr.top + cr.height / 2]); T(cta).property('Position').setValue([540, 1380]);
+var ctaBg = rect(comp, 'CTA', [cr.width + 120, 124], WINE, [540, 1380], 62); ctaBg.moveAfter(cta);
+span(cta, BTN, DUR); span(ctaBg, BTN, DUR); pop(ctaBg, BTN); pop(cta, BTN + 0.04);
+var pt = [BTN, BTN + 0.22, BTN + 0.36], pv = [[0, 0], [110, 110], [100, 100]];
+for (b = BTN + 0.96; b < DUR - 0.3; b += 0.48) { pt.push(b - 0.12, b, b + 0.25); pv.push([100, 100], [106, 106], [100, 100]); }  // pulses on the beat
+keys(T(ctaBg).property('Scale'), pt, pv, 70);
+var plat = fit(text(comp, E.platform, BODY, 44, INK_MUTED, [540, 1505]), 820); span(plat, BTN + 0.24, DUR); rise(plat, BTN + 0.24, 20, 0.4);
+readable(E.earlyAccess.concat(E.action, E.platform), CTA + 0.4, DUR);
+readable([E.action, E.platform], BTN + 0.54, DUR);
 
 // ---- Hook on ink, then the ink wipe (everything on ink is parented to it and leaves with it)
 function wave(color, name) {
@@ -249,114 +246,89 @@ function wave(color, name) {
   for (var xx = 1280; xx >= -200; xx -= 40) pts.push([xx, 1990 + 42 * Math.sin(xx * 0.009 + 1.3) + 22 * Math.sin(xx * 0.023)]);
   return path(comp, name, pts, color);
 }
-var HOOK_END = 7.1;
-var peach = wave(PEACH, 'Wipe peach'), ink = wave(INK, 'Ink');
+var WIPE = DROP - 0.36, HOOK_END = DROP + 0.5, peach = wave(PEACH, 'Wipe peach'), ink = wave(INK, 'Ink');
 span(peach, 0, HOOK_END); span(ink, 0, HOOK_END);
-
-var hook = [['Do you struggle', PAPER, 84, 0.1], ['to navigate to', PAPER, 84, 0.8], ['a specific verse?', PEACH, 104, 1.55]];
-for (var h = 0; h < hook.length; h++) {
-  var hlay = text(comp, hook[h][0], DISPLAY, hook[h][2], hook[h][1], [540, 330 + h * 104]);
-  span(hlay, hook[h][3], HOOK_END); rise(hlay, hook[h][3], 44, 0.45); hlay.parent = ink;
+var H = TEXT.hook;
+for (i = 0; i < H.ask.length; i++) {
+  var h = fit(text(comp, H.ask[i], DISPLAY, 96, PAPER, [540, 380 + i * 104]), 820); span(h, 0, HOOK_END); h.parent = ink;  // there from the first frame
 }
+readable(H.ask, 0, WIPE);
 
-// Pain: three pickers stack up, Book, then Chapter, then Verse, each picking its part of 1 Peter 5:7.
+// Three pickers pile up, Book, then Chapter, then Verse, each picking its part of Hebrews 11:1.
 // Each panel is built in place, parented to a static null, and only then keyed (parenting compensates).
-var PW = 460, PH = 560, panels = [];
-function panel(title, cx, cy, rot, t) {
-  var nul = comp.layers.addNull(); nul.name = 'Panel ' + title;
+var PW = 460, PH = 560, LAND = [0.48, 1.44, 2.4], PICK = [0.96, 1.92, 2.88], BADGE = 3.36;
+function panel(n, cx, cy, rot, fill) {
+  var nul = comp.layers.addNull(), title = H.panels[n], top = cy - PH / 2, left = cx - PW / 2, t = LAND[n]; nul.name = 'Panel ' + title;
   T(nul).property('Anchor Point').setValue([0, 0]); T(nul).property('Position').setValue([cx, cy]);
-  var parts = [], top = cy - PH / 2, left = cx - PW / 2;
-  parts.push(rect(comp, title + ' page', [PW, PH], PAPER, [cx, cy], 30));
-  parts.push(rect(comp, title + ' header', [PW, 110], BLUSH, [cx, top + 55], 30));
-  parts.push(text(comp, title, DISPLAY, 48, WINE, [left + 36, top + 72], ParagraphJustification.LEFT_JUSTIFY));
-  return { nul: nul, parts: parts, top: top + 110, left: left, cx: cx, t: t, rot: rot };
+  var parts = [rect(comp, title + ' page', [PW, PH], PAPER, [cx, cy], 30), rect(comp, title + ' header', [PW, 110], BLUSH, [cx, top + 55], 30),
+    text(comp, title, DISPLAY, 52, WINE, [left + 36, top + 74], ParagraphJustification.LEFT_JUSTIFY)];
+  var pick = fill(parts, cx, top + 110, left);
+  for (var i = 0; i < parts.length; i++) { span(parts[i], t, HOOK_END); parts[i].parent = nul; }
+  span(nul, t, HOOK_END); nul.parent = ink;
+  T(nul).property('Rotation').setValue(rot);  // after parenting, or the children cancel it
+  keys(T(nul).property('Scale'), [t, t + 0.2, t + 0.32], [[0, 0], [106, 106], [100, 100]], 70);
+  keys(pick.property('Contents').property(1).property('Contents').property('ADBE Vector Graphic - Fill').property('Color'), [PICK[n], PICK[n] + 0.12], [LINE, PEACH], 70);
 }
-function finish(pn, pick, tPick) {
-  for (var i = 0; i < pn.parts.length; i++) { span(pn.parts[i], pn.t, HOOK_END); pn.parts[i].parent = pn.nul; }
-  span(pn.nul, pn.t, HOOK_END); pn.nul.parent = ink;
-  T(pn.nul).property('Rotation').setValue(pn.rot);  // after parenting, or the children cancel it
-  keys(T(pn.nul).property('Scale'), [pn.t, pn.t + 0.2, pn.t + 0.32], [[0, 0], [106, 106], [100, 100]], 70);
-  if (pick) keys(pick.property('Contents').property(1).property('Contents').property('ADBE Vector Graphic - Fill').property('Color'),
-    [tPick, tPick + 0.12], [LINE, PEACH], 70);
-  panels.push(pn);
+function bookList(parts, cx, top, left) {
+  for (var i = 0, pick; i < H.books.length; i++) {
+    var y = top + 40 + i * 60;
+    if (i == H.pick) { pick = rect(comp, 'Book pick', [PW - 40, 56], LINE, [cx, y], 14); parts.push(pick); }
+    parts.push(text(comp, H.books[i], BODY, 38, i == H.pick ? WINE : INK_MUTED, [left + 40, y + 13], ParagraphJustification.LEFT_JUSTIFY));
+  }
+  return pick;
 }
-// Book: a list, 1 Peter picked
-var pb = panel('Book', 320, 1060, -7, 3.42), books = ['Hebrews', 'James', '1 Peter', '2 Peter', '1 John', '2 John', '3 John'], pickB;
-for (var bi = 0; bi < books.length; bi++) {
-  var by_ = pb.top + 40 + bi * 56;
-  if (bi == 2) { pickB = rect(comp, 'Book pick', [PW - 40, 52], LINE, [pb.cx, by_], 14); pb.parts.push(pickB); }
-  pb.parts.push(text(comp, books[bi], BODY, 36, bi == 2 ? WINE : INK_MUTED, [pb.left + 40, by_ + 13], ParagraphJustification.LEFT_JUSTIFY));
+function numbers(count, picked) {
+  return function (parts, cx, top) {
+    for (var i = 0, pick; i < count; i++) {
+      var x = cx - 147 + (i % 4) * 98, y = top + 70 + Math.floor(i / 4) * 98, cell = rect(comp, 'Cell ' + (i + 1), [86, 86], LINE, [x, y], 18);
+      parts.push(cell, centred(comp, String(i + 1), DISPLAY, 38, i + 1 == picked ? WINE : INK, x, y));
+      if (i + 1 == picked) pick = cell;
+    }
+    return pick;
+  };
 }
-finish(pb, pickB, 3.95);
-// Chapter: 1 to 5, 5 picked
-var pc = panel('Chapter', 545, 1200, 3, 4.29), pickC;
-for (var c = 0; c < 5; c++) {
-  var ccx = pc.cx - 126 + (c % 3) * 126, ccy = pc.top + 100 + Math.floor(c / 3) * 126;
-  var cell = rect(comp, 'Chapter ' + (c + 1), [110, 110], LINE, [ccx, ccy], 22); pc.parts.push(cell);
-  if (c == 4) pickC = cell;
-  pc.parts.push(centred(comp, String(c + 1), DISPLAY, 46, c == 4 ? WINE : INK, ccx, ccy));
-}
-finish(pc, pickC, 4.6);
-// Verse: 1 to 14, 7 picked
-var pv = panel('Verse', 760, 1340, 8, 4.75), pickV;
-for (var v = 0; v < 14; v++) {
-  var vx = pv.cx - 147 + (v % 4) * 98, vy = pv.top + 70 + Math.floor(v / 4) * 98;
-  var vc = rect(comp, 'Verse ' + (v + 1), [86, 86], LINE, [vx, vy], 18); pv.parts.push(vc);
-  if (v == 6) pickV = vc;
-  pv.parts.push(centred(comp, String(v + 1), DISPLAY, 38, v == 6 ? WINE : INK, vx, vy));
-}
-finish(pv, pickV, 5.15);
+panel(0, 300, 800, -7, bookList); panel(1, 500, 950, 3, numbers(13, 11)); panel(2, 680, 1100, 6, numbers(16, 1));
 
-var badge = centred(comp, 'Every single time.', BODY, 38, INK, 540, 1745);
-var br = badge.sourceRectAtTime(DUR / 2, false);
-var badgeBg = rect(comp, 'Badge bg', [br.width + 70, 80], PEACH, [540, 1745], 40); badgeBg.moveAfter(badge);
-span(badge, 5.41, HOOK_END); span(badgeBg, 5.41, HOOK_END); pop(badgeBg, 5.41); pop(badge, 5.44);
-badge.parent = ink; badgeBg.parent = ink;
-keys(T(badgeBg).property('Rotation'), [5.41, 5.76, 5.96, 6.16], [-6, 3, -2, 0], 60);
-keys(T(badge).property('Rotation'), [5.41, 5.76, 5.96, 6.16], [-6, 3, -2, 0], 60);
+var badge = centred(comp, H.badge, BODY, 48, INK, 540, 1475), br = badge.sourceRectAtTime(DUR / 2, false);
+var badgeBg = rect(comp, 'Badge', [br.width + 80, 92], PEACH, [540, 1475], 46); badgeBg.moveAfter(badge);
+var both = [badge, badgeBg];
+for (i = 0; i < 2; i++) {
+  span(both[i], BADGE, HOOK_END); pop(both[i], BADGE); both[i].parent = ink;
+  keys(T(both[i]).property('Rotation'), [BADGE, BADGE + 0.35, BADGE + 0.55, BADGE + 0.75], [-6, 3, -2, 0], 60);
+}
+readable([H.badge], BADGE + 0.22, WIPE);
 
 // The wipe is keyed last: parenting to the ink compensates for the ink's position at the app's current time,
 // so the ink must still be at rest when the hook layers are parented to it.
-keys(T(ink).property('Position'), [6.2, 7.05], [[0, 0], [0, -2500]], 80);
-keys(T(peach).property('Position'), [6.215, 7.065], [[0, 0], [0, -2500]], 80);
+keys(T(ink).property('Position'), [WIPE, WIPE + 0.75], [[0, 0], [0, -2500]], 75);
+keys(T(peach).property('Position'), [WIPE + 0.04, WIPE + 0.82], [[0, 0], [0, -2500]], 75);
 
-// ---- Sound effects (assets/sfx, CC0 / CC BY: see assets/sfx/CREDITS.md). Levels in dB, under the voice.
+// ---- Sound effects (assets/sfx, CC0 / CC BY: see assets/sfx/CREDITS.md). Levels in dB, over the music.
 function sfx(file, t, db) {
   var it = item(file); if (!it) return;
   var l = comp.layers.add(it); l.name = 'SFX ' + file + ' @' + t; l.startTime = t;
   l.property('Audio').property('Audio Levels').setValue([db, db]);
 }
-sfx('tick.wav', 0.1, -11);
-sfx('page-flip.wav', 3.3, -9); sfx('page-flip.wav', 4.17, -9); sfx('page-flip.wav', 4.63, -9); // the pickers land
-sfx('pop.wav', 5.41, -11);          // "Every single time."
-sfx('whoosh.wav', 6.25, -5);        // ink wipe
-sfx('pop.wav', 7.2, -11);           // "just type it?"
-sfx('marker.wav', 7.5, -11);        // highlight stroke
-sfx('whoosh.wav', 7.7, -7);         // phone swings in
-for (var si = 0; si < kt.length; si++) sfx('tick.wav', kt[si], -9); // the keys
-for (si = 0; si < taps.length; si++) sfx('tap.wav', taps[si][0], -7); // suggestion taps
-sfx('pop.wav', 10.45, -13);         // 1 Pet 5 chip
-sfx('whoosh.wav', 15.1, -11);       // zoom out
-sfx('whoosh.wav', 17.85, -9);       // phone drops away
-sfx('pop.wav', 18.2, -7);           // logo
-for (si = 0; si < ft.length; si++) sfx('pop.wav', ft[si], -13); // facts
-sfx('chime.wav', 20.72, -11);       // download call to action
+for (i = 0; i < 3; i++) { sfx('page-flip.wav', LAND[i] - 0.1, -9); sfx('tick.wav', PICK[i], -9); }  // the pickers land, then pick
+sfx('pop.wav', BADGE, -8);
+sfx('whoosh.wav', WIPE, -3);                        // ink wipe, on the drop
+sfx('marker.wav', 6.24, -8);                        // the brush under the question
+sfx('whoosh.wav', IN - 0.25, -7);                   // the phone swings in
+var typing = [9.12, 10.08, 11.04, 12, 14.4, 15.36, 16.32];  // each spelling takes one beat to type
+for (i = 0; i < typing.length; i++) for (j = 0; j < 4; j++) sfx('tick.wav', typing[i] + j * 0.12, -13 - j % 2 * 2);
+for (i = 0, both = typedAt.letters.concat(typedAt.languages); i < both.length; i++) sfx('pop.wav', both[i], -11);
+for (i = 0; i < taps.length; i++) sfx('tap.wav', taps[i][0], i % 2 ? -7 : -6);
+sfx('pop.wav', 21.12, -8);                          // the references light up
+sfx('whoosh.wav', UP, -11);                         // the phone moves up
+sfx('whoosh.wav', OUT - 0.1, -7);                   // the phone drops away
+sfx('pop.wav', OUT + 0.25, -6);                     // logo
+for (i = 0; i < E.facts.length; i++) sfx('pop.wav', ft[i], i % 2 ? -11 : -9);
+sfx('pop.wav', CTA, -7);                            // early access
+sfx('chime.wav', BTN, -6);                          // the button
 
-// ---- Music bed (assets/music). The track is at -15.8 LUFS: -7 dB in the gaps, -13 dB under the voice.
-var music = item('atlasaudio-background-music-630757.mp3');
-if (music) {
-  var ml = comp.layers.add(music); ml.name = 'Music'; ml.startTime = 0; ml.outPoint = DUR;
-  var lv = ml.property('Audio').property('Audio Levels');
-  // speech segments of quick-go-to.flac; the music only comes back up in gaps of 0.8 s or more
-  var speech = [[0, 2.39], [3.42, 23.41]], UNDER = -13, GAP = -7, R = 0.25;
-  lv.setValueAtTime(0, [-40, -40]); lv.setValueAtTime(0.5, [UNDER, UNDER]);
-  for (var sp = 0; sp < speech.length; sp++) {
-    if (sp > 0) lv.setValueAtTime(speech[sp][0], [UNDER, UNDER]);            // back under as the voice starts
-    lv.setValueAtTime(speech[sp][1], [UNDER, UNDER]); lv.setValueAtTime(speech[sp][1] + R, [GAP, GAP]);
-    if (sp + 1 < speech.length) lv.setValueAtTime(speech[sp + 1][0] - R, [GAP, GAP]); // 0.25 s ramp down
-  }
-  lv.setValueAtTime(23.9, [GAP, GAP]); lv.setValueAtTime(DUR, [-60, -60]);
-}
-
-audio.moveToEnd();
+// ---- Music (assets/music): from 59.58 s the full band comes back at 5.76 s. It is mastered at -9.9 LUFS.
+var music = comp.layers.add(item('hitslab-upbeat-upbeat-music-300654.mp3'));
+music.name = 'Music'; music.startTime = -59.58; music.inPoint = 0; music.outPoint = DUR;
+var lv = music.property('Audio').property('Audio Levels');
+lv.setValueAtTime(0, [-9, -9]); lv.setValueAtTime(DUR - 1.5, [-9, -9]); lv.setValueAtTime(DUR, [-50, -50]);
 'built: ' + comp.numLayers + ' layers';
