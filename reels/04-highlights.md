@@ -1,25 +1,34 @@
 # Reel 4: Highlights
 
-**Pain:** you marked a verse once, and can't find it again. **Payoff:** brush highlights, a colour per theme, the Library gathers them.
+A verse spoke to you and you can't find it again: mark it, give each theme a colour, and find it by that colour in the Library. No voiceover: music, sound effects and text, in English and French. 35 s. The timeline and the reasons behind it are in [the design](../docs/superpowers/specs/2026-12-31-highlights-reel-design.md).
 
-## Shots to record
+## Build it
 
-| File | What to do on the phone |
+With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --control 9877 reels/reels.ecproj`):
+
+1. `highlights/build.sh [fr]` cuts the recordings to the beat (`cut.sh`) and builds the `Highlights reel` comp, or `Highlights reel (fr)` (`build.js`). Both count in beats of the music and use the same ones, so change both.
+2. Save the project.
+3. `highlights/render.sh [fr]` renders and masters `highlights/highlights-<lang>-reel.mp4`.
+
+## Text
+
+- Every word is in `highlights/text/<lang>.json`. The end card's words come from `full/text/<lang>.json`, unless the reel's own file changes one. The French says "tu".
+- Each text must stay fully visible for 1 s per 3 words, and 1.5 s at least. The build stops with the text's name when it doesn't. `hook.wall` is not checked: it is Isaiah 41 (KJV, Louis Segond 1910), there to scroll away.
+- The app does not name the colours: "promises" and "prayer" are what the reader decides they mean.
+- `spots` are the places tapped that move with the language, in the recording's pixels. Measure them again after a new recording.
+
+## Recordings
+
+Three per language in `highlights/`, on an emulator (1080 × 2444, 60 fps, status bar in demo mode, a clean profile). English reads KJV, French reads Louis Segond 1910.
+
+| File | What happens |
 | --- | --- |
-| `highlights-01.mp4` | Highlight a verse: the brush stroke paints across it |
-| `highlights-02.mp4` | Highlight two more verses in another colour (one colour "promises", one "prayer") |
-| `highlights-03.mp4` | Open the Library: bookmarks, notes and highlights, filter by a book |
+| `highlights-1-<lang>.mp4` | Tap Isaiah 41:10, open the colours, tap yellow |
+| `highlights-2-<lang>.mp4` | Philippians 4:7 in yellow, then 4:6 in blue |
+| `highlights-3-<lang>.mp4` | Menu, Library, Highlights, tap yellow, tap Isaiah 41:10 |
 
-## Timeline
+The Library also has four samples made for the recording: Matthew 11:28 and John 14:27 in yellow, Matthew 7:7 and 1 Thessalonians 5:17 in blue.
 
-| Time | Visual | On-screen text | Voice |
-| --- | --- | --- | --- |
-| 0–3 s | Ink. A verse glows, then fades into a wall of text | That verse spoke to you. | "That verse spoke to you…" |
-| 3–8 s | Page scrolls endlessly, search cursor blinking | Where was it again? | "…a week later, where was it again?" |
-| 8–10 s | Ink-wipe to paper | Highlight it, like on paper. | "Highlight it. Like on paper." |
-| 10–13 s | `highlights-01` (slow down the stroke a little) | Painted with a brush. | "Painted with a brush." |
-| 13–16 s | `highlights-02` | A colour for each theme. | "One colour for promises, another for prayer." |
-| 16–19 s | `highlights-03` | All in your Library. | "And the Library gathers them all, by book." |
-| 19–23 s | End card | | End card line |
+## Music
 
-Shared parts (format, brand kit, capture setup, voice, end card, checklist): see [README.md](README.md).
+The track of the music version of [Reel 1](01-tabs-music.md), from the same place: its full band comes back at 5.76 s, on the ink wipe. The same credits go in the post caption.

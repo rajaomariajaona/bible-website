@@ -2,7 +2,7 @@
 
 A series of short vertical feature reels for the Bible app, in English and French. Each reel starts from a real frustration, turns, then shows the app solving it, and ends on the same brand card.
 
-Built in EffectCraft from screen captures of the real app, with music, sound effects and text. **No voiceover anymore** (decided 2026-12-30): only the first version of Reel 1 has one. The plans of Reels 4 and 5 still describe a voice: rework each one before building it, like [Reel 2](02-quick-go-to.md).
+Built in EffectCraft from screen captures of the real app, with music, sound effects and text. **No voiceover anymore** (decided 2026-12-30): only the first version of Reel 1 has one. The plan of Reel 5 still describes a voice: rework it before building it, like [Reel 2](02-quick-go-to.md).
 
 ## Rules (same as the site)
 
@@ -102,7 +102,7 @@ scrcpy --no-audio --max-fps=60 --video-bit-rate=16M --record=tabs-01.mp4
 - [Reel 1, music version](01-tabs-music.md) (no voiceover, English and French)
 - [Reel 2: Quick go-to](02-quick-go-to.md) (no voiceover, English and French)
 - [Reel 3: Compare](03-compare.md) (no voiceover, English and French)
-- [Reel 4: Highlights](04-highlights.md)
+- [Reel 4: Highlights](04-highlights.md) (no voiceover, English and French)
 - [Reel 5: Offline Bibles](05-offline-bibles.md)
 
 Each file has the shots to record and the timeline. The end card below is shared by all of them.

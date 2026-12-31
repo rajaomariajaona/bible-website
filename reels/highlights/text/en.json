@@ -1,0 +1,86 @@
+{
+  "hook": {
+    "first": [
+      "A verse spoke to you."
+    ],
+    "second": [
+      "Where was it again?"
+    ],
+    "wall": {
+      "before": [
+        "and said unto thee, Thou art my",
+        "servant; I have chosen thee, and",
+        "not cast thee away."
+      ],
+      "verse": [
+        "Fear thou not; for I am with thee:",
+        "be not dismayed; for I am thy God:"
+      ],
+      "after": [
+        "I will strengthen thee; yea, I",
+        "will help thee; yea, I will uphold",
+        "thee with the right hand of my",
+        "righteousness. Behold, all they",
+        "that were incensed against thee",
+        "shall be ashamed and confounded:",
+        "they shall be as nothing; and they",
+        "that strive with thee shall",
+        "perish. Thou shalt seek them, and",
+        "shalt not find them, even them",
+        "that contended with thee: they",
+        "that war against thee shall be as",
+        "nothing, and as a thing of nought.",
+        "For I the LORD thy God will hold",
+        "thy right hand, saying unto thee,",
+        "Fear not; I will help thee. Fear",
+        "not, thou worm Jacob, and ye men",
+        "of Israel; I will help thee, saith",
+        "the LORD, and thy redeemer, the",
+        "Holy One of Israel. Behold, I will",
+        "make thee a new sharp threshing",
+        "instrument having teeth: thou",
+        "shalt thresh the mountains, and",
+        "beat them small, and shalt make",
+        "the hills as chaff. Thou shalt fan",
+        "them, and the wind shall carry",
+        "them away, and the whirlwind shall",
+        "scatter them: and thou shalt",
+        "rejoice in the LORD, and shalt",
+        "glory in the Holy One of Israel."
+      ]
+    }
+  },
+  "turn": [
+    "What if you could mark it,",
+    "like on paper?"
+  ],
+  "captions": {
+    "mark": [
+      "Tap a verse.",
+      "Pick a colour."
+    ],
+    "promises": [
+      "One colour",
+      "for promises,"
+    ],
+    "prayer": [
+      "another",
+      "for prayer."
+    ],
+    "library": [
+      "Open your",
+      "Library."
+    ],
+    "find": [
+      "Find them",
+      "by colour."
+    ]
+  },
+  "spots": {
+    "isaiah": 960,
+    "promise": 1213,
+    "prayer": 962,
+    "yellow": 500,
+    "found": 1265
+  }
+}
