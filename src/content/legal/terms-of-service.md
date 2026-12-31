@@ -7,7 +7,7 @@ By installing or using the Bible app, you agree to these terms. If you don't agr
 
 ## 1. The app
 
-The app lets you read and search Bibles, and keep bookmarks, highlights and notes. It is free, has no account and no ads. It also runs as a web app installed from the website, which stores everything in your browser on your device. Its use of your data is described in the [Privacy Policy](privacy-policy.md).
+The app lets you read and search Bibles, and keep bookmarks, highlights and notes. It is free, has no account and no ads. It also runs as a web app installed from the website, which stores everything in your browser on your device. Its use of your data is described in the [Privacy Policy](https://bible.tout-est-accompli.site/privacy-policy/).
 
 ## 2. Bible texts
 
