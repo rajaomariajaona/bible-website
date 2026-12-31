@@ -1,6 +1,6 @@
 // Builds the "Go-to music reel" composition in EffectCraft (After Effects-style scripting).
-// Run with reels/quick-go-to/build.sh [lang]: it cuts the recordings, creates or clears the comp, pastes the logo,
-// then runs this file after TEXT (text/<lang>.json with the end card), LANG and COMP (the comp's name).
+// Run with reels/quick-go-to/build.sh: make_project.py makes the comp and pastes the logo, then runs ../phone.js and this file after
+// TEXT (text/<lang>.json with the end card), LANG and COMP (the comp's name).
 // Times follow the music: 105 BPM from 70.637 s, a beat every 0.571 s, the full band back on beat 10. B(n) is the time
 // of beat n; cut.sh counts in the same beats.
 
@@ -83,17 +83,8 @@ comp.duration = DUR;
 comp.bgColor = PAPER;
 var logo = comp.layer('Logo');
 
-// ---- Screen and phone: this reel's copies of Screen 3D and Phone 3D, playing quick-go-to-<lang>.mp4 at the reel's own times
-var oldP = item('Phone 3D · ' + COMP); if (oldP) oldP.remove();
-var oldS = item('Screen 3D · ' + COMP); if (oldS) oldS.remove();
-var screenComp = item('Screen 3D').duplicate(); screenComp.name = 'Screen 3D · ' + COMP;
-screenComp.parentFolder = item('Screen 3D').parentFolder;
-screenComp.layer('tabs.mp4').replaceSource(item('quick-go-to-' + LANG + '.mp4'), false);
-var phoneComp = item('Phone 3D').duplicate(); phoneComp.name = 'Phone 3D · ' + COMP; phoneComp.duration = DUR;
-phoneComp.parentFolder = item('Phone 3D').parentFolder;
-var model = phoneComp.layer('Phone model'), screen = phoneComp.layer('Screen');
-screen.replaceSource(screenComp, false);
-model.outPoint = DUR; screen.outPoint = DUR;
+// ---- Screen and phone: made by ../phone.js, playing quick-go-to-<lang>.mp4 at the reel's own times
+var made = makePhone(COMP, item('quick-go-to-' + LANG + '.mp4'), DUR), phoneComp = made.comp, model = made.model, screen = made.screen;
 
 // ---- Reading time: a text stays fully visible 1 s per 3 words, and 1.5 s at least. The build stops when one doesn't.
 function readable(lines, from, to) {

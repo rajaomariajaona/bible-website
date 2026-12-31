@@ -4,11 +4,8 @@ A verse spoke to you and you can't find it again: mark it, give each theme a col
 
 ## Build it
 
-With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --control 9877 reels/reels.ecproj`):
-
-1. `highlights/build.sh [fr]` cuts the recordings to the beat (`cut.sh`) and builds the `Highlights reel` comp, or `Highlights reel (fr)` (`build.js`). Both count in beats of the music and use the same ones, so change both.
-2. Save the project.
-3. `highlights/render.sh [fr]` renders and masters `highlights/highlights-<lang>-reel.mp4`.
+1. `highlights/build.sh` cuts the recordings to the beat (`cut.sh`) and builds `highlights/highlights.ecproj`, with the `Highlights reel` and `Highlights reel (fr)` comps (`build.js`). See [Projects](README.md#projects). Both count in beats of the music and use the same ones, so change both.
+2. `highlights/render.sh [fr]` renders and masters `highlights/highlights-<lang>-reel.mp4`.
 
 ## Text
 

@@ -4,11 +4,8 @@ However you write a reference, you land on the verse, and you can scan one too. 
 
 ## Build it
 
-With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --control 9877 reels/reels.ecproj`):
-
-1. `quick-go-to/build.sh [fr]` cuts the recordings to the beat (`cut.sh`) and builds the `Go-to music reel` comp, or `Go-to music reel (fr)` (`build.js`). Both count in beats of the music and use the same ones, so change both.
-2. Save the project.
-3. `quick-go-to/render.sh [fr]` renders and masters `quick-go-to/quick-go-to-<lang>-reel.mp4`.
+1. `quick-go-to/build.sh` cuts the recordings to the beat (`cut.sh`) and builds `quick-go-to/quick-go-to.ecproj`, with the `Go-to music reel` and `Go-to music reel (fr)` comps (`build.js`). See [Projects](README.md#projects). Both count in beats of the music and use the same ones, so change both.
+2. `quick-go-to/render.sh [fr]` renders and masters `quick-go-to/quick-go-to-<lang>-reel.mp4`.
 
 ## Text
 

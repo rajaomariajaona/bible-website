@@ -1,6 +1,6 @@
 // Builds the "Tabs music reel" composition in EffectCraft (After Effects-style scripting).
-// Run with reels/tabs-music/build.sh [lang]: it cuts the recording, creates or clears the comp, pastes the logo,
-// then runs this file after TEXT (text/<lang>.json with the end card), LANG and COMP (the comp's name).
+// Run with reels/tabs-music/build.sh: make_project.py makes the comp and pastes the logo, then runs ../phone.js and this file after
+// TEXT (text/<lang>.json with the end card), LANG and COMP (the comp's name).
 // Times follow the music: 125 BPM from 59.58 s, a beat every 0.48 s, the drop at 5.76 s. cut.sh uses the same times.
 
 var PAPER = hex('FFF9FA'), BLUSH = hex('FFE5D8'), PEACH = hex('FFC4AD'), WINE = hex('7F0032'),
@@ -81,17 +81,8 @@ comp.duration = DUR;
 comp.bgColor = PAPER;
 var logo = comp.layer('Logo');
 
-// ---- Screen and phone: this reel's copies of Screen 3D and Phone 3D, playing tabs-music-<lang>.mp4 at the reel's own times
-var oldP = item('Phone 3D · ' + COMP); if (oldP) oldP.remove();
-var oldS = item('Screen 3D · ' + COMP); if (oldS) oldS.remove();
-var screenComp = item('Screen 3D').duplicate(); screenComp.name = 'Screen 3D · ' + COMP;
-screenComp.parentFolder = item('Screen 3D').parentFolder;
-screenComp.layer('tabs.mp4').replaceSource(item('tabs-music-' + LANG + '.mp4'), false);
-var phoneComp = item('Phone 3D').duplicate(); phoneComp.name = 'Phone 3D · ' + COMP; phoneComp.duration = DUR;
-phoneComp.parentFolder = item('Phone 3D').parentFolder;
-var model = phoneComp.layer('Phone model'), screen = phoneComp.layer('Screen');
-screen.replaceSource(screenComp, false);
-model.outPoint = DUR; screen.outPoint = DUR;
+// ---- Screen and phone: made by ../phone.js, playing tabs-music-<lang>.mp4 at the reel's own times
+var made = makePhone(COMP, item('tabs-music-' + LANG + '.mp4'), DUR), phoneComp = made.comp, model = made.model, screen = made.screen;
 
 // ---- Reading time: a text stays fully visible 1 s per 3 words, and 1.5 s at least. The build stops when one doesn't.
 function readable(lines, from, to) {

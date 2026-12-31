@@ -15,11 +15,8 @@ The whole app in one reel. **No voiceover:** only music, sound effects and text 
 
 ## Build it
 
-With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --control 9877 reels/reels.ecproj`):
-
-1. `full/build.sh` cuts the recordings to the beat (`full/cut.sh`, into `full/screen-en.mp4`) and builds the `Full reel` comp (`full/build.js`).
-2. Save the project.
-3. `full/render.sh` renders and masters `full/full-en-reel.mp4` (about 5 minutes).
+1. `full/build.sh` cuts the recordings to the beat (`full/cut.sh`, into `full/screen-en.mp4`) and builds `full/full.ecproj`, with the `Full reel` and `Full reel (fr)` comps (`full/build.js`). See [Projects](README.md#projects).
+2. `full/render.sh [fr]` renders and masters `full/full-en-reel.mp4` (about 5 minutes).
 
 `cut.sh` holds the table of shots: when each one plays, and which part of which recording. `build.js` uses the same times for the captions, taps and sounds, so change both.
 

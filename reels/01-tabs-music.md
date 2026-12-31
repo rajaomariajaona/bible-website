@@ -4,11 +4,8 @@ The story of [Reel 1](01-tabs.md) with only music, sound effects and text, in En
 
 ## Build it
 
-With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --control 9877 reels/reels.ecproj`):
-
-1. `tabs-music/build.sh [fr]` cuts the recording to the beat (`cut.sh`), renders the hook's book when it changed (`book.sh`) and builds the `Tabs music reel` comp, or `Tabs music reel (fr)` (`build.js`). `cut.sh` and `build.js` use the same times, so change both.
-2. Save the project.
-3. `tabs-music/render.sh [fr]` renders and masters `tabs-music/tabs-music-<lang>-reel.mp4`.
+1. `tabs-music/build.sh` cuts the recording to the beat (`cut.sh`), renders the hook's book when it changed (`book.sh`) and builds `tabs-music/tabs-music.ecproj`, with the `Tabs music reel` and `Tabs music reel (fr)` comps (`build.js`). See [Projects](README.md#projects). `cut.sh` and `build.js` use the same times, so change both.
+2. `tabs-music/render.sh [fr]` renders and masters `tabs-music/tabs-music-<lang>-reel.mp4`.
 
 ## Text
 

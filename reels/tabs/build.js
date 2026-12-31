@@ -1,5 +1,5 @@
 // Builds the "Tabs reel" composition in EffectCraft (After Effects-style scripting).
-// Run with reels/tabs/build.sh: it clears the comp, pastes the logo, then runs this file.
+// Run with reels/tabs/build.sh: make_project.py makes the comp and pastes the logo, then runs ../phone.js and this file.
 // Times follow the voiceover (assets/audio1.flac); source times follow tabs/tabs.mp4.
 
 var PAPER = hex('FFF9FA'), BLUSH = hex('FFE5D8'), PEACH = hex('FFC4AD'), WINE = hex('7F0032'),
@@ -64,7 +64,7 @@ function pop(l, t) {
 var comp = item('Tabs reel');
 comp.duration = DUR;
 comp.bgColor = PAPER;
-var audio = comp.layer('audio1.flac');
+var audio = comp.layers.add(item('audio1.flac')); audio.name = 'Voice';
 audio.property('Audio').property('Audio Levels').setValue([0, 0]);
 // The voice is quiet (-24 LUFS) but peaky: compress it, add the +7 dB as makeup gain, and limit it at -1.5 dB,
 // render.sh then masters the export to -14 LUFS, -1.5 dBTP.
@@ -73,12 +73,8 @@ comp_.property('Threshold (dB)').setValue(-26); comp_.property('Ratio (x:1)').se
 comp_.property('Attack (ms)').setValue(3); comp_.property('Makeup Gain (dB)').setValue(8); comp_.property('Output Limit (dB)').setValue(-2);
 var logo = comp.layer('Logo');
 
-// ---- Phone: a reel-only copy of Phone 3D, so the model can move without touching the generic comp
-var old = item('Phone 3D · Tabs'); if (old) old.remove();
-var phoneComp = item('Phone 3D').duplicate(); phoneComp.name = 'Phone 3D · Tabs'; phoneComp.duration = DUR;
-phoneComp.parentFolder = item('Phone 3D').parentFolder;
-var model = phoneComp.layer('Phone model'), screen = phoneComp.layer('Screen');
-model.outPoint = DUR; screen.outPoint = DUR;
+// ---- Phone: made by ../phone.js
+var made = makePhone('Tabs', item('tabs.mp4'), DUR), phoneComp = made.comp, model = made.model, screen = made.screen;
 
 // Screen video: map reel time to tabs.mp4 time (stay under 62 s: Screen 3D ends there and shows nothing after) (sped up 2-3x on the scrolls, real time on the switches)
 screen.timeRemapEnabled = true;

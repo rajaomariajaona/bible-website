@@ -4,11 +4,8 @@ Sometimes the version you read doesn't really speak to you, and another one does
 
 ## Build it
 
-With EffectCraft open on `reels.ecproj` and its control port on (`effectcraft --control 9877 reels/reels.ecproj`):
-
-1. `compare/build.sh [fr]` cuts the recording to the beat (`cut.sh`) and builds the `Compare reel` comp, or `Compare reel (fr)` (`build.js`). Both count in beats of the music and use the same ones, so change both.
-2. Save the project.
-3. `compare/render.sh [fr]` renders and masters `compare/compare-<lang>-reel.mp4`.
+1. `compare/build.sh` cuts the recording to the beat (`cut.sh`) and builds `compare/compare.ecproj`, with the `Compare reel` and `Compare reel (fr)` comps (`build.js`). See [Projects](README.md#projects). Both count in beats of the music and use the same ones, so change both.
+2. `compare/render.sh [fr]` renders and masters `compare/compare-<lang>-reel.mp4`.
 
 ## Text
 

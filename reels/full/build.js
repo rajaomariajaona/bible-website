@@ -1,6 +1,6 @@
 // Builds the "Full reel" composition in EffectCraft (After Effects-style scripting).
-// Run with reels/full/build.sh [lang]: it cuts the recordings, creates or clears the comp, pastes the logo,
-// then runs this file after TEXT (text/<lang>.json), LANG and COMP (the comp's name).
+// Run with reels/full/build.sh: make_project.py makes the comp and pastes the logo, then runs ../phone.js and this file after
+// TEXT (text/<lang>.json with the end card), LANG and COMP (the comp's name).
 // Times follow the music: 120 BPM from 78.15 s, a beat every 0.5 s, the drop at 2 s. cut.sh uses the same times.
 
 var PAPER = hex('FFF9FA'), BLUSH = hex('FFE5D8'), PEACH = hex('FFC4AD'), WINE = hex('7F0032'),
@@ -81,17 +81,8 @@ comp.duration = DUR;
 comp.bgColor = PAPER;
 var logo = comp.layer('Logo');
 
-// ---- Screen and phone: this reel's copies of Screen 3D and Phone 3D, playing screen-<lang>.mp4 at the reel's own times
-var oldP = item('Phone 3D · ' + COMP); if (oldP) oldP.remove();
-var oldS = item('Screen 3D · ' + COMP); if (oldS) oldS.remove();
-var screenComp = item('Screen 3D').duplicate(); screenComp.name = 'Screen 3D · ' + COMP;
-screenComp.parentFolder = item('Screen 3D').parentFolder;
-screenComp.layer('tabs.mp4').replaceSource(item('screen-' + LANG + '.mp4'), false);
-var phoneComp = item('Phone 3D').duplicate(); phoneComp.name = 'Phone 3D · ' + COMP; phoneComp.duration = DUR;
-phoneComp.parentFolder = item('Phone 3D').parentFolder;
-var model = phoneComp.layer('Phone model'), screen = phoneComp.layer('Screen');
-screen.replaceSource(screenComp, false);
-model.outPoint = DUR; screen.outPoint = DUR;
+// ---- Screen and phone: made by ../phone.js, playing screen-<lang>.mp4 at the reel's own times
+var made = makePhone(COMP, item('screen-' + LANG + '.mp4'), DUR), phoneComp = made.comp, model = made.model, screen = made.screen;
 
 // The screen is 0.377 reel px per source px at scale 100, centred on source y 1222. Its top stays at TOP, under the
 // captions: big for the shots whose action is in the upper part of the app, smaller to show whole screens.

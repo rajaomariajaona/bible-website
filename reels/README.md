@@ -38,13 +38,22 @@ Built in EffectCraft from screen captures of the real app, with music, sound eff
 - Logo: `public/logo.svg`.
 - Name: "Bible", shown as "Bible, by Tout est accompli".
 - Phone mockup: use the site's phone in every reel, never full-bleed, so the reels look like the site. The files are in `assets/`:
-  - `assets/phone-skin.webp` (778 × 1622): the phone straight on, with a transparent screen hole: the flat mockup (`Phone` comp in `reels.ecproj`). Put the capture on a layer under the skin, in the screen hole: insets top 2.28%, left 5.4%, width 88.69%, height 95.44%, corners rounded about 9% / 4%. Then draw the camera pill on top: an ink (`#230008`) rounded rectangle at left 36.89%, top 3.64%, width 25.71%, height 3.39%. These are the values the site uses (`Shot.astro`).
+  - `assets/phone-skin.webp` (778 × 1622): the phone straight on, with a transparent screen hole: the flat mockup. Put the capture on a layer under the skin, in the screen hole: insets top 2.28%, left 5.4%, width 88.69%, height 95.44%, corners rounded about 9% / 4%. Then draw the camera pill on top: an ink (`#230008`) rounded rectangle at left 36.89%, top 3.64%, width 25.71%, height 3.39%. These are the values the site uses (`Shot.astro`).
   - `assets/phone.glb`: the 3D model behind the site's WebGL phone (wine body, rose-gold camera ring, lighting baked into one texture on its second UV set). EffectCraft imports `.gltf`, `.glb`, `.obj`, `.stl` and `.fbx` as 3D model layers, but it reads only the first UV set, so it shows this file's texture scrambled.
-  - `assets/phone-effectcraft.glb`: the same model with the baked UV set moved first. **Use this one in EffectCraft.** It is the `Phone 3D` comp in `reels.ecproj`: the model, plus the `Screen 3D` comp (the capture, 1080 × 2444) on a 3D layer parented to it, sitting on the screen. A model layer keeps its file's materials, so the capture can't go on the model's own `Screen` material. Animate the model inside a reel's own copy of `Phone 3D` (as `Phone 3D · Tabs`), and keep the generic one untouched.
+  - `assets/phone-effectcraft.glb`: the same model with the baked UV set moved first. **Use this one in EffectCraft**, through `phone.js`: it builds the model, plus the capture (1080 × 2444) on a 3D layer parented to it, sitting on the screen. A model layer keeps its file's materials, so the capture can't go on the model's own `Screen` material. The phone is defined only there: a change reaches each reel at its next build.
   - The skin is 1622 px tall: keep the flat phone at most about that height in the 1920 px frame, or it softens.
 - Pain look: ink background `#230008`, muted, slightly desaturated, fast cuts.
 - Payoff look: paper background `#FFF9FA`, calm, the real app.
 - The turn: an ink-wipe / brush mask from ink to paper (echoes the site's page turns and the highlight brush).
+
+## Projects
+
+Each reel has its own EffectCraft project, `<reel>/<reel>.ecproj`, with one composition per language. It is built from nothing by `<reel>/build.sh`, without opening EffectCraft, and it is not in git.
+
+- `make_project.py` makes the project: the reel's media, the logo, `phone.js` (the shared phone), then the reel's `build.js` for each language. When a step fails, it says why and keeps the previous project.
+- Open the project in EffectCraft to look or to try something, but put lasting changes in the scripts: the next build replaces the project. Close it before building, then open it again.
+- A new reel needs a folder with `build.sh`, `build.js` and `text/<lang>.json`: copy the closest one.
+- Before 2026-12-31, all reels were in one `reels.ecproj`: it is in the git history.
 
 ## Structure of every reel
 

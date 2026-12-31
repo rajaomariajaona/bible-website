@@ -19,3 +19,6 @@ compare/compare-reel-cut-*.mp4
 
 # Made by highlights/cut.sh
 highlights/highlights-reel-cut-*.mp4
+
+# Built from the scripts by make_project.py
+*.ecproj
