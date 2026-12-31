@@ -1,9 +1,9 @@
 # Privacy Policy
 
 **App:** Bible (Android, package `mg.toutestaccompli.bible`, and the web app installed from the website, section 7), published by Tout est accompli.
-**Last updated:** 2026-12-28
+**Last updated:** 2026-12-31
 
-This policy explains what the Bible app does with your data. In short: the app has no account, no ads, no analytics and no tracking. Your data stays on your phone, unless you turn on Google Drive sync, which stores a copy in your own Google Drive.
+This policy explains what the Bible app does with your data. In short: the app has no account, no ads, no analytics and no tracking. Your data stays on your phone, unless you turn on Google Drive sync, which stores a copy in your own Google Drive. The website is different: it measures its visits (section 8).
 
 ## 1. Data stored on your device
 
@@ -66,20 +66,29 @@ The app's use of information received from Google APIs follows the [Google API S
 
 ## 6. The web demo
 
-The website also offers a demo of the app in your browser. It stores in your browser's private storage, on your device only: a copy of the King James Version with its search index (so the next visit needs no download), your bookmarks, highlights, notes, open tabs and reading position, and the display settings. They are kept apart from the installed app's (section 7) and do not carry over to it. On its first start the demo deletes what an older version of the demo stored (its tabs, theme and language choice). The demo loads everything from the website itself (no third-party request) and sends nothing about you anywhere. Clearing the site's data in your browser deletes all of it.
+The website also offers a demo of the app in your browser. It stores in your browser's private storage, on your device only: a copy of the King James Version with its search index (so the next visit needs no download), your bookmarks, highlights, notes, open tabs and reading position, and the display settings. They are kept apart from the installed app's (section 7) and do not carry over to it. On its first start the demo deletes what an older version of the demo stored (its tabs, theme and language choice). The demo loads everything from the website itself (no third-party request) and sends nothing about what you do in it. The page around it is measured like the rest of the website (section 8). Clearing the site's data in your browser deletes all of it.
 
 ## 7. The web app
 
 The website also offers the app itself, installed from your browser (Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad). Installed, it works like the Android app without updates, and with Google Drive sync as section 3 describes: the Bibles you download, their search index, your bookmarks, highlights, notes, tabs and settings are stored in your browser's private storage, on your device only (and in your own Google Drive if you turn on sync). It downloads Bibles from the same repositories as the Android app (section 2) and loads the app itself from the website; apart from Google Drive sync if you use it, it sends nothing about you anywhere else. If you scan a printed Bible reference, your browser asks before the app uses the camera. The photo you take, or a picture you choose, is read in your browser and never sent; the app keeps only the last one, in memory, until you scan another, delete it in the scanner or close the app. This storage belongs to the website's address, shared with the demo above. Clearing the site's data in your browser deletes all of it. Uninstalling the app may not: on iPhone and iPad removing it from the Home Screen deletes its data, but Chrome and Edge (on Android and on computers) may keep it until you clear the site's data. Use **Export** to keep a backup.
 
-## 8. Children
+## 8. The website
 
-The developer receives no personal data, from children or anyone else. The only study data that leaves the device is what you choose to sync to your own Google Drive (section 3).
+The website measures how it is used with [PostHog](https://posthog.com/privacy), which stores the data in the European Union: the pages you see, your clicks and your type of device. This never covers what you do inside the demo (section 6) or the web app (section 7), nor your study data.
 
-## 9. Changes to this policy
+- **Until you accept cookies**, this works without any. Your IP address is used only to compute a code that changes every day, and is not kept.
+- **If you accept them**, PostHog also keeps an identifier in your browser, your IP address and a recording of how you move through the screen, where what you type is hidden.
 
-When the app's handling of data changes, this policy is updated and its date changes. The current version is always at this address.
+You can change your mind at any time with the **Cookies** button on the website.
 
-## 10. Contact
+## 9. Children
+
+The app sends the developer no personal data, from children or anyone else. The website does not ask who you are or how old you are (section 8). The only study data that leaves the device is what you choose to sync to your own Google Drive (section 3).
+
+## 10. Changes to this policy
+
+When the app's or the website's handling of data changes, this policy is updated and its date changes. The current version is always at this address.
+
+## 11. Contact
 
 Questions about this policy: open an issue at [github.com/rajaomariajaona/bible-db/issues](https://github.com/rajaomariajaona/bible-db/issues), or use the links at [linktr.ee/_tout_est_accompli](https://linktr.ee/_tout_est_accompli).
