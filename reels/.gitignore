@@ -13,3 +13,6 @@ tabs-music/tabs-music-*.mov
 
 # Made by quick-go-to/cut.sh
 quick-go-to/quick-go-to-*.mp4
+
+# Made by compare/cut.sh
+compare/compare-reel-cut-*.mp4

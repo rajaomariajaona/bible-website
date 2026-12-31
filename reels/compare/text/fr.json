@@ -1,0 +1,15 @@
+{
+  "hook": {
+    "say": ["Parfois, la version", "que tu lis ne te parle", "pas vraiment."],
+    "verse": ["Ne vous inquiétez de rien; mais", "en toute chose faites connaître", "vos besoins à Dieu par des prières", "et des supplications, avec", "des actions de grâces."],
+    "ref": "Philippiens 4:6"
+  },
+  "turn": ["Et si une autre", "te parlait ?"],
+  "captions": {
+    "hold": ["Appuie longtemps", "sur un verset."],
+    "all": ["Vois-le dans", "toutes tes Bibles."],
+    "tap": ["Touche une version", "pour lire les deux."],
+    "scroll": ["Elles défilent ensemble,", "verset par verset."]
+  },
+  "endCard": { "action": "Écris-nous pour participer" }
+}

@@ -1,0 +1,14 @@
+{
+  "hook": {
+    "say": ["Sometimes the version", "you read doesn’t really", "speak to you."],
+    "verse": ["Be careful for nothing;", "but in every thing by prayer", "and supplication with thanksgiving", "let your requests be made", "known unto God."],
+    "ref": "Philippians 4:6"
+  },
+  "turn": ["What if", "another one did?"],
+  "captions": {
+    "hold": ["Hold a verse."],
+    "all": ["See it in all", "your Bibles."],
+    "tap": ["Tap one", "to read both."],
+    "scroll": ["They scroll together,", "verse by verse."]
+  }
+}
