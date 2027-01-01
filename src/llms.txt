@@ -2,7 +2,7 @@
 
 > Bible is a free Android Bible reader (Android 7.0 or later), in English and French. The app has no account, no ads, no analytics and no tracking. Bibles are downloaded once from repositories, then read offline. Downloads continue in the background when the app is closed.
 
-Features: a short tour of the reader, tabs for several passages and versions at once, Quick go-to (type a short reference such as `jn 3 16`), parallel reading of two versions, full-text search, highlights painted with a brush, bookmarks, notes, a daily verse with a home-screen widget, sharing verses as text and the daily verse as a customizable picture (light or dark, Classic or Crayon), optional Google Drive sync that lets you choose when a note was changed on two devices, backup export and import, Classic and Crayon styles in light and dark.
+Features: a short tour of the reader, tabs for several passages and versions at once, Quick go-to (type a short reference such as `jn 3 16`, and open it in the current tab or a new one), a scanner that finds the Bible references in a photo or a picture (on Android, also one shared from another app), parallel reading of two versions, full-text search, highlights painted with a brush, bookmarks, notes, a daily verse with a home-screen widget, sharing verses as text and the daily verse as a customizable picture (light or dark, Classic or Crayon), optional Google Drive sync that lets you choose when a note was changed on two devices, backup export and import, Classic and Crayon styles in light and dark.
 
 {install} It can also be installed from the browser as a web app: Chrome, Edge, Samsung Internet, Firefox on Android, or Safari on iPhone and iPad.
 
