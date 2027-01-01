@@ -1,7 +1,7 @@
 # Terms of Service
 
 **App:** Bible (Android, package `mg.toutestaccompli.bible`), published by Tout est accompli.
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-29
 
 By installing or using the Bible app, you agree to these terms. If you don't agree, don't use the app.
 
@@ -45,4 +45,4 @@ These terms may change with new versions of the app. When they do, the date abov
 
 ## 10. Contact
 
-Questions about these terms: open an issue at [github.com/rajaomariajaona/bible-db/issues](https://github.com/rajaomariajaona/bible-db/issues), or use the links at [linktr.ee/_tout_est_accompli](https://linktr.ee/_tout_est_accompli).
+Questions about these terms: open an issue at [github.com/rajaomariajaona/bible-db/issues](https://github.com/rajaomariajaona/bible-db/issues), or use the links at [tout-est-accompli.site](https://tout-est-accompli.site).
